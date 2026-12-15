@@ -1,0 +1,89 @@
+name: Build Custom Windows x64
+
+on:
+  workflow_dispatch:
+    inputs:
+      installer_mode:
+        description: 'Installer mode (Skip builds portable zip only; Auto also builds setup.exe if NSIS is available)'
+        type: choice
+        default: 'Skip'
+        options:
+          - 'Skip'
+          - 'Auto'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Exclude build directories from Windows Defender
+        shell: pwsh
+        run: |
+          try {
+            $paths = @(
+              $env:GITHUB_WORKSPACE,
+              (Join-Path $env:USERPROFILE '.cargo')
+            ) | Where-Object { $_ }
+            foreach ($p in $paths) {
+              Add-MpPreference -ExclusionPath $p -ErrorAction SilentlyContinue
+            }
+          } catch {
+            Write-Warning "Skipping Windows Defender exclusion: $_"
+          }
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Restore prebuilt desktop client cache
+        id: client-cache
+        uses: actions/cache@v5
+        with:
+          path: .build/client-cache
+          key: client-custom-v1-${{ runner.os }}-${{ hashFiles('client/**', '.node-version', 'rust-toolchain.toml', 'build/update-mirrors.json', 'resource/data/diagnostic_images.json') }}
+      - name: Restore runtime download cache
+        uses: actions/cache@v5
+        with:
+          path: .build/downloads
+          key: runtime-downloads-v1-${{ runner.os }}-${{ hashFiles('build/runtime.lock.json') }}
+      - uses: pnpm/action-setup@v4
+        if: steps.client-cache.outputs.cache-hit != 'true'
+        with:
+          package_json_file: client/package.json
+      - uses: actions/setup-node@v6
+        if: steps.client-cache.outputs.cache-hit != 'true'
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      - name: Install pinned Rust toolchain
+        if: steps.client-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: rustup show
+      - name: Restore Rust compilation cache
+        if: steps.client-cache.outputs.cache-hit != 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: client/src-tauri
+          prefix-key: v1-rust
+          cache-on-failure: false
+      - name: Build Windows portable package
+        shell: pwsh
+        env:
+          CARGO_INCREMENTAL: '0'
+        run: |
+          ./scripts/build.ps1 -Action Package -InstallerMode ${{ inputs.installer_mode || 'Skip' }} -ClientCache .build/client-cache -SaveClientCache .build/client-cache
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MaaPetit-Custom-Windows-x64
+          path: |
+            artifacts/*-win-x86_64.zip
+            artifacts/*-win-x86_64-setup.exe
+            artifacts/*-SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
