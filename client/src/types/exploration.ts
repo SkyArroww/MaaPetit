@@ -32,6 +32,13 @@ export const explorationFeatures = [
     defaultValue: false,
   },
   {
+    key: 'AssistAutoWater',
+    category: 'activity' as ExplorationCategory,
+    label: '一键浇水',
+    description: '前台自动按住前进键与鼠标左键连续浇水，吃食打断后自动恢复。',
+    defaultValue: false,
+  },
+  {
     key: 'AssistAutoEat',
     category: 'explore' as ExplorationCategory,
     label: '自动吃食物',

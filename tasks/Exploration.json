@@ -64,6 +64,17 @@
               }
             }
           }
+        },
+        {
+          "name": "walk_hold",
+          "label": "$option.AssistPickupMode.case.walk_hold",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "mode": "walk_hold"
+              }
+            }
+          }
         }
       ]
     },
@@ -397,6 +408,36 @@
           "label": "$option.common.off",
           "pipeline_override": {
             "MaaPetit_Assist_AutoSprint": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoWater": {
+      "type": "switch",
+      "label": "$option.AssistAutoWater.label",
+      "description": "$option.AssistAutoWater.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoWater": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoWater": {
               "custom_action_param": {
                 "value": false
               }

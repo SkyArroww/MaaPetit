@@ -2248,6 +2248,7 @@ export default {
         tap: '點按（珊瑚/貝殼）',
         hold: '長按（花卉）',
         step_forward: '向前一步（砍樹）',
+        walk_hold: '直線前進（花卉掃採）',
       },
       AssistFishing: {
         label: '自動提竿',
@@ -2268,6 +2269,11 @@ export default {
         label: '自動疾跑',
         shortLabel: '疾跑',
         hint: '遊戲在前景時，移動中辨識右下角跑步圖示，自動按 Shift 疾跑',
+      },
+      AssistAutoWater: {
+        label: '一鍵澆水',
+        shortLabel: '澆水',
+        hint: '前景自動按住前進鍵（W）與左鍵連續澆水，吃食中斷後自動恢復',
       },
       AssistAutoCatch: {
         label: '自動趕海',

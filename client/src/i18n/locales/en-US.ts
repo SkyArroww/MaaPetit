@@ -2294,6 +2294,7 @@ export default {
         tap: 'Tap (Coral/Shells)',
         hold: 'Hold (Flowers)',
         step_forward: 'Step Forward (Trees)',
+        walk_hold: 'Walk & Hold (Flowers)',
       },
       AssistFishing: {
         label: 'Auto-Reel Fishing',
@@ -2314,6 +2315,11 @@ export default {
         label: 'Auto-Sprint',
         shortLabel: 'Sprint',
         hint: 'While moving in the foreground, checks the bottom-right running icon and presses Shift to sprint',
+      },
+      AssistAutoWater: {
+        label: 'One-Key Watering',
+        shortLabel: 'Water',
+        hint: 'Holds Forward (W) and Left Mouse Button in the foreground; resumes automatically after eating',
       },
       AssistAutoCatch: {
         label: 'Auto-Clamming',

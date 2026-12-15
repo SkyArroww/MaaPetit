@@ -9,6 +9,7 @@ import {
   ClipboardList,
   Compass,
   CookingPot,
+  Droplets,
   ExternalLink,
   Fish,
   Footprints,
@@ -45,8 +46,8 @@ export interface AssistItemMeta {
   icon: LucideIcon;
 }
 
-export type PickupMode = 'tap' | 'hold' | 'step_forward';
-const PICKUP_MODES: readonly PickupMode[] = ['tap', 'hold', 'step_forward'];
+export type PickupMode = 'tap' | 'hold' | 'step_forward' | 'walk_hold';
+const PICKUP_MODES: readonly PickupMode[] = ['tap', 'hold', 'step_forward', 'walk_hold'];
 
 export const ASSIST_ITEMS: readonly AssistItemMeta[] = [
   { key: 'AssistDialogue', category: 'explore', icon: MessageSquareMore },
@@ -54,6 +55,7 @@ export const ASSIST_ITEMS: readonly AssistItemMeta[] = [
   { key: 'AssistAutoJump', category: 'explore', icon: ChevronsUp },
   { key: 'AssistAutoSprint', category: 'explore', icon: Rabbit },
   { key: 'AssistAutoEat', category: 'explore', icon: Utensils },
+  { key: 'AssistAutoWater', category: 'activity', icon: Droplets },
   { key: 'AssistFishing', category: 'activity', icon: Fish },
   { key: 'AssistAutoCatch', category: 'activity', icon: Shell },
   { key: 'AssistAutoBug', category: 'activity', icon: Bug },
@@ -113,7 +115,9 @@ export function ResidentAssistModal({
   const pickupModeOption = useAppStore((state) => state.globalOptionValues.AssistPickupMode);
   const pickupMode: PickupMode =
     pickupModeOption?.type === 'select' &&
-    (pickupModeOption.caseName === 'hold' || pickupModeOption.caseName === 'step_forward')
+    (pickupModeOption.caseName === 'hold' ||
+      pickupModeOption.caseName === 'step_forward' ||
+      pickupModeOption.caseName === 'walk_hold')
       ? pickupModeOption.caseName
       : 'tap';
   const { enabled: assistEnabled, status: assistStatus, error: assistError } =

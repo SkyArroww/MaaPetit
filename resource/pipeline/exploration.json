@@ -67,6 +67,13 @@
       "value": false
     }
   },
+  "MaaPetit_Assist_AutoWater": {
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "value": false
+    }
+  },
   "MaaPetit_Assist_AutoCatch": {
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
