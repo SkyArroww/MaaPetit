@@ -2303,7 +2303,22 @@ export default {
       AssistAutoWater: {
         label: '원키 물주기',
         shortLabel: '물주기',
-        hint: '전면에서 전진(W)과 좌클릭을 유지해 물을 주며, 음식 섭취로 중단된 뒤 자동으로 재개',
+        hint: '전진 0이면 W+좌클릭 연속, >0이면 단계 물주기(음식 섭취 후 자동 보충)',
+      },
+      AssistAutoChop: {
+        label: '표준 나무밭 벌목',
+        shortLabel: '벌목',
+        hint: '1-0-0 행: 좌클릭 벌목 → F 줍기 → D 이동 → W 정렬(음식 섭취 후 자동 보충)',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '중앙진입(s)',
+        walk_hold_s: 'F유지(s)',
+        walk_s: '전진W(s,0연속)',
+        water_s: '물주기(s)',
+        chop_hold_s: '벌목(s)',
+        pickup_hold_s: '줍기F(s)',
+        step_d_s: '우측D(s)',
+        face_w_s: '정렬W(s)',
       },
       AssistAutoCatch: {
         label: '자동 갯벌 채집',

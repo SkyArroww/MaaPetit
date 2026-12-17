@@ -2273,7 +2273,22 @@ export default {
       AssistAutoWater: {
         label: '一鍵澆水',
         shortLabel: '澆水',
-        hint: '前景自動按住前進鍵（W）與左鍵連續澆水，吃食中斷後自動恢復',
+        hint: '前進填 0 為持續按住 W+左鍵；>0 為步進澆水防漏澆，吃食後自動補澆',
+      },
+      AssistAutoChop: {
+        label: '標準樹場砍樹',
+        shortLabel: '砍樹',
+        hint: '1 0 0 1 0 0 樹場：左鍵砍3下 → 長按 F 拾取 → 按 D 右移 → 點按 W 面樹，吃食後自動補砍',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '進中心(s)',
+        walk_hold_s: '長按F(s)',
+        walk_s: '前進W(s,0連按)',
+        water_s: '澆水(s)',
+        chop_hold_s: '揮斧(s)',
+        pickup_hold_s: '拾取F(s)',
+        step_d_s: '右移D(s)',
+        face_w_s: '面樹W(s)',
       },
       AssistAutoCatch: {
         label: '自動趕海',

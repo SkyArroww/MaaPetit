@@ -2315,7 +2315,22 @@ export default {
       AssistAutoWater: {
         label: 'ワンキー水やり',
         shortLabel: '水やり',
-        hint: '前面で前進（W）と左クリックを押し続けて水やりし、食事で中断後は自動で再開',
+        hint: '前進0でW+左長押し、>0でステップ水やり（食事中断後に自動再開）',
+      },
+      AssistAutoChop: {
+        label: '標準並木伐採',
+        shortLabel: '伐採',
+        hint: '1-0-0 並木：左長押し伐採 → F長押し回収 → D右移動 → W向き直し（食事後は補伐採）',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '中央進(s)',
+        walk_hold_s: 'F長押し(s)',
+        walk_s: '前進W(s,0連続)',
+        water_s: '水やり(s)',
+        chop_hold_s: '伐採(s)',
+        pickup_hold_s: '回収F(s)',
+        step_d_s: '右移動D(s)',
+        face_w_s: '向きW(s)',
       },
       AssistAutoCatch: {
         label: '自動潮干狩り',

@@ -1,12 +1,15 @@
 {
   "global_option": [
     "AssistPickupMode",
+    "AssistWalkHoldTiming",
     "AssistPickupAllowPick",
     "AssistPickupAllowHarvest",
     "AssistPickupAllowSnowball",
     "AssistPickupAllowOpen",
     "AssistPickupWhitelist",
-    "AssistPickupBlacklist"
+    "AssistPickupBlacklist",
+    "AssistAutoWaterTiming",
+    "AssistAutoChopTiming"
   ],
   "setting": [
     {
@@ -15,12 +18,15 @@
       "description": "$setting.pickup_assist.description",
       "option": [
         "AssistPickupMode",
+        "AssistWalkHoldTiming",
         "AssistPickupAllowPick",
         "AssistPickupAllowHarvest",
         "AssistPickupAllowSnowball",
         "AssistPickupAllowOpen",
         "AssistPickupWhitelist",
-        "AssistPickupBlacklist"
+        "AssistPickupBlacklist",
+        "AssistAutoWaterTiming",
+        "AssistAutoChopTiming"
       ],
       "default_expand": false
     }
@@ -77,6 +83,37 @@
           }
         }
       ]
+    },
+    "AssistWalkHoldTiming": {
+      "type": "input",
+      "label": "$option.AssistWalkHoldTiming.label",
+      "description": "$option.AssistWalkHoldTiming.description",
+      "inputs": [
+        {
+          "name": "walk_advance_s",
+          "label": "$option.AssistWalkHoldTiming.input.walk_advance_s.label",
+          "default": "0",
+          "placeholder": "0.25",
+          "verify": "^\\s*(0(\\.[0-9]{1,2})?|1(\\.[0-4][0-9]?|\\.50?)?)\\s*$",
+          "pattern_msg": "$option.AssistWalkHoldTiming.input.walk_advance_s.pattern_msg"
+        },
+        {
+          "name": "walk_hold_s",
+          "label": "$option.AssistWalkHoldTiming.input.walk_hold_s.label",
+          "default": "0.65",
+          "placeholder": "0.65",
+          "verify": "^\\s*(0\\.[2-9][0-9]?|[1-2](\\.[0-9]{1,2})?|3(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistWalkHoldTiming.input.walk_hold_s.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_Assist_PickupFilter": {
+          "custom_action_param": {
+            "walk_advance_s": "{walk_advance_s}",
+            "walk_hold_s": "{walk_hold_s}"
+          }
+        }
+      }
     },
     "AssistPickupAllowPick": {
       "type": "switch",
@@ -445,6 +482,116 @@
           }
         }
       ]
+    },
+    "AssistAutoWaterTiming": {
+      "type": "input",
+      "label": "$option.AssistAutoWaterTiming.label",
+      "description": "$option.AssistAutoWaterTiming.description",
+      "inputs": [
+        {
+          "name": "walk_s",
+          "label": "$option.AssistAutoWaterTiming.input.walk_s.label",
+          "default": "0",
+          "placeholder": "0",
+          "verify": "^\\s*([0-4](\\.[0-9]{1,2})?|5(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoWaterTiming.input.walk_s.pattern_msg"
+        },
+        {
+          "name": "water_s",
+          "label": "$option.AssistAutoWaterTiming.input.water_s.label",
+          "default": "0.50",
+          "placeholder": "0.50",
+          "verify": "^\\s*(0\\.[1-9][0-9]?|[1-4](\\.[0-9]{1,2})?|5(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoWaterTiming.input.water_s.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_Assist_AutoWaterConfig": {
+          "custom_action_param": {
+            "walk_s": "{walk_s}",
+            "water_s": "{water_s}"
+          }
+        }
+      }
+    },
+    "AssistAutoChop": {
+      "type": "switch",
+      "label": "$option.AssistAutoChop.label",
+      "description": "$option.AssistAutoChop.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoChop": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoChop": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoChopTiming": {
+      "type": "input",
+      "label": "$option.AssistAutoChopTiming.label",
+      "description": "$option.AssistAutoChopTiming.description",
+      "inputs": [
+        {
+          "name": "chop_hold_s",
+          "label": "$option.AssistAutoChopTiming.input.chop_hold_s.label",
+          "default": "2.50",
+          "placeholder": "2.50",
+          "verify": "^\\s*(0\\.[3-9][0-9]?|[1-9](\\.[0-9]{1,2})?|1[0-4](\\.[0-9]{1,2})?|15(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoChopTiming.input.chop_hold_s.pattern_msg"
+        },
+        {
+          "name": "pickup_hold_s",
+          "label": "$option.AssistAutoChopTiming.input.pickup_hold_s.label",
+          "default": "1.20",
+          "placeholder": "1.20",
+          "verify": "^\\s*([0-4](\\.[0-9]{1,2})?|5(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoChopTiming.input.pickup_hold_s.pattern_msg"
+        },
+        {
+          "name": "step_d_s",
+          "label": "$option.AssistAutoChopTiming.input.step_d_s.label",
+          "default": "0.75",
+          "placeholder": "0.75",
+          "verify": "^\\s*(0\\.[1-9][0-9]?|[1-4](\\.[0-9]{1,2})?|5(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoChopTiming.input.step_d_s.pattern_msg"
+        },
+        {
+          "name": "face_w_s",
+          "label": "$option.AssistAutoChopTiming.input.face_w_s.label",
+          "default": "0.06",
+          "placeholder": "0.06",
+          "verify": "^\\s*(0(\\.[0-9]{1,2})?|1(\\.0{1,2})?)\\s*$",
+          "pattern_msg": "$option.AssistAutoChopTiming.input.face_w_s.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_Assist_AutoChopConfig": {
+          "custom_action_param": {
+            "chop_hold_s": "{chop_hold_s}",
+            "pickup_hold_s": "{pickup_hold_s}",
+            "step_d_s": "{step_d_s}",
+            "face_w_s": "{face_w_s}"
+          }
+        }
+      }
     },
     "AssistAutoCatch": {
       "type": "switch",

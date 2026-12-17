@@ -36,7 +36,9 @@
       "allow_snowball": false,
       "allow_open": false,
       "blacklist": "",
-      "whitelist": ""
+      "whitelist": "",
+      "walk_advance_s": "0",
+      "walk_hold_s": "0.65"
     }
   },
   "MaaPetit_Assist_Fishing": {
@@ -72,6 +74,31 @@
     "custom_action": "maapetit.feature_settings",
     "custom_action_param": {
       "value": false
+    }
+  },
+  "MaaPetit_Assist_AutoWaterConfig": {
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "walk_s": "0",
+      "water_s": "0.50"
+    }
+  },
+  "MaaPetit_Assist_AutoChop": {
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "value": false
+    }
+  },
+  "MaaPetit_Assist_AutoChopConfig": {
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "chop_hold_s": "2.50",
+      "pickup_hold_s": "1.20",
+      "step_d_s": "0.75",
+      "face_w_s": "0.06"
     }
   },
   "MaaPetit_Assist_AutoCatch": {

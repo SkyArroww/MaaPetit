@@ -2251,7 +2251,22 @@ export default {
       AssistAutoWater: {
         label: 'Tưới nước một phím',
         shortLabel: 'Tưới nước',
-        hint: 'Giữ Tiến (W) và Chuột trái ở tiền cảnh để tưới nước, tự giữ lại sau khi ăn xong',
+        hint: 'Đi W=0 để giữ liên tục W+Chuột trái; >0 để tưới từng bước, tự bù tưới sau khi ăn',
+      },
+      AssistAutoChop: {
+        label: 'Chặt cây hàng chuẩn',
+        shortLabel: 'Chặt cây',
+        hint: 'Hàng 1-0-0: Giữ chuột trái chặt → Giữ F nhặt → Giữ D sang phải → Nhấn W quay mặt, tự chặt bù sau khi ăn',
+      },
+      AssistTimingFields: {
+        walk_advance_s: 'Vào tâm(s)',
+        walk_hold_s: 'Giữ F(s)',
+        walk_s: 'Đi W(s,0=liên)',
+        water_s: 'Tưới(s)',
+        chop_hold_s: 'Chặt(s)',
+        pickup_hold_s: 'Nhặt F(s)',
+        step_d_s: 'Sang D(s)',
+        face_w_s: 'Quay W(s)',
       },
       AssistAutoCatch: {
         label: 'Tự động bắt sinh vật bờ biển',

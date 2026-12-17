@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import {
+  Axe,
   BookOpen,
   Bug,
   ChevronsUp,
@@ -56,6 +57,7 @@ export const ASSIST_ITEMS: readonly AssistItemMeta[] = [
   { key: 'AssistAutoSprint', category: 'explore', icon: Rabbit },
   { key: 'AssistAutoEat', category: 'explore', icon: Utensils },
   { key: 'AssistAutoWater', category: 'activity', icon: Droplets },
+  { key: 'AssistAutoChop', category: 'activity', icon: Axe },
   { key: 'AssistFishing', category: 'activity', icon: Fish },
   { key: 'AssistAutoCatch', category: 'activity', icon: Shell },
   { key: 'AssistAutoBug', category: 'activity', icon: Bug },
@@ -112,7 +114,8 @@ export function ResidentAssistModal({
   const { t } = useTranslation();
   const language = useAppStore((state) => state.language);
   const explorationSettings = useAppStore((state) => state.explorationSettings);
-  const pickupModeOption = useAppStore((state) => state.globalOptionValues.AssistPickupMode);
+  const globalOptionValues = useAppStore((state) => state.globalOptionValues);
+  const pickupModeOption = globalOptionValues.AssistPickupMode;
   const pickupMode: PickupMode =
     pickupModeOption?.type === 'select' &&
     (pickupModeOption.caseName === 'hold' ||
@@ -120,6 +123,29 @@ export function ResidentAssistModal({
       pickupModeOption.caseName === 'walk_hold')
       ? pickupModeOption.caseName
       : 'tap';
+
+  const getTimingValue = (optionKey: string, field: string, fallback: string): string => {
+    const opt = globalOptionValues[optionKey];
+    if (opt?.type === 'input' && typeof opt.values?.[field] === 'string') {
+      return opt.values[field];
+    }
+    return fallback;
+  };
+
+  const setTimingValue = (
+    optionKey: string,
+    defaults: Record<string, string>,
+    field: string,
+    next: string,
+  ) => {
+    const opt = useAppStore.getState().globalOptionValues[optionKey];
+    const current = opt?.type === 'input' ? { ...defaults, ...opt.values } : { ...defaults };
+    current[field] = next;
+    useAppStore.getState().setGlobalOptionValue(optionKey, {
+      type: 'input',
+      values: current,
+    });
+  };
   const { enabled: assistEnabled, status: assistStatus, error: assistError } =
     useExplorationStore();
   const isPage = variant === 'page';
@@ -552,30 +578,135 @@ export function ResidentAssistModal({
                             </p>
                             {item.key === 'AssistPickup' && (
                               <div
-                                className="mt-2 flex flex-wrap gap-1.5"
+                                className="mt-2 space-y-2"
                                 onClick={(event) => event.stopPropagation()}
                               >
-                                {PICKUP_MODES.map((mode) => {
-                                  const active = pickupMode === mode;
-                                  return (
-                                    <button
-                                      key={mode}
-                                      type="button"
-                                      onClick={(event) => {
-                                        event.stopPropagation();
-                                        handleSelectPickupMode(mode);
-                                      }}
-                                      className={clsx(
-                                        'h-6 rounded-full border px-2.5 text-xs font-medium transition-colors',
-                                        active
-                                          ? 'border-[var(--mp-selected-border)] bg-[var(--mp-accent-soft)] text-accent font-semibold'
-                                          : 'border-border bg-bg-canvas text-text-secondary hover:border-accent/40 hover:text-text-primary',
-                                      )}
-                                    >
-                                      {t(`residentAssist.features.AssistPickupModes.${mode}`)}
-                                    </button>
-                                  );
-                                })}
+                                <div className="flex flex-wrap gap-1.5">
+                                  {PICKUP_MODES.map((mode) => {
+                                    const active = pickupMode === mode;
+                                    return (
+                                      <button
+                                        key={mode}
+                                        type="button"
+                                        onClick={(event) => {
+                                          event.stopPropagation();
+                                          handleSelectPickupMode(mode);
+                                        }}
+                                        className={clsx(
+                                          'h-6 rounded-full border px-2.5 text-xs font-medium transition-colors',
+                                          active
+                                            ? 'border-[var(--mp-selected-border)] bg-[var(--mp-accent-soft)] text-accent font-semibold'
+                                            : 'border-border bg-bg-canvas text-text-secondary hover:border-accent/40 hover:text-text-primary',
+                                        )}
+                                      >
+                                        {t(`residentAssist.features.AssistPickupModes.${mode}`)}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                                {pickupMode === 'walk_hold' && (
+                                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-text-secondary">
+                                    {(
+                                      [
+                                        { field: 'walk_advance_s', def: '0', min: 0, max: 1.5, step: 0.05 },
+                                        { field: 'walk_hold_s', def: '0.65', min: 0.2, max: 3, step: 0.05 },
+                                      ] as const
+                                    ).map(({ field, def, min, max, step }) => (
+                                      <label key={field} className="inline-flex items-center gap-1">
+                                        <span>{t(`residentAssist.features.AssistTimingFields.${field}`)}</span>
+                                        <input
+                                          type="number"
+                                          min={min}
+                                          max={max}
+                                          step={step}
+                                          value={getTimingValue('AssistWalkHoldTiming', field, def)}
+                                          onChange={(e) =>
+                                            setTimingValue(
+                                              'AssistWalkHoldTiming',
+                                              { walk_advance_s: '0', walk_hold_s: '0.65' },
+                                              field,
+                                              e.target.value,
+                                            )
+                                          }
+                                          className="h-6 w-16 rounded-md border border-border bg-bg-canvas px-1.5 text-xs text-text-primary focus:border-accent focus:outline-none"
+                                        />
+                                      </label>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                            {item.key === 'AssistAutoWater' && (
+                              <div
+                                className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-text-secondary"
+                                onClick={(event) => event.stopPropagation()}
+                              >
+                                {(
+                                  [
+                                    { field: 'walk_s', def: '0', min: 0, max: 5, step: 0.05 },
+                                    { field: 'water_s', def: '0.50', min: 0.1, max: 5, step: 0.05 },
+                                  ] as const
+                                ).map(({ field, def, min, max, step }) => (
+                                  <label key={field} className="inline-flex items-center gap-1">
+                                    <span>{t(`residentAssist.features.AssistTimingFields.${field}`)}</span>
+                                    <input
+                                      type="number"
+                                      min={min}
+                                      max={max}
+                                      step={step}
+                                      value={getTimingValue('AssistAutoWaterTiming', field, def)}
+                                      onChange={(e) =>
+                                        setTimingValue(
+                                          'AssistAutoWaterTiming',
+                                          { walk_s: '0', water_s: '0.50' },
+                                          field,
+                                          e.target.value,
+                                        )
+                                      }
+                                      className="h-6 w-16 rounded-md border border-border bg-bg-canvas px-1.5 text-xs text-text-primary focus:border-accent focus:outline-none"
+                                    />
+                                  </label>
+                                ))}
+                              </div>
+                            )}
+                            {item.key === 'AssistAutoChop' && (
+                              <div
+                                className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-text-secondary"
+                                onClick={(event) => event.stopPropagation()}
+                              >
+                                {(
+                                  [
+                                    { field: 'chop_hold_s', def: '2.50', min: 0.3, max: 15, step: 0.1 },
+                                    { field: 'pickup_hold_s', def: '1.20', min: 0, max: 5, step: 0.1 },
+                                    { field: 'step_d_s', def: '0.75', min: 0.1, max: 5, step: 0.05 },
+                                    { field: 'face_w_s', def: '0.06', min: 0, max: 1, step: 0.01 },
+                                  ] as const
+                                ).map(({ field, def, min, max, step }) => (
+                                  <label key={field} className="inline-flex items-center gap-1">
+                                    <span>{t(`residentAssist.features.AssistTimingFields.${field}`)}</span>
+                                    <input
+                                      type="number"
+                                      min={min}
+                                      max={max}
+                                      step={step}
+                                      value={getTimingValue('AssistAutoChopTiming', field, def)}
+                                      onChange={(e) =>
+                                        setTimingValue(
+                                          'AssistAutoChopTiming',
+                                          {
+                                            chop_hold_s: '2.50',
+                                            pickup_hold_s: '1.20',
+                                            step_d_s: '0.75',
+                                            face_w_s: '0.06',
+                                          },
+                                          field,
+                                          e.target.value,
+                                        )
+                                      }
+                                      className="h-6 w-16 rounded-md border border-border bg-bg-canvas px-1.5 text-xs text-text-primary focus:border-accent focus:outline-none"
+                                    />
+                                  </label>
+                                ))}
                               </div>
                             )}
                           </div>

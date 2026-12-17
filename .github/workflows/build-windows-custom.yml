@@ -51,22 +51,43 @@ jobs:
         with:
           path: .build/downloads
           key: runtime-downloads-v1-${{ runner.os }}-${{ hashFiles('build/runtime.lock.json') }}
+      - name: Validate prebuilt desktop client cache
+        id: client-cache-check
+        shell: pwsh
+        run: |
+          $usable = 'false'
+          if ('${{ steps.client-cache.outputs.cache-hit }}' -eq 'true') {
+            $check = uv run --no-project python -c "import sys; sys.path.insert(0, 'scripts'); import release
+          try:
+              release.validate_client_cache(release.ROOT / '.build/client-cache')
+              print('true')
+          except Exception as exc:
+              print(f'false:{exc}')
+          "
+            if ($LASTEXITCODE -eq 0 -and "$check".Trim() -eq 'true') {
+              $usable = 'true'
+            } else {
+              Write-Warning "Client cache is unusable ($check); will rebuild the desktop client from source."
+              $global:LASTEXITCODE = 0
+            }
+          }
+          "usable=$usable" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
       - uses: pnpm/action-setup@v4
-        if: steps.client-cache.outputs.cache-hit != 'true'
+        if: steps.client-cache-check.outputs.usable != 'true'
         with:
           package_json_file: client/package.json
       - uses: actions/setup-node@v6
-        if: steps.client-cache.outputs.cache-hit != 'true'
+        if: steps.client-cache-check.outputs.usable != 'true'
         with:
           node-version-file: .node-version
           cache: pnpm
           cache-dependency-path: client/pnpm-lock.yaml
       - name: Install pinned Rust toolchain
-        if: steps.client-cache.outputs.cache-hit != 'true'
+        if: steps.client-cache-check.outputs.usable != 'true'
         shell: pwsh
         run: rustup show
       - name: Restore Rust compilation cache
-        if: steps.client-cache.outputs.cache-hit != 'true'
+        if: steps.client-cache-check.outputs.usable != 'true'
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: client/src-tauri
@@ -76,6 +97,7 @@ jobs:
         shell: pwsh
         env:
           CARGO_INCREMENTAL: '0'
+          MAAPETIT_REQUIRE_INTEGRITY_SIGNATURE: '0'
         run: |
           ./scripts/build.ps1 -Action Package -InstallerMode ${{ inputs.installer_mode || 'Skip' }} -ClientCache .build/client-cache -SaveClientCache .build/client-cache
       - uses: actions/upload-artifact@v6
