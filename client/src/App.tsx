@@ -452,6 +452,7 @@ function App() {
       !updateStartupReady
       || loadingState !== 'success'
       || !isTauri()
+      || projectInterface?.auto_update_ui === false
       || import.meta.env.DEV
       || isDebugVersion(projectInterface?.version)
     ) {
@@ -465,12 +466,18 @@ function App() {
   }, [
     updateStartupReady,
     loadingState,
+    projectInterface?.auto_update_ui,
     projectInterface?.version,
   ]);
 
   // 监听任务 / 常驻辅助空闲与更新下载完成，空闲后自动安装并重启
   useEffect(() => {
-    if (!isTauri() || import.meta.env.DEV || isDebugVersion(projectInterface?.version)) {
+    if (
+      !isTauri()
+      || projectInterface?.auto_update_ui === false
+      || import.meta.env.DEV
+      || isDebugVersion(projectInterface?.version)
+    ) {
       return;
     }
     const unsubApp = useAppStore.subscribe((state, prev) => {
@@ -1029,7 +1036,7 @@ function App() {
       // 调试版本跳过待安装更新检测
       let pendingUpdatePath: string | null = null;
       let hasPendingUpdate = false;
-      if (!isDebugVersion(result.interface.version)) {
+      if (!isDebugVersion(result.interface.version) && result.interface.auto_update_ui !== false) {
         const pendingUpdate = await getPendingUpdateInfo(result.interface.version);
         if (pendingUpdate) {
           pendingUpdatePath = pendingUpdate.downloadSavePath ?? null;
@@ -1060,7 +1067,7 @@ function App() {
       }
 
       // 启动时若已有下载好的待安装包，先自动安装并重启到新版本再执行任务；失败或外部安装程序时再继续启动任务。
-      if (hasPendingUpdate && isTauri() && !import.meta.env.DEV) {
+      if (hasPendingUpdate && isTauri() && !import.meta.env.DEV && result.interface.auto_update_ui !== false) {
         const installed = await tryAutoInstallUpdate();
         if (installed && useAppStore.getState().installStatus === 'completed') {
           return;

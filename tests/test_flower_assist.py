@@ -451,12 +451,15 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
 
         eat_tapped = [False]
 
-        def _fake_tap_food(code: int) -> bool:
-            eat_tapped[0] = True
-            adapter.events.append(("eat_z", code))
-            return True
+        def _fake_press_key(name: str, post_delay: float = 0.0) -> bool:
+            del post_delay
+            if name == "food":
+                eat_tapped[0] = True
+                adapter.events.append(("eat_z", z_code))
+                return True
+            return False
 
-        exp._tap_food = _fake_tap_food
+        exp.press_key = _fake_press_key
 
         class _FakeFoodVision:
             ready = True
@@ -470,6 +473,11 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             def eat_rejected(self, _frame) -> bool:
                 return False
 
+            def inspect(self, _frame) -> FoodStatus:
+                if now[0] >= 20.6 and not eat_tapped[0]:
+                    return FoodStatus(hud_visible=True, hunger_zero=True, food_configured=True)
+                return FoodStatus(hud_visible=True, hunger_zero=False, food_configured=True)
+
             def inspect_resident(self, _frame, *, hud_clear: bool, now: float) -> FoodStatus:
                 del hud_clear
                 if now >= 20.6 and not eat_tapped[0]:
@@ -481,9 +489,9 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             patch.object(exp_mod, "wall_time", clock),
             patch.object(exp_mod, "node_action_params", side_effect=lambda _ctx, name: nparams.get(name, {})),
             patch.object(fa_mod, "is_any_key_down", return_value=False),
-            patch("maapetit.agent.food_vision.FoodVision", _FakeFoodVision),
-            patch("maapetit.agent.food_vision.is_food_bag", return_value=False),
-            patch("maapetit.agent.food_vision.dismiss_overeat_confirm", return_value=False),
+            patch("maapetit.agent.stamina.FoodVision", _FakeFoodVision),
+            patch("maapetit.agent.stamina.engine.is_food_bag", return_value=False),
+            patch("maapetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
             patch("maapetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
             patch("maapetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
             patch("maapetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
@@ -541,12 +549,15 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
 
         eat_tapped = [False]
 
-        def _fake_tap_food(code: int) -> bool:
-            eat_tapped[0] = True
-            adapter.events.append(("eat_z", code))
-            return True
+        def _fake_press_key(name: str, post_delay: float = 0.0) -> bool:
+            del post_delay
+            if name == "food":
+                eat_tapped[0] = True
+                adapter.events.append(("eat_z", z_code))
+                return True
+            return False
 
-        exp._tap_food = _fake_tap_food
+        exp.press_key = _fake_press_key
 
         class _FakeFoodVision:
             ready = True
@@ -560,6 +571,11 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             def eat_rejected(self, _frame) -> bool:
                 return False
 
+            def inspect(self, _frame) -> FoodStatus:
+                if now[0] >= 30.45 and not eat_tapped[0]:
+                    return FoodStatus(hud_visible=True, hunger_zero=True, food_configured=True)
+                return FoodStatus(hud_visible=True, hunger_zero=False, food_configured=True)
+
             def inspect_resident(self, _frame, *, hud_clear: bool, now: float) -> FoodStatus:
                 del hud_clear
                 # Trigger hunger mid-chop at t >= 30.45
@@ -572,9 +588,9 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             patch.object(exp_mod, "wall_time", clock),
             patch.object(exp_mod, "node_action_params", side_effect=lambda _ctx, name: nparams.get(name, {})),
             patch.object(fa_mod, "is_any_key_down", return_value=False),
-            patch("maapetit.agent.food_vision.FoodVision", _FakeFoodVision),
-            patch("maapetit.agent.food_vision.is_food_bag", return_value=False),
-            patch("maapetit.agent.food_vision.dismiss_overeat_confirm", return_value=False),
+            patch("maapetit.agent.stamina.FoodVision", _FakeFoodVision),
+            patch("maapetit.agent.stamina.engine.is_food_bag", return_value=False),
+            patch("maapetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
             patch("maapetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
             patch("maapetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
             patch("maapetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
