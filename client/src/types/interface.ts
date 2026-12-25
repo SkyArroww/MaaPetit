@@ -37,6 +37,8 @@ export interface ProjectInterface {
   pretask?: PretaskItem | PretaskItem[];
   /** v2.9.0: 匿名遥测（数据埋点）配置容器 */
   telemetry?: TelemetryConfig;
+  auto_update_ui?: boolean;
+  auto_update_maafw?: boolean;
 }
 
 /**
