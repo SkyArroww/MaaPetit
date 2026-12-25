@@ -20,6 +20,7 @@ export function useAutoInstallOnIdle(bindings: AppBindings) {
       !updateStartupReady
       || loadingState !== 'success'
       || !isTauri()
+      || projectInterface?.auto_update_ui === false
       || import.meta.env.DEV
       || isDebugVersion(projectInterface?.version)
     ) {
@@ -62,6 +63,6 @@ export function useAutoInstallOnIdle(bindings: AppBindings) {
       unsubExploration();
       window.clearInterval(idlePoll);
     };
-  }, [updateStartupReady, loadingState, projectInterface?.version]);
+  }, [updateStartupReady, loadingState, projectInterface?.version, projectInterface?.auto_update_ui]);
   return setUpdateStartupReady;
 }

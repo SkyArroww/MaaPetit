@@ -532,7 +532,7 @@ export function useAppStartup(
       // 检查是否有待安装的更新（上次下载完成但未安装）
       // 调试版本跳过待安装更新检测
       let hasPendingUpdate = false;
-      if (!isDebugVersion(result.interface.version)) {
+      if (!isDebugVersion(result.interface.version) && result.interface.auto_update_ui !== false) {
         const { channel } = useAppStore.getState().mirrorChyanSettings;
         const pendingUpdate = await getPendingUpdateInfo(result.interface.version, channel);
         const current = useAppStore.getState();
@@ -563,7 +563,7 @@ export function useAppStartup(
       }
 
       // 启动时若已有下载好的待安装包，先自动安装并重启到新版本再执行任务；失败或外部安装程序时再继续启动任务。
-      if (hasPendingUpdate && isTauri() && !import.meta.env.DEV) {
+      if (hasPendingUpdate && isTauri() && !import.meta.env.DEV && result.interface.auto_update_ui !== false) {
         const installed = await tryAutoInstallUpdate();
         if (installed && useAppStore.getState().installStatus === 'completed') {
           return;

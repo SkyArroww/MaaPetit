@@ -30,8 +30,8 @@
       "coastal_sample_endpoint": "https://diagnostics.maanikki.cn/maapetit-diagnostics/coastal-samples/upload"
     }
   },
-  "auto_update_ui": true,
-  "auto_update_maafw": true,
+  "auto_update_ui": false,
+  "auto_update_maafw": false,
   "icon": "resource/icon.png",
   "agent_OS": [
     "win",

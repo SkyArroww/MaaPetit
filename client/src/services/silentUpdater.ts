@@ -124,6 +124,7 @@ export async function startUpdateDownload(info: UpdateInfo | null = useAppStore.
   const state = useAppStore.getState();
   if (
     !isTauri()
+    || state.projectInterface?.auto_update_ui === false
     || !platformHasInstallableUpdate()
     || !info?.downloadUrl
     || state.downloadStatus === 'downloading'
@@ -224,6 +225,7 @@ export async function checkForSilentUpdate(force = false, onFailure?: () => void
   const state = useAppStore.getState(), project = state.projectInterface;
   if (
     !isTauri()
+    || project?.auto_update_ui === false
     || import.meta.env.DEV
     || isDebugVersion(project?.version)
     || !project?.version
@@ -374,6 +376,7 @@ export async function applyUpdateAndRestart(
   if (
     applying
     || !isTauri()
+    || state.projectInterface?.auto_update_ui === false
     || state.downloadStatus !== 'completed'
     || !allowedInstallStates.includes(state.installStatus)
     || !state.updateInfo
