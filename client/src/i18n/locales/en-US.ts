@@ -2676,6 +2676,7 @@ export default {
         tap: 'Tap (Coral/Shells)',
         hold: 'Hold (Flowers)',
         step_forward: 'Step Forward (Trees)',
+        walk_hold: 'Walk & Hold (Flowers)',
       },
       AssistFishing: {
         label: 'Auto-Reel Fishing',
@@ -2696,6 +2697,26 @@ export default {
         label: 'Auto-Sprint',
         shortLabel: 'Sprint',
         hint: 'While moving in the foreground, checks the bottom-right running icon and presses Shift to sprint',
+      },
+      AssistAutoWater: {
+        label: 'One-Key Watering',
+        shortLabel: 'Water',
+        hint: 'Set Walk=0 for continuous W+LMB, or >0 for step-watering; re-waters after eating',
+      },
+      AssistAutoChop: {
+        label: 'Standard Orchard Chop',
+        shortLabel: 'Chop',
+        hint: '1-0-0 row: Hold LMB -> Hold F -> Step D -> Tap W; compensates chop time after eating',
+      },
+      AssistTimingFields: {
+        walk_advance_s: 'Center(s)',
+        walk_hold_s: 'Hold F(s)',
+        walk_s: 'Walk W(s,0=cont)',
+        water_s: 'Water(s)',
+        chop_hold_s: 'Chop(s)',
+        pickup_hold_s: 'Pick F(s)',
+        step_d_s: 'Step D(s)',
+        face_w_s: 'Face W(s)',
       },
       AssistAutoCatch: {
         label: 'Auto-Clamming',

@@ -2552,6 +2552,7 @@ export default {
         tap: 'Nhấn (San hô/Vỏ sò)',
         hold: 'Giữ (Hoa)',
         step_forward: 'Bước tới (Cây)',
+        walk_hold: 'Đi thẳng & Giữ (Hoa)',
       },
       AssistFishing: {
         label: 'Tự động kéo cần câu cá',
@@ -2572,6 +2573,26 @@ export default {
         label: 'Tự động chạy nhanh',
         shortLabel: 'Chạy nhanh',
         hint: 'Khi đang di chuyển ở tiền cảnh, kiểm tra biểu tượng chạy góc dưới bên phải và nhấn Shift để chạy nhanh',
+      },
+      AssistAutoWater: {
+        label: 'Tưới nước một phím',
+        shortLabel: 'Tưới nước',
+        hint: 'Đi W=0 để giữ liên tục W+Chuột trái; >0 để tưới từng bước, tự bù tưới sau khi ăn',
+      },
+      AssistAutoChop: {
+        label: 'Chặt cây hàng chuẩn',
+        shortLabel: 'Chặt cây',
+        hint: 'Hàng 1-0-0: Giữ chuột trái chặt → Giữ F nhặt → Giữ D sang phải → Nhấn W quay mặt, tự chặt bù sau khi ăn',
+      },
+      AssistTimingFields: {
+        walk_advance_s: 'Vào tâm(s)',
+        walk_hold_s: 'Giữ F(s)',
+        walk_s: 'Đi W(s,0=liên)',
+        water_s: 'Tưới(s)',
+        chop_hold_s: 'Chặt(s)',
+        pickup_hold_s: 'Nhặt F(s)',
+        step_d_s: 'Sang D(s)',
+        face_w_s: 'Quay W(s)',
       },
       AssistAutoCatch: {
         label: 'Tự động bắt sinh vật bờ biển',

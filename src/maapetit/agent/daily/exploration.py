@@ -25,6 +25,14 @@ from maapetit.agent.client_events import confirmed, trace_now
 from maapetit.agent.img_types import F32Array, Frame, I16Array
 from maapetit.agent.client_config import node_action_params
 from maapetit.agent.daily.catalog import DEFAULT_DIALOGUE_CHOICE_BLACKLIST
+from maapetit.agent.daily.flower_assist import (
+    AutoChopConfig,
+    AutoChopController,
+    AutoWaterConfig,
+    AutoWaterController,
+    WalkHoldConfig,
+    WalkHoldPickupController,
+)
 from maapetit.agent.daily.runtime import RESOURCE, Runtime
 from maapetit.agent.game_keys import Binding
 from maapetit.agent.game_view import (
@@ -119,6 +127,14 @@ class Exploration(Runtime):
     DIALOGUE_BURST_GRACE = 0.35
     PICKUP_INTERVAL = 0.20
     PICKUP_COOLDOWN = 0.24
+    WALK_HOLD_PICKUP_INTERVAL = 0.08
+    WALK_HOLD_PICKUP_COOLDOWN = 0.08
+    AUTO_WATER_INTERVAL = 0.10
+    AUTO_WATER_COOLDOWN = 0.10
+    AUTO_WATER_STEP_INTERVAL = 0.04
+    AUTO_CHOP_INTERVAL = 0.04
+    AUTO_CHOP_COOLDOWN = 0.04
+    AUTO_EAT_ACTIVE_TOOL_INTERVAL = 0.30
     FISHING_INTERVAL = 0.10
     FISHING_COOLDOWN = 0.80
     AUTO_EAT_INTERVAL = 0.60
@@ -160,11 +176,12 @@ class Exploration(Runtime):
     CHOICE_COOLDOWN = 0.16
     SAME_TEARDROP_RETRY_GUARD = 0.45
     SAME_CHOICE_RETRY_GUARD = 0.48
-    PICKUP_MODES = ("tap", "hold", "step_forward")
+    PICKUP_MODES = ("tap", "hold", "step_forward", "walk_hold")
     PICKUP_MODE_LABELS = {
         "tap": "点按拾取",
         "hold": "长按拾取",
         "step_forward": "向前一步拾取",
+        "walk_hold": "直线前进长按拾取",
     }
     PICKUP_HOLD_SECONDS = 0.65
     PICKUP_STEP_FORWARD_SECONDS = 0.22
@@ -752,13 +769,16 @@ class Exploration(Runtime):
         adapter: ForegroundInput,
         foreground: bool,
         mode: str = "tap",
+        *,
+        hold_seconds: float | None = None,
     ) -> bool:
         # 3D world interact (`F`) requires foreground focus in 《星布谷地》.
         if not foreground:
             return False
         binding = self.game_keys.get("interact")
-        if mode == "hold":
-            return self._hold_binding_interruptible(adapter, binding, self.PICKUP_HOLD_SECONDS)
+        eff_hold = self.PICKUP_HOLD_SECONDS if hold_seconds is None else max(0.10, float(hold_seconds))
+        if mode in ("hold", "walk_hold"):
+            return self._hold_binding_interruptible(adapter, binding, eff_hold)
         if mode == "step_forward":
             acted = self._hold_binding_interruptible(adapter, binding, self.PICKUP_HOLD_SECONDS)
             if not acted or self.stopped or not adapter.foreground():
@@ -841,6 +861,8 @@ class Exploration(Runtime):
         auto_eat_on = self._feature_enabled("MaaPetit_Assist_AutoEat", False)
         auto_jump_on = self._feature_enabled("MaaPetit_Assist_AutoJump", False)
         auto_sprint_on = self._feature_enabled("MaaPetit_Assist_AutoSprint", False)
+        auto_water_on = self._feature_enabled("MaaPetit_Assist_AutoWater", False)
+        auto_chop_on = self._feature_enabled("MaaPetit_Assist_AutoChop", False)
         auto_catch_on = self._feature_enabled("MaaPetit_Assist_AutoCatch", False)
         auto_bug_on = self._feature_enabled("MaaPetit_Assist_AutoBug", False)
         rhythm_on = self._feature_enabled("MaaPetit_Assist_Rhythm", False)
@@ -858,6 +880,8 @@ class Exploration(Runtime):
             auto_eat_on,
             auto_jump_on,
             auto_sprint_on,
+            auto_water_on,
+            auto_chop_on,
             auto_catch_on,
             auto_bug_on,
             rhythm_on,
@@ -1010,6 +1034,8 @@ class Exploration(Runtime):
             auto_eat_on,
             auto_jump_on,
             auto_sprint_on,
+            auto_water_on,
+            auto_chop_on,
             auto_catch_on,
             auto_bug_on,
             rhythm_on,
@@ -1025,6 +1051,55 @@ class Exploration(Runtime):
         adapter = self._foreground_input()
         binding = self.game_keys.get("skip")
         jump_binding = self.game_keys.get("jump")
+        walk_hold_ctrl = (
+            WalkHoldPickupController(
+                forward=self.game_keys.get("forward"),
+                backward=self.game_keys.get("backward"),
+                config=WalkHoldConfig.from_params(
+                    node_action_params(self.context, "MaaPetit_Assist_PickupFilter")
+                ),
+            )
+            if pickup_on and pickup_mode == "walk_hold"
+            else None
+        )
+        auto_water_cfg = (
+            AutoWaterConfig.from_params(
+                node_action_params(self.context, "MaaPetit_Assist_AutoWaterConfig")
+            )
+            if auto_water_on
+            else AutoWaterConfig()
+        )
+        auto_water_ctrl = (
+            AutoWaterController(
+                forward=self.game_keys.get("forward"),
+                backward=self.game_keys.get("backward"),
+                food=self.game_keys.get("food"),
+                config=auto_water_cfg,
+                log_fn=lambda msg: self.log(msg, detail=True),
+            )
+            if auto_water_on
+            else None
+        )
+        auto_chop_cfg = (
+            AutoChopConfig.from_params(
+                node_action_params(self.context, "MaaPetit_Assist_AutoChopConfig")
+            )
+            if auto_chop_on
+            else AutoChopConfig()
+        )
+        auto_chop_ctrl = (
+            AutoChopController(
+                forward=self.game_keys.get("forward"),
+                right=self.game_keys.get("right"),
+                interact=self.game_keys.get("interact"),
+                backward=self.game_keys.get("backward"),
+                food=self.game_keys.get("food"),
+                config=auto_chop_cfg,
+                log_fn=lambda msg: self.log(msg, detail=True),
+            )
+            if auto_chop_on
+            else None
+        )
         sprint_movement_keys: tuple[int, ...] = ()
         if auto_sprint_on:
             movement = (self.game_keys.get(name) for name in ("forward", "backward", "left", "right"))
@@ -1077,6 +1152,17 @@ class Exploration(Runtime):
             enabled_desc.append("自动跳跃（右侧黄色跳跃提示出现时自动按空格）")
         if auto_sprint_on:
             enabled_desc.append("自动疾跑（前台移动时识别右下角跑步图标并按 Shift）")
+        if auto_water_on:
+            if auto_water_cfg.step_mode:
+                enabled_desc.append(
+                    f"一键浇水（步进模式：浇水 {auto_water_cfg.water_s:g}s / 前进 {auto_water_cfg.walk_s:g}s，吃食打断后自动补浇）"
+                )
+            else:
+                enabled_desc.append("一键浇水（前台持续按住前进键与鼠标左键，吃食中断后自动恢复）")
+        if auto_chop_on:
+            enabled_desc.append(
+                f"标准树场砍树（挥斧 {auto_chop_cfg.chop_hold_s:g}s → 拾取 {auto_chop_cfg.pickup_hold_s:g}s → 右移 {auto_chop_cfg.step_d_s:g}s → 面树 {auto_chop_cfg.face_w_s:g}s，吃食打断自动补砍）"
+            )
         if auto_catch_on:
             enabled_desc.append("自动赶海（出现黄色赶海捕捉提示时自动按左键）")
         if auto_bug_on:
@@ -1109,13 +1195,21 @@ class Exploration(Runtime):
             intervals["dialogue"] = self.FOREGROUND_INTERVAL
             cooldowns["dialogue"] = self.TEARDROP_COOLDOWN
         if pickup_on:
-            intervals["pickup"] = self.PICKUP_INTERVAL
-            cooldowns["pickup"] = self.PICKUP_COOLDOWN
+            intervals["pickup"] = (
+                self.WALK_HOLD_PICKUP_INTERVAL if pickup_mode == "walk_hold" else self.PICKUP_INTERVAL
+            )
+            cooldowns["pickup"] = (
+                self.WALK_HOLD_PICKUP_COOLDOWN if pickup_mode == "walk_hold" else self.PICKUP_COOLDOWN
+            )
         if fishing_on:
             intervals["fishing"] = self.FISHING_INTERVAL
             cooldowns["fishing"] = self.FISHING_COOLDOWN
         if auto_eat_on:
-            intervals["auto_eat"] = self.AUTO_EAT_INTERVAL
+            intervals["auto_eat"] = (
+                self.AUTO_EAT_ACTIVE_TOOL_INTERVAL
+                if (auto_water_on or auto_chop_on)
+                else self.AUTO_EAT_INTERVAL
+            )
             cooldowns["auto_eat"] = self.AUTO_EAT_COOLDOWN
         if auto_jump_on:
             intervals["auto_jump"] = self.AUTO_JUMP_INTERVAL
@@ -1123,6 +1217,13 @@ class Exploration(Runtime):
         if auto_sprint_on:
             intervals["auto_sprint"] = self.AUTO_SPRINT_INTERVAL
             cooldowns["auto_sprint"] = self.AUTO_SPRINT_COOLDOWN
+        if auto_water_on:
+            water_iv = self.AUTO_WATER_STEP_INTERVAL if auto_water_cfg.step_mode else self.AUTO_WATER_INTERVAL
+            intervals["auto_water"] = water_iv
+            cooldowns["auto_water"] = water_iv
+        if auto_chop_on:
+            intervals["auto_chop"] = self.AUTO_CHOP_INTERVAL
+            cooldowns["auto_chop"] = self.AUTO_CHOP_COOLDOWN
         if auto_catch_on:
             intervals["auto_catch"] = self.AUTO_CATCH_INTERVAL
             cooldowns["auto_catch"] = self.AUTO_CATCH_COOLDOWN
@@ -1199,6 +1300,14 @@ class Exploration(Runtime):
         bg_capable_names = frozenset({"dialogue", "fishing", "rhythm", "cooking", "crafting"})
         choice_cache = _ChoiceMenuCache()
 
+        def _release_flower_assist() -> None:
+            if auto_chop_ctrl is not None:
+                auto_chop_ctrl.release(adapter)
+            if auto_water_ctrl is not None:
+                auto_water_ctrl.release(adapter)
+            if walk_hold_ctrl is not None:
+                walk_hold_ctrl.release(adapter)
+
         def _reset_choice_cache() -> None:
             choice_cache.reset()
 
@@ -1233,6 +1342,7 @@ class Exploration(Runtime):
                     raise GameWindowClosed("连接的游戏窗口已经关闭。")
                 if adapter.minimized():
                     walking_frames = 0
+                    _release_flower_assist()
                     dialogue_burst_active = False
                     dialogue_miss_since = None
                     dialogue_exit_latched = False
@@ -1256,6 +1366,7 @@ class Exploration(Runtime):
                     # due yet would otherwise leave a pre-defocus miss sitting around until
                     # auto_jump next comes due.
                     _reset_jump_prompt_missing_streak()
+                    _release_flower_assist()
                 can_bg_capture = not adapter.capture_requires_foreground
                 now = wall_time.monotonic()
                 harvest_coord.retry_activity(now)
@@ -1269,17 +1380,32 @@ class Exploration(Runtime):
                         burst_active=dialogue_burst_active,
                     )
                 if pickup_on:
-                    schedule.intervals["pickup"] = self.PICKUP_INTERVAL if foreground else 1.00
+                    pickup_fg_interval = (
+                        self.WALK_HOLD_PICKUP_INTERVAL if pickup_mode == "walk_hold" else self.PICKUP_INTERVAL
+                    )
+                    schedule.intervals["pickup"] = pickup_fg_interval if foreground else 1.00
                 if fishing_on:
                     schedule.intervals["fishing"] = (
                         self.FISHING_INTERVAL if foreground else (0.40 if can_bg_capture else 1.00)
                     )
                 if auto_eat_on:
-                    schedule.intervals["auto_eat"] = self.AUTO_EAT_INTERVAL if foreground else 1.20
+                    eat_fg_interval = (
+                        self.AUTO_EAT_ACTIVE_TOOL_INTERVAL
+                        if (auto_water_on or auto_chop_on)
+                        else self.AUTO_EAT_INTERVAL
+                    )
+                    schedule.intervals["auto_eat"] = eat_fg_interval if foreground else 1.20
                 if auto_jump_on:
                     schedule.intervals["auto_jump"] = self.AUTO_JUMP_INTERVAL if foreground else 1.00
                 if auto_sprint_on:
                     schedule.intervals["auto_sprint"] = self.AUTO_SPRINT_INTERVAL if foreground else 1.00
+                if auto_water_on:
+                    water_fg_iv = (
+                        self.AUTO_WATER_STEP_INTERVAL if auto_water_cfg.step_mode else self.AUTO_WATER_INTERVAL
+                    )
+                    schedule.intervals["auto_water"] = water_fg_iv if foreground else 1.00
+                if auto_chop_on:
+                    schedule.intervals["auto_chop"] = self.AUTO_CHOP_INTERVAL if foreground else 1.00
                 if auto_catch_on:
                     schedule.intervals["auto_catch"] = self.AUTO_CATCH_INTERVAL if foreground else 1.00
                 if auto_bug_on:
@@ -1321,7 +1447,13 @@ class Exploration(Runtime):
                     schedule.checked("auto_sprint", now)
                     due.remove("auto_sprint")
                 if not due:
-                    wait_for = max(0.02, schedule.deadline() - now)
+                    wait_for = max(0.015, schedule.deadline() - now)
+                    if foreground:
+                        for ctrl in (auto_chop_ctrl, auto_water_ctrl):
+                            if ctrl is not None:
+                                hint = ctrl.next_wake_delay(now)
+                                if hint is not None:
+                                    wait_for = min(wait_for, hint)
                     if not self._assist_pause(min(wait_for, 0.12)):
                         break
                     continue
@@ -1374,6 +1506,7 @@ class Exploration(Runtime):
                         self._read_rhythm_song_card(frame, frame_ts, rhythm_audio)
                         b_hit = self._rhythm_vision.detect_banner(frame)
                         if b_hit is not None:
+                            _release_flower_assist()
                             rhythm_acted = True
                             rhythm_runs += 1
                             # Log locally without blocking RPC so Round 1's t_listen stays exact.
@@ -1745,11 +1878,49 @@ class Exploration(Runtime):
                         if force_schedule_mark:
                             schedule.checked("auto_eat", now, acted=False)
                         return frame_cache.eat_blocks_stamina_tools
+                    eat_frame = frame
+                    eat_tab_visible = _get_tab_visible()
+                    if (
+                        self._food_vision is not None
+                        and not stamina.resident.pending
+                        and not stamina.resident.backoff.paused
+                        and now >= stamina.resident.retry_at
+                        and (
+                            (auto_chop_ctrl is not None and auto_chop_ctrl.is_holding)
+                            or (auto_water_ctrl is not None and auto_water_ctrl.is_holding)
+                            or (walk_hold_ctrl is not None and walk_hold_ctrl.is_holding)
+                        )
+                    ):
+                        peek_st = self._food_vision.inspect(frame)
+                        if peek_st.should_eat:
+                            tool_yielded = False
+                            if auto_chop_ctrl is not None and auto_chop_ctrl.is_holding:
+                                auto_chop_ctrl.yield_for_eat(adapter, now=now, pause_fn=self._assist_pause)
+                                tool_yielded = True
+                            if auto_water_ctrl is not None and auto_water_ctrl.is_holding:
+                                auto_water_ctrl.yield_for_eat(
+                                    adapter,
+                                    now=now,
+                                    pause_fn=None if tool_yielded else self._assist_pause,
+                                )
+                                tool_yielded = True
+                            if tool_yielded:
+                                if walk_hold_ctrl is not None:
+                                    walk_hold_ctrl.pause_for(adapter, 0.65, now=now)
+                            elif walk_hold_ctrl is not None and walk_hold_ctrl.is_holding:
+                                walk_hold_ctrl.pause_for(adapter, 0.50, now=now)
+                                self._assist_pause(walk_hold_ctrl.BRAKE_SETTLE_SECONDS)
+                            if not self.stopped and adapter.foreground():
+                                fresh_eat = self._capture_assist()
+                                if fresh_eat is not None:
+                                    eat_frame = fresh_eat
+                                    eat_tab_visible = self._is_tab_hud_visible(fresh_eat)
+                                now = wall_time.monotonic()
                     tick = stamina.tick_resident(
-                        frame, now,
+                        eat_frame, now,
                         is_hud_clear=lambda img: (
                             not dialogue_active_now and now - last_dialogue_seen_at >= 0.60
-                            and self._is_auto_eat_hud_clear(img, tab_visible=_get_tab_visible())
+                            and self._is_auto_eat_hud_clear(img, tab_visible=eat_tab_visible)
                         ),
                         close_bag=lambda: self._press_escape(adapter, foreground=True),
                         dialogue_visible=dialogue_active_now,
@@ -1780,6 +1951,7 @@ class Exploration(Runtime):
                         # 鱼咬钩瞬间鱼竿正抛在水中，强行按 Z 既吃不到食物又会错过提竿时机；
                         # 已通过上方 `not eat_blocks_stamina_tools` 避免与正在进行的进食动画冲突。
                         if bite is not None:
+                            _release_flower_assist()
                             fishing_acted = True
                             reels += 1
                             result = self._run_auto_reel(adapter, self._fishing_vision)
@@ -1934,19 +2106,51 @@ class Exploration(Runtime):
                                 pass
                     schedule.checked("harvest_stats", wall_time.monotonic(), acted=harvest_acted)
 
+                pickup_acted = False
                 if "pickup" in due:
-                    pickup_acted = False
                     # Guard: 3D interact (`F`) requires foreground, never during or right after a dialogue bubble.
                     now_p = wall_time.monotonic()
                     in_dialogue_guard = dialogue_active_now or (now_p - last_dialogue_seen_at) < 0.55
-                    if not in_dialogue_guard and frame is not None and adapter.foreground() and not self.stopped:
+                    if (
+                        in_dialogue_guard
+                        or frame_cache.eat_blocks_stamina_tools
+                        or frame is None
+                        or not adapter.foreground()
+                        or self.stopped
+                    ):
+                        if walk_hold_ctrl is not None:
+                            walk_hold_ctrl.release(adapter)
+                    else:
                         # If dialogue_on is disabled, still double-check no dialogue bubble is open.
                         if not dialogue_on and self._detector.ready and self._detector.detect(frame, include_waiting=True) is not None:
                             last_dialogue_seen_at = now_p
+                            if walk_hold_ctrl is not None:
+                                walk_hold_ctrl.release(adapter)
                         else:
                             p_hit = self._pickup.detect(frame, runtime=self)
                             if p_hit is not None and adapter.foreground() and not self.stopped:
-                                pickup_acted = self._trigger_pickup(adapter, True, mode=pickup_mode)
+                                if auto_chop_ctrl is not None:
+                                    auto_chop_ctrl.release(adapter)
+                                if auto_water_ctrl is not None:
+                                    auto_water_ctrl.release(adapter)
+                                if walk_hold_ctrl is not None:
+                                    walk_hold_ctrl.prepare_for_pickup(
+                                        adapter,
+                                        pause_fn=self._assist_pause,
+                                        is_stopped=lambda: self.stopped,
+                                        now_fn=wall_time.monotonic,
+                                    )
+                                if adapter.foreground() and not self.stopped:
+                                    pickup_acted = self._trigger_pickup(
+                                        adapter,
+                                        True,
+                                        mode=pickup_mode,
+                                        hold_seconds=(
+                                            walk_hold_ctrl.pickup_hold_seconds
+                                            if walk_hold_ctrl is not None
+                                            else None
+                                        ),
+                                    )
                                 if pickup_acted:
                                     pickups += 1
                                     if pickups == 1 or pickups % 20 == 0:
@@ -1954,6 +2158,15 @@ class Exploration(Runtime):
                                             f"自动拾取已触发 {pickups} 次（{p_hit.label} / {p_hit.kind}）。",
                                             detail=True,
                                         )
+                            elif walk_hold_ctrl is not None:
+                                walk_hold_ctrl.on_spot_clear()
+                                if auto_water_ctrl is None and auto_chop_ctrl is None:
+                                    walk_hold_ctrl.ensure_forward(
+                                        adapter,
+                                        self.controller,
+                                        allowed=adapter.foreground() and not self.stopped,
+                                        now=wall_time.monotonic(),
+                                    )
                     schedule.checked("pickup", wall_time.monotonic(), acted=pickup_acted)
 
                 if "auto_jump" in due and has_jump_prompt is not None:
@@ -2037,6 +2250,10 @@ class Exploration(Runtime):
                         cands = _get_yellow_candidates()
                         c_hit = self._tongs_vision.detect(frame, candidates=cands) if cands else None
                         if c_hit is not None and not _check_auto_eat() and adapter.foreground() and not self.stopped:
+                            if auto_chop_ctrl is not None:
+                                auto_chop_ctrl.release(adapter)
+                            if auto_water_ctrl is not None:
+                                auto_water_ctrl.release(adapter)
                             catch_acted = adapter.click_mouse(0, seconds=0.05)
                             if catch_acted:
                                 harvest_coord.activity("shore")
@@ -2048,8 +2265,8 @@ class Exploration(Runtime):
                                     )
                     schedule.checked("auto_catch", wall_time.monotonic(), acted=catch_acted)
 
+                bug_acted = False
                 if "auto_bug" in due and self._bug_vision is not None:
-                    bug_acted = False
                     now_b = wall_time.monotonic()
                     in_dialogue_guard = dialogue_active_now or (now_b - last_dialogue_seen_at) < 0.55
                     if (
@@ -2063,6 +2280,10 @@ class Exploration(Runtime):
                         cands = _get_yellow_candidates()
                         b_hit = self._bug_vision.detect(frame, candidates=cands) if cands else None
                         if b_hit is not None and not _check_auto_eat() and adapter.foreground() and not self.stopped:
+                            if auto_chop_ctrl is not None:
+                                auto_chop_ctrl.release(adapter)
+                            if auto_water_ctrl is not None:
+                                auto_water_ctrl.release(adapter)
                             bug_acted = adapter.click_mouse(0, seconds=0.05)
                             if bug_acted:
                                 harvest_coord.activity("insect")
@@ -2073,6 +2294,70 @@ class Exploration(Runtime):
                                         detail=True,
                                     )
                     schedule.checked("auto_bug", wall_time.monotonic(), acted=bug_acted)
+
+                if "auto_water" in due and auto_water_ctrl is not None:
+                    now_w = wall_time.monotonic()
+                    in_dialogue_guard = dialogue_active_now or (now_w - last_dialogue_seen_at) < 0.55
+                    if (
+                        not in_dialogue_guard
+                        and not dialogue_on
+                        and frame is not None
+                        and self._detector.ready
+                        and self._detector.detect(frame, include_waiting=True) is not None
+                    ):
+                        last_dialogue_seen_at = now_w
+                        in_dialogue_guard = True
+                    water_allowed = (
+                        not in_dialogue_guard
+                        and not pickup_acted
+                        and not catch_acted
+                        and not bug_acted
+                        and auto_chop_ctrl is None
+                        and frame is not None
+                        and adapter.foreground()
+                        and not self.stopped
+                    )
+                    water_holding = auto_water_ctrl.sync(
+                        adapter,
+                        self.controller,
+                        allowed=water_allowed,
+                        eat_blocked=frame_cache.eat_blocks_stamina_tools,
+                        now=now_w,
+                    )
+                    schedule.checked("auto_water", wall_time.monotonic(), acted=water_holding)
+
+                if "auto_chop" in due and auto_chop_ctrl is not None:
+                    now_ch = wall_time.monotonic()
+                    in_dialogue_guard = dialogue_active_now or (now_ch - last_dialogue_seen_at) < 0.55
+                    if (
+                        not in_dialogue_guard
+                        and not dialogue_on
+                        and frame is not None
+                        and self._detector.ready
+                        and self._detector.detect(frame, include_waiting=True) is not None
+                    ):
+                        last_dialogue_seen_at = now_ch
+                        in_dialogue_guard = True
+                    chop_allowed = (
+                        not in_dialogue_guard
+                        and not pickup_acted
+                        and not catch_acted
+                        and not bug_acted
+                        and frame is not None
+                        and adapter.foreground()
+                        and not self.stopped
+                    )
+                    chop_active = auto_chop_ctrl.sync(
+                        adapter,
+                        self.controller,
+                        allowed=chop_allowed,
+                        eat_blocked=frame_cache.eat_blocks_stamina_tools,
+                        now=now_ch,
+                        pause_fn=self._assist_pause,
+                        is_stopped=lambda: self.stopped,
+                        now_fn=wall_time.monotonic,
+                    )
+                    schedule.checked("auto_chop", wall_time.monotonic(), acted=chop_active)
 
                 if "cooking" in due and cook_ctrl is not None:
                     cook_acted = False
@@ -2461,6 +2746,10 @@ class Exploration(Runtime):
                             **assist_counts,
                         },
                     )
+            except Exception:
+                pass
+            try:
+                _release_flower_assist()
             except Exception:
                 pass
             try:

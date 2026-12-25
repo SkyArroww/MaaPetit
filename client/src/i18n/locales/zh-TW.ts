@@ -2630,6 +2630,7 @@ export default {
         tap: '點按（珊瑚/貝殼）',
         hold: '長按（花卉）',
         step_forward: '向前一步（砍樹）',
+        walk_hold: '直線前進（花卉掃採）',
       },
       AssistFishing: {
         label: '自動提竿',
@@ -2650,6 +2651,26 @@ export default {
         label: '自動疾跑',
         shortLabel: '疾跑',
         hint: '遊戲在前景時，移動中辨識右下角跑步圖示，自動按 Shift 疾跑',
+      },
+      AssistAutoWater: {
+        label: '一鍵澆水',
+        shortLabel: '澆水',
+        hint: '前進填 0 為持續按住 W+左鍵；>0 為步進澆水防漏澆，吃食後自動補澆',
+      },
+      AssistAutoChop: {
+        label: '標準樹場砍樹',
+        shortLabel: '砍樹',
+        hint: '1 0 0 1 0 0 樹場：左鍵砍3下 → 長按 F 拾取 → 按 D 右移 → 點按 W 面樹，吃食後自動補砍',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '進中心(s)',
+        walk_hold_s: '長按F(s)',
+        walk_s: '前進W(s,0連按)',
+        water_s: '澆水(s)',
+        chop_hold_s: '揮斧(s)',
+        pickup_hold_s: '拾取F(s)',
+        step_d_s: '右移D(s)',
+        face_w_s: '面樹W(s)',
       },
       AssistAutoCatch: {
         label: '自動趕海',

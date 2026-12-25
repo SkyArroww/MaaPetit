@@ -2672,6 +2672,7 @@ export default {
         tap: 'タップ（サンゴ/貝殻）',
         hold: '長押し（花）',
         step_forward: '一歩前進（伐採）',
+        walk_hold: '前進長押し（花一列）',
       },
       AssistFishing: {
         label: '自動釣り上げ',
@@ -2692,6 +2693,26 @@ export default {
         label: '自動ダッシュ',
         shortLabel: 'ダッシュ',
         hint: 'ゲームが前面にあり、移動中に右下の走行アイコンを確認して Shift でダッシュ',
+      },
+      AssistAutoWater: {
+        label: 'ワンキー水やり',
+        shortLabel: '水やり',
+        hint: '前進0でW+左長押し、>0でステップ水やり（食事中断後に自動再開）',
+      },
+      AssistAutoChop: {
+        label: '標準並木伐採',
+        shortLabel: '伐採',
+        hint: '1-0-0 並木：左長押し伐採 → F長押し回収 → D右移動 → W向き直し（食事後は補伐採）',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '中央進(s)',
+        walk_hold_s: 'F長押し(s)',
+        walk_s: '前進W(s,0連続)',
+        water_s: '水やり(s)',
+        chop_hold_s: '伐採(s)',
+        pickup_hold_s: '回収F(s)',
+        step_d_s: '右移動D(s)',
+        face_w_s: '向きW(s)',
       },
       AssistAutoCatch: {
         label: '自動潮干狩り',

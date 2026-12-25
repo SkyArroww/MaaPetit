@@ -33,6 +33,20 @@ const allAgentFeatures = [
     defaultValue: false,
   },
   {
+    key: 'AssistAutoWater',
+    category: 'activity' as ExplorationCategory,
+    label: '一键浇水',
+    description: '前台自动按住前进键与鼠标左键，或按配置走停步进浇水；吃食打断后自动恢复。',
+    defaultValue: false,
+  },
+  {
+    key: 'AssistAutoChop',
+    category: 'activity' as ExplorationCategory,
+    label: '标准树场砍树',
+    description: '适用于 1 0 0 1 0 0 树场：长按左键挥斧 → 长按 F 拾取 → 按 D 右移 → 点按 W 面树，吃食打断自动补砍。',
+    defaultValue: false,
+  },
+  {
     key: 'AssistAutoEat',
     category: 'explore' as ExplorationCategory,
     label: '自动吃食物',

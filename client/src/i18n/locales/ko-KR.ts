@@ -2660,6 +2660,7 @@ export default {
         tap: '짧게 누르기(산호/조개)',
         hold: '길게 누르기(꽃)',
         step_forward: '앞으로 한 걸음(벌목)',
+        walk_hold: '직진 길게 누르기(꽃)',
       },
       AssistFishing: {
         label: '자동 낚시 릴 감기',
@@ -2680,6 +2681,26 @@ export default {
         label: '자동 질주',
         shortLabel: '질주',
         hint: '게임이 활성화된 상태에서 이동 중 오른쪽 아래 달리기 아이콘을 확인하고 Shift를 눌러 질주',
+      },
+      AssistAutoWater: {
+        label: '원키 물주기',
+        shortLabel: '물주기',
+        hint: '전진 0이면 W+좌클릭 연속, >0이면 단계 물주기(음식 섭취 후 자동 보충)',
+      },
+      AssistAutoChop: {
+        label: '표준 나무밭 벌목',
+        shortLabel: '벌목',
+        hint: '1-0-0 행: 좌클릭 벌목 → F 줍기 → D 이동 → W 정렬(음식 섭취 후 자동 보충)',
+      },
+      AssistTimingFields: {
+        walk_advance_s: '중앙진입(s)',
+        walk_hold_s: 'F유지(s)',
+        walk_s: '전진W(s,0연속)',
+        water_s: '물주기(s)',
+        chop_hold_s: '벌목(s)',
+        pickup_hold_s: '줍기F(s)',
+        step_d_s: '우측D(s)',
+        face_w_s: '정렬W(s)',
       },
       AssistAutoCatch: {
         label: '자동 갯벌 채집',
