@@ -101,11 +101,11 @@ describe('configService.loadConfig strict fallback guard', () => {
   });
 
   it('throws instead of returning the default config when allowFallback is false', async () => {
-    await expect(loadConfig('/app', 'MaaPetit', { allowFallback: false })).rejects.toThrow('backend unavailable');
+    await expect(loadConfig('/app', 'ArrowPetit', { allowFallback: false })).rejects.toThrow('backend unavailable');
   });
 
   it('keeps the legacy fallback for startup', async () => {
-    const loaded = await loadConfig('/app', 'MaaPetit');
+    const loaded = await loadConfig('/app', 'ArrowPetit');
     expect(loaded.config.instances).toEqual([]);
     expect(loaded.lockedSecrets).toEqual([]);
   });

@@ -12,8 +12,8 @@ import cv2
 import numpy as np
 import pytest
 
-from maapetit.agent.game_view import GameViewport, anchor_roi, hud_x, panel_x
-from maapetit.agent.claim_assist import (
+from arrowpetit.agent.game_view import GameViewport, anchor_roi, hud_x, panel_x
+from arrowpetit.agent.claim_assist import (
     _get_badge_matcher,
     CollectionAssistVision,
     ENCYCLOPEDIA_CAPSULE_ROI,
@@ -52,9 +52,9 @@ from maapetit.agent.claim_assist import (
     is_encyclopedia_main_header,
     is_encyclopedia_value_header,
 )
-from maapetit.agent.navigation.controller import scroll_controller, swipe_controller
-from maapetit.agent.scheduling import PeriodicSchedule
-from maapetit.agent.tongs_vision import BugNetVision, TongsVision, extract_yellow_catch_candidates
+from arrowpetit.agent.navigation.controller import scroll_controller, swipe_controller
+from arrowpetit.agent.scheduling import PeriodicSchedule
+from arrowpetit.agent.tongs_vision import BugNetVision, TongsVision, extract_yellow_catch_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -124,7 +124,7 @@ class TestResidentAssistSchedulingAndPerf(unittest.TestCase):
 
 class TestResidentCollectionClaimAssist(unittest.TestCase):
     def test_badge_detection_uses_current_horizontal_scale(self):
-        from maapetit.agent.vision import anisotropic_scale
+        from arrowpetit.agent.vision import anisotropic_scale
 
         tpl = cv2.imdecode(
             np.fromfile(str(ROOT / "resource" / "image" / "ui" / "gift_badge.png"), np.uint8),
@@ -408,7 +408,7 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         self.assertTrue(is_encyclopedia_main_header(rt, blank))
 
     def test_collection_value_page_waits_through_new_record_tally_and_clicks_confirm(self) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             ENCYCLOPEDIA_SETTLE_CONFIRM_ROI,
             ENCYCLOPEDIA_SETTLE_TEXT_ROI,
             REWARD_POPUP_PROMPT_ROI,
@@ -611,7 +611,7 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
     def test_collection_value_page_advances_animated_splash_skips_record_card_with_esc_and_claims_multiple_milestones(
         self,
     ) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             ENCYCLOPEDIA_SETTLE_CARD_ROI,
             ENCYCLOPEDIA_SETTLE_SKIP_ROI,
             ENCYCLOPEDIA_SETTLE_TEXT_ROI,
@@ -803,7 +803,7 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         self.assertEqual(clicks, [(1122, 34), skip_pt, return_pt])
 
     def test_collection_value_page_waits_for_milestone_cards_after_header_appears(self) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             ENCYCLOPEDIA_SETTLE_SKIP_ROI,
             REWARD_POPUP_PROMPT_ROI,
         )
@@ -996,8 +996,8 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         exp_opts = json.loads((ROOT / "tasks" / "Exploration.json").read_text(encoding="utf-8"))
         exp_pipe = json.loads((ROOT / "resource" / "pipeline" / "exploration.json").read_text(encoding="utf-8"))
         for opt_key, node_key in (
-            ("AssistFootprints", "MaaPetit_Assist_Footprints"),
-            ("AssistEncyclopedia", "MaaPetit_Assist_Encyclopedia"),
+            ("AssistFootprints", "ArrowPetit_Assist_Footprints"),
+            ("AssistEncyclopedia", "ArrowPetit_Assist_Encyclopedia"),
         ):
             self.assertIn(opt_key, exp_opts["option"])
             self.assertEqual(exp_opts["option"][opt_key]["default_case"], "No")
@@ -1013,11 +1013,11 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         option = exp_opts["option"]["AssistRhythmAudio"]
         self.assertEqual(option["default_case"], "Yes")
         values = {
-            case["name"]: case["pipeline_override"]["MaaPetit_Assist_Rhythm_Audio"]["custom_action_param"]["value"]
+            case["name"]: case["pipeline_override"]["ArrowPetit_Assist_Rhythm_Audio"]["custom_action_param"]["value"]
             for case in option["cases"]
         }
         self.assertEqual(values, {"Yes": True, "No": False})
-        self.assertEqual(exp_pipe["MaaPetit_Assist_Rhythm_Audio"]["custom_action_param"], {"value": True})
+        self.assertEqual(exp_pipe["ArrowPetit_Assist_Rhythm_Audio"]["custom_action_param"], {"value": True})
 
     def test_swipe_controller_fast_ease_out_and_end_hold_suppresses_scrollrect_inertia(self) -> None:
         import math
@@ -1944,9 +1944,9 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         choice_mode: str = "first",
         ocr_texts_by_t=None,
     ):
-        from maapetit.agent.daily import exploration as exp_mod
-        from maapetit.agent.daily.exploration import DialogueHit, Exploration
-        from maapetit.agent.game_keys import Binding
+        from arrowpetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily.exploration import DialogueHit, Exploration
+        from arrowpetit.agent.game_keys import Binding
 
         clock = [0.0]
         captures: list[float] = []
@@ -2054,7 +2054,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         exp._viewport_generation = None
         exp.log = lambda *_a, **_kw: None
         exp._foreground_input = lambda: exp._input
-        exp._feature_enabled = lambda node, default=True: node == "MaaPetit_Assist_Dialogue"
+        exp._feature_enabled = lambda node, default=True: node == "ArrowPetit_Assist_Dialogue"
         exp._choice_mode = lambda: choice_mode
         exp._choice_blacklist_config = lambda: (True, (), exp_mod.DEFAULT_DIALOGUE_CHOICE_BLACKLIST)
         exp._input_viewport = lambda: SimpleNamespace(to_capture=lambda x, y: (x, y), frame_size=(1280, 720))
@@ -2088,7 +2088,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         }
 
     def test_dialogue_detector_include_waiting_preserves_default_and_reports_dots(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueDetector, QUOTE_ROI
+        from arrowpetit.agent.daily.exploration import DialogueDetector, QUOTE_ROI
 
         detector = DialogueDetector()
         if not detector.ready or detector._quote_template is None:
@@ -2114,7 +2114,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertEqual(hit.kind, "waiting")
 
     def test_auto_dialogue_boosts_to_high_frequency_until_bubble_disappears(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit, Exploration
+        from arrowpetit.agent.daily.exploration import DialogueHit, Exploration
 
         blank = np.full((720, 1280, 3), (80, 110, 90), dtype=np.uint8)
         line1_typing = _make_dialogue_text_frame(0)
@@ -2178,7 +2178,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             self.assertAlmostEqual(gap, Exploration.FOREGROUND_INTERVAL, delta=0.02)
 
     def test_waiting_dots_hold_high_frequency_and_blacklisted_choice_drops_burst(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit, Exploration
+        from arrowpetit.agent.daily.exploration import DialogueHit, Exploration
 
         line1 = _make_dialogue_text_frame(0)
         line2 = _make_dialogue_text_frame(3)
@@ -2219,7 +2219,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             self.assertAlmostEqual(gap, Exploration.FOREGROUND_INTERVAL, delta=0.02)
 
     def test_background_burst_boosts_to_10hz_without_false_stall_fallback(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit, Exploration
+        from arrowpetit.agent.daily.exploration import DialogueHit, Exploration
 
         blank = np.full((720, 1280, 3), (80, 110, 90), dtype=np.uint8)
         line1 = _make_dialogue_text_frame(0)
@@ -2255,7 +2255,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             self.assertAlmostEqual(gap, Exploration.BACKGROUND_INTERVAL, delta=0.03)
 
     def test_choice_click_guards_fading_pill_and_old_question_then_advances_reply_fast(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit
+        from arrowpetit.agent.daily.exploration import DialogueHit
 
         question_frame = _make_dialogue_text_frame(0)
         question_frame[280:324, 860:1040] = (42, 46, 53)
@@ -2285,7 +2285,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertTrue(0.38 <= adv_times[0] <= 0.45, f"reply advance should happen rapidly after 0.38: {adv_times}")
 
     def test_choice_pills_separate_from_dark_shaded_wall_and_protect_shop_menu(self) -> None:
-        from maapetit.agent.daily.exploration import (
+        from arrowpetit.agent.daily.exploration import (
             DEFAULT_DIALOGUE_CHOICE_BLACKLIST,
             DialogueDetector,
             QUOTE_ROI,
@@ -2336,7 +2336,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             )
 
     def test_dialogue_detector_suppresses_overworld_f_interact_prompt_during_closing_bubble(self) -> None:
-        from maapetit.agent.daily.exploration import (
+        from arrowpetit.agent.daily.exploration import (
             DialogueDetector,
             INTERACT_F_ROI,
             PICKUP_PILL_X,
@@ -2356,7 +2356,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             quote_tpl, _, _ = detector._templates_for_scale(v_scale)
             assert quote_tpl is not None
             _, q_bgr, q_alpha = quote_tpl
-            from maapetit.agent.game_view import scale_bottom_anchored_roi
+            from arrowpetit.agent.game_view import scale_bottom_anchored_roi
 
             qx, qy, _, _ = scale_bottom_anchored_roi(QUOTE_ROI, v_scale, pad_y=4)
             qh, qw = q_bgr.shape[:2]
@@ -2390,7 +2390,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             )
 
     def test_choice_menu_waits_for_slide_in_animation_to_settle_before_ocr_or_click(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit
+        from arrowpetit.agent.daily.exploration import DialogueHit
 
         frame = _make_dialogue_text_frame(0)
         ocr_calls: list[float] = []
@@ -2426,7 +2426,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertGreaterEqual(min(ocr_calls), 0.14, f"OCR ran too early before slide-in settled: {ocr_calls}")
 
     def test_unpacked_neighbor_and_functional_dialogue_blacklist_coverage(self) -> None:
-        from maapetit.agent.daily.exploration import DEFAULT_DIALOGUE_CHOICE_BLACKLIST, match_dialogue_choice_blacklist
+        from arrowpetit.agent.daily.exploration import DEFAULT_DIALOGUE_CHOICE_BLACKLIST, match_dialogue_choice_blacklist
 
         # Every neighbor/functional menu variant observed in Issue #139 and unpacked game tables must be blocked.
         protected_menus = (
@@ -2466,7 +2466,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             )
 
     def test_closing_farewell_line_beyond_one_second_and_alpha_fade_never_fires_stray_f(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit
+        from arrowpetit.agent.daily.exploration import DialogueHit
 
         bg = np.full((720, 1280, 3), (75, 110, 95), dtype=np.float32)
 
@@ -2531,7 +2531,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertTrue(0.65 <= adv_times[1] < 0.85, f"expected farewell teardrop advance in [0.65, 0.85): {adv_times}")
 
     def test_auto_closing_typing_only_farewell_never_retries_unchanged_static_text(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueHit
+        from arrowpetit.agent.daily.exploration import DialogueHit
 
         bg = np.full((720, 1280, 3), (50, 60, 55), dtype=np.float32)
 
@@ -2574,8 +2574,8 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertEqual(len(res_grow["advances"]), 2, f"growing typing text should advance again: {res_grow['advances']}")
 
     def test_dialogue_detector_suppresses_fading_stacked_and_unscaled_16x10_interact_f(self) -> None:
-        from maapetit.agent.daily.exploration import DialogueDetector, PICKUP_PILL_X, QUOTE_ROI
-        from maapetit.agent.game_view import scale_bottom_anchored_roi
+        from arrowpetit.agent.daily.exploration import DialogueDetector, PICKUP_PILL_X, QUOTE_ROI
+        from arrowpetit.agent.game_view import scale_bottom_anchored_roi
 
         detector = DialogueDetector()
         if not detector.ready or detector._quote_template is None or detector._interact_f_template is None:
@@ -2622,7 +2622,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertIsNone(detector.detect(unscaled_16x10, include_waiting=True, vertical_scale=0.9))
 
     def test_bubble_text_sig_is_fade_invariant_yet_detects_typing_and_colored_text(self) -> None:
-        from maapetit.agent.daily.exploration import Exploration
+        from arrowpetit.agent.daily.exploration import Exploration
 
         split_bg = np.full((720, 1280, 3), (40, 50, 45), dtype=np.float32)
         split_bg[:, 640:] = (200, 215, 220)
@@ -2654,7 +2654,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
             self.assertTrue(Exploration._bubble_text_changed(sig_partial, sig_full))
 
     def test_bubble_text_sig_tolerates_closing_bounce_scale_yet_detects_new_text(self) -> None:
-        from maapetit.agent.daily.exploration import Exploration
+        from arrowpetit.agent.daily.exploration import Exploration
 
         def _render_multiline(line_counts: tuple[int, ...], *, glyph_offset: int = 0) -> np.ndarray:
             frame = np.full((720, 1280, 3), (60, 85, 72), dtype=np.uint8)
@@ -2699,9 +2699,9 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         self.assertTrue(Exploration._bubble_text_changed(sig_1l_10, sig_1l_11))
 
     def test_closing_bounce_waiting_gap_and_overworld_exit_latch(self) -> None:
-        from maapetit.agent.daily import exploration as exp_mod
-        from maapetit.agent.daily.exploration import DialogueHit, Exploration
-        from maapetit.agent.game_keys import Binding
+        from arrowpetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily.exploration import DialogueHit, Exploration
+        from arrowpetit.agent.game_keys import Binding
 
         bg = np.full((720, 1280, 3), (65, 90, 75), dtype=np.uint8)
 
@@ -2877,7 +2877,7 @@ class TestAutoDialogueHighFrequencyBurst(unittest.TestCase):
         exp._viewport_generation = None
         exp.log = lambda *_a, **_kw: None
         exp._foreground_input = lambda: exp._input
-        exp._feature_enabled = lambda node, default=True: node == "MaaPetit_Assist_Dialogue"
+        exp._feature_enabled = lambda node, default=True: node == "ArrowPetit_Assist_Dialogue"
         exp._choice_mode = lambda: "single"
         exp._choice_blacklist_config = lambda: (True, (), exp_mod.DEFAULT_DIALOGUE_CHOICE_BLACKLIST)
         exp._input_viewport = lambda: SimpleNamespace(to_capture=lambda x, y: (x, y), frame_size=(1280, 720))
@@ -2983,7 +2983,7 @@ class _HudFootprintsCase(unittest.TestCase):
 
 class TestHudFootprintsAutoClaim(_HudFootprintsCase):
     def test_hud_badge_zero_ocr_when_absent_and_rejects_non_footprints(self) -> None:
-        from maapetit.agent.claim_assist import find_hud_footprints_badge
+        from arrowpetit.agent.claim_assist import find_hud_footprints_badge
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3012,7 +3012,7 @@ class TestHudFootprintsAutoClaim(_HudFootprintsCase):
         self.assertIsNone(find_hud_footprints_badge(_FakeRuntime(), activity_frame, self.vision.badge_template))
 
     def test_hud_badge_detects_standard_and_shifted_footprints_slot(self) -> None:
-        from maapetit.agent.claim_assist import find_hud_footprints_badge
+        from arrowpetit.agent.claim_assist import find_hud_footprints_badge
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3039,7 +3039,7 @@ class TestHudFootprintsAutoClaim(_HudFootprintsCase):
             self.assertAlmostEqual(pt[1], 39, delta=4)
 
     def test_maybe_claim_hud_footprints_claims_closes_and_respects_cooldowns(self) -> None:
-        from maapetit.agent.claim_assist import HudFootprintsClaimState, maybe_claim_hud_footprints
+        from arrowpetit.agent.claim_assist import HudFootprintsClaimState, maybe_claim_hud_footprints
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3106,7 +3106,7 @@ class TestHudFootprintsAutoClaim(_HudFootprintsCase):
         adapter = _StubAdapter()
 
         # 1. Happy path: opens with L, claims 2 perm + 1 daily, closes with Esc, enters 25s cooldown.
-        with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)):
+        with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)):
             res = maybe_claim_hud_footprints(
                 rt,
                 hud_badged,
@@ -3131,14 +3131,14 @@ class TestHudFootprintsAutoClaim(_HudFootprintsCase):
 
         # 3. After cooldown expires, 0-claim result sets a long 300s anti-loop cooldown.
         now[0] = 130.0
-        with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 0)):
+        with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 0)):
             res_zero = maybe_claim_hud_footprints(rt, hud_badged, self.vision, state, now_fn=lambda: now[0])
         self.assertTrue(res_zero.triggered)
         self.assertEqual(res_zero.reason, "nothing_claimed")
         self.assertGreaterEqual(state.cooldown_until, 429.0)
 
     def test_footprints_exit_waits_on_ocr_miss_and_only_clicks_x_on_confirmed_page(self) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_HEADER_ROI,
             FOOTPRINTS_HUD_CLOSE_X_FALLBACK,
             FOOTPRINTS_HUD_ENTRY_ROI,
@@ -3215,14 +3215,14 @@ class TestHudFootprintsAutoClaim(_HudFootprintsCase):
     (True, (5, 50, False)),
 ])
 def test_parse_footprints_claim_time(raw, expected):
-    from maapetit.agent.claim_assist import parse_footprints_claim_time
+    from arrowpetit.agent.claim_assist import parse_footprints_claim_time
 
     assert parse_footprints_claim_time(raw) == expected
 
 
 class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     def test_parse_mode_and_time_with_invalid_fallback(self) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             DEFAULT_FOOTPRINTS_CLAIM_TIME,
             FOOTPRINTS_CLAIM_MODE_REALTIME,
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
@@ -3257,8 +3257,8 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
 
     def test_scheduled_trigger_mapping_across_midnight_and_daily_reset(self) -> None:
         from datetime import datetime, timezone
-        from maapetit.agent.claim_assist import scheduled_claim_trigger_at
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE, server_day_key
+        from arrowpetit.agent.claim_assist import scheduled_claim_trigger_at
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE, server_day_key
 
         # Default 05:50 on game day 2026-04-10 (2026-04-10 06:00 .. 2026-04-11 05:59:59).
         t_evening = datetime(2026, 4, 10, 22, 0, 0, tzinfo=SERVER_TIMEZONE)
@@ -3298,15 +3298,15 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     def test_scheduled_claim_waits_claims_once_persists_per_account_and_resets_at_0600(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.account_state import load_account_state
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.account_state import load_account_state
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
             FOOTPRINTS_SCHEDULED_STATE_KEY,
             HudFootprintsClaimState,
             is_scheduled_footprints_claim_due,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3340,7 +3340,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
             # 2. At 05:50 (even without badge): opens Footprints, claims, closes, persists for CN:1001.
             cur_dt = datetime(2026, 4, 11, 5, 50, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_due(state))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)):
                 res_due = claim(hud_clean, self.vision, state)
             self.assertTrue(res_due.triggered)
             self.assertEqual(res_due.reason, "claimed")
@@ -3363,7 +3363,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
 
             # 4. Different account (CN:2002) on same game day -> isolated and still claims once.
             acct_b_state = HudFootprintsClaimState(mode=FOOTPRINTS_CLAIM_MODE_SCHEDULED, scheduled_time="05:50")
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
                 res_b = claim(hud_clean, self.vision, acct_b_state, account_key="CN:2002")
             self.assertTrue(res_b.triggered)
             self.assertEqual(res_b.reason, "claimed")
@@ -3372,7 +3372,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
             cur_dt = datetime(2026, 4, 11, 6, 0, 0, tzinfo=SERVER_TIMEZONE)
             self.assertFalse(is_due(state))
             cur_dt = datetime(2026, 4, 12, 5, 52, 0, tzinfo=SERVER_TIMEZONE)
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 2)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 2)):
                 res_next = claim(hud_clean, self.vision, state)
             self.assertTrue(res_next.triggered)
             self.assertEqual(res_next.reason, "claimed")
@@ -3381,14 +3381,14 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     def test_scheduled_claim_zero_rewards_marks_done_and_prunes_stale_days(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.account_state import load_account_state, save_account_state
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.account_state import load_account_state, save_account_state
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
             FOOTPRINTS_SCHEDULED_STATE_KEY,
             HudFootprintsClaimState,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import MAX_RETAINED_DAYS, SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import MAX_RETAINED_DAYS, SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3415,7 +3415,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
             )
 
             state = HudFootprintsClaimState(mode=FOOTPRINTS_CLAIM_MODE_SCHEDULED, scheduled_time="05:50")
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 0)):
                 res = maybe_claim_hud_footprints(
                     rt,
                     hud_clean,
@@ -3453,13 +3453,13 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     def test_scheduled_claim_open_and_close_failures_retry_with_cooldown_and_cap(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
             HudFootprintsClaimState,
             is_scheduled_footprints_claimed_today,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3513,7 +3513,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
                 scheduled_max_retries=2,
                 scheduled_retry_cooldown_s=60.0,
             )
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
                 rc1 = maybe_claim_hud_footprints(
                     rt_fail_close,
                     hud_clean,
@@ -3535,7 +3535,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
 
             mono[0] = 400.0
             rt_ok = self._make_stub_runtime(hud_clean=hud_clean, fp_screen=fp_screen)
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
                 rc2 = maybe_claim_hud_footprints(
                     rt_ok,
                     hud_clean,
@@ -3558,12 +3558,12 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     def test_scheduled_claim_background_input_uses_hud_ocr_entry_without_badge(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
             HudFootprintsClaimState,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3575,7 +3575,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             state = HudFootprintsClaimState(mode=FOOTPRINTS_CLAIM_MODE_SCHEDULED, scheduled_time="05:50")
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
                 res = maybe_claim_hud_footprints(
                     rt_bg,
                     hud_clean,
@@ -3594,7 +3594,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
             self.assertTrue(rt_bg.clicks)
 
     def test_scheduled_claim_options_schema_mcp_and_i18n_parity(self) -> None:
-        from maapetit import mcp as mcp_server
+        from arrowpetit import mcp as mcp_server
 
         cfg = json.loads((ROOT / "tasks" / "Fishing.json").read_text(encoding="utf-8"))
         zh = json.loads((ROOT / "resource" / "i18n" / "zh_cn.json").read_text(encoding="utf-8"))
@@ -3602,8 +3602,8 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
         opts = cfg["option"]
 
         for prefix, entry in (
-            ("CoastalFishing", "MaaPetit_CoastalFishing"),
-            ("InlandLakeFishing", "MaaPetit_InlandLakeFishing"),
+            ("CoastalFishing", "ArrowPetit_CoastalFishing"),
+            ("InlandLakeFishing", "ArrowPetit_InlandLakeFishing"),
         ):
             sw = opts[f"{prefix}_AutoClaimFootprints"]
             self.assertEqual(sw["type"], "switch")
@@ -3689,7 +3689,7 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
     (False, 60),
 ])
 def test_normalize_footprints_periodic_interval(raw, expected):
-    from maapetit.agent.claim_assist import normalize_footprints_periodic_interval
+    from arrowpetit.agent.claim_assist import normalize_footprints_periodic_interval
 
     assert normalize_footprints_periodic_interval(raw) == expected
 
@@ -3715,8 +3715,8 @@ def test_normalize_footprints_periodic_interval(raw, expected):
 ])
 def test_periodic_footprints_first_due_alignment(started, interval, expected_next):
     from datetime import datetime
-    from maapetit.agent.claim_assist import periodic_next_slot_after
-    from maapetit.agent.daily.clock import SERVER_TIMEZONE
+    from arrowpetit.agent.claim_assist import periodic_next_slot_after
+    from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
     cur = datetime(*started, tzinfo=SERVER_TIMEZONE)
     expected = datetime(*expected_next, tzinfo=SERVER_TIMEZONE)
@@ -3725,7 +3725,7 @@ def test_periodic_footprints_first_due_alignment(started, interval, expected_nex
 
 class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_mode_params_and_backward_compatibility(self) -> None:
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             FOOTPRINTS_CLAIM_MODE_REALTIME,
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
@@ -3760,13 +3760,13 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_2017_startup_alignment_and_missed_multi_slot_coalescing(self) -> None:
         from datetime import datetime, timezone
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             HudFootprintsClaimState,
             is_scheduled_footprints_claim_due,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3801,7 +3801,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             # Miss BOTH 21:00 and 22:00 while busy; first idle window at 22:08 claims ONCE and advances to 22:00.
             cur_60 = datetime(2026, 12, 20, 22, 8, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_scheduled_footprints_claim_due(state_60, **timing_60))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)) as claim_mock:
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(2, 1)) as claim_mock:
                 res_coalesced = maybe_claim_hud_footprints(rt_60, hud_badged, self.vision, state_60, **timing_60)
             self.assertTrue(res_coalesced.triggered)
             self.assertEqual(res_coalesced.reason, "claimed")
@@ -3836,7 +3836,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
 
             cur_30 = datetime(2026, 12, 20, 20, 30, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_scheduled_footprints_claim_due(state_30, **timing_30))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
                 res_2030 = maybe_claim_hud_footprints(rt_30, hud_badged, self.vision, state_30, **timing_30)
             self.assertTrue(res_2030.triggered)
             self.assertEqual(res_2030.reason, "claimed")
@@ -3850,14 +3850,14 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_no_badge_skips_opening_and_template_none_degrades_gracefully(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             HudFootprintsClaimState,
             is_periodic_footprints_slot_handled,
             is_scheduled_footprints_claim_due,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3908,7 +3908,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             # At 22:00 with gift badge -> opens Footprints, claims, closes cleanly.
             cur_dt = datetime(2026, 12, 20, 22, 0, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_scheduled_footprints_claim_due(state, **timing))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
                 res_2200 = maybe_claim_hud_footprints(rt, hud_badged, self.vision, state, **timing)
             self.assertTrue(res_2200.triggered)
             self.assertEqual(res_2200.reason, "claimed")
@@ -3919,7 +3919,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             rt_deg = self._make_stub_runtime(hud_clean=hud_clean, fp_screen=fp_screen)
             cur_dt = datetime(2026, 12, 20, 23, 0, 0, tzinfo=SERVER_TIMEZONE)
             degraded_vision = SimpleNamespace(ready=True, badge_template=None)
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
                 res_deg = maybe_claim_hud_footprints(rt_deg, hud_clean, degraded_vision, state, **timing)  # type: ignore[arg-type]
             self.assertTrue(res_deg.triggered)
             self.assertEqual(res_deg.reason, "claimed")
@@ -3928,8 +3928,8 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_persists_per_account_dedups_restart_and_isolates_scheduled(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.account_state import load_account_state, save_account_state
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.account_state import load_account_state, save_account_state
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             FOOTPRINTS_CLAIM_MODE_SCHEDULED,
             FOOTPRINTS_PERIODIC_STATE_KEY,
@@ -3938,7 +3938,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             is_scheduled_footprints_claim_due,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import MAX_RETAINED_DAYS, SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import MAX_RETAINED_DAYS, SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -3967,7 +3967,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
 
             # Exact boundary 21:00:00 triggers for CN:1001 despite scheduled key already present.
             state = HudFootprintsClaimState(mode=FOOTPRINTS_CLAIM_MODE_PERIODIC, periodic_interval_minutes=60)
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
                 res = maybe_claim_hud_footprints(
                     rt, hud_badged, self.vision, state,
                     now_fn=lambda: 100.0,
@@ -4010,7 +4010,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
                 periodic_interval_minutes=60,
                 periodic_started_at=datetime(2026, 12, 20, 20, 17, 0, tzinfo=SERVER_TIMEZONE),
             )
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 1)):
                 res_b = maybe_claim_hud_footprints(
                     rt, hud_badged, self.vision, acct_b,
                     now_fn=lambda: 100.0,
@@ -4045,13 +4045,13 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_0550_pre_reset_catchup_and_0600_new_game_day(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             HudFootprintsClaimState,
             is_scheduled_footprints_claim_due,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -4079,7 +4079,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
 
             cur_dt = datetime(2026, 12, 21, 5, 30, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_scheduled_footprints_claim_due(state, **timing))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 0)):
                 res_0530 = maybe_claim_hud_footprints(rt, hud_badged, self.vision, state, **timing)
             self.assertTrue(res_0530.triggered)
             self.assertEqual(res_0530.reason, "claimed")
@@ -4090,7 +4090,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             # At 05:50, pre-reset final catch-up triggers even though 05:30 already ran!
             cur_dt = datetime(2026, 12, 21, 5, 50, 0, tzinfo=SERVER_TIMEZONE)
             self.assertTrue(is_scheduled_footprints_claim_due(state, **timing))
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 2)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(0, 2)):
                 res_0550 = maybe_claim_hud_footprints(rt, hud_badged, self.vision, state, **timing)
             self.assertTrue(res_0550.triggered)
             self.assertEqual(res_0550.reason, "claimed")
@@ -4123,13 +4123,13 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
     def test_periodic_failures_retry_with_cooldown_and_reset_on_next_slot(self) -> None:
         from datetime import datetime
         import tempfile
-        from maapetit.agent.claim_assist import (
+        from arrowpetit.agent.claim_assist import (
             FOOTPRINTS_CLAIM_MODE_PERIODIC,
             HudFootprintsClaimState,
             is_periodic_footprints_slot_handled,
             maybe_claim_hud_footprints,
         )
-        from maapetit.agent.daily.clock import SERVER_TIMEZONE
+        from arrowpetit.agent.daily.clock import SERVER_TIMEZONE
 
         if not self.vision.ready:
             self.skipTest("gift_badge.png template missing")
@@ -4179,7 +4179,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             cur_dt[0] = datetime(2026, 12, 20, 22, 0, 0, tzinfo=SERVER_TIMEZONE)
             mono[0] = 310.0
             rt_ok = self._make_stub_runtime(hud_clean=hud_clean, fp_screen=fp_screen)
-            with patch("maapetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
+            with patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", return_value=(1, 1)):
                 res_next = maybe_claim_hud_footprints(
                     rt_ok, hud_badged, self.vision, state,
                     now_fn=lambda: mono[0],
@@ -4199,7 +4199,7 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
             )
 
     def test_periodic_claim_options_schema_pipeline_mcp_and_i18n_parity(self) -> None:
-        from maapetit import mcp as mcp_server
+        from arrowpetit import mcp as mcp_server
 
         cfg = json.loads((ROOT / "tasks" / "Fishing.json").read_text(encoding="utf-8"))
         pipeline = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))
@@ -4210,8 +4210,8 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
         opts = cfg["option"]
 
         for prefix, entry in (
-            ("CoastalFishing", "MaaPetit_CoastalFishing"),
-            ("InlandLakeFishing", "MaaPetit_InlandLakeFishing"),
+            ("CoastalFishing", "ArrowPetit_CoastalFishing"),
+            ("InlandLakeFishing", "ArrowPetit_InlandLakeFishing"),
         ):
             self.assertEqual(
                 pipeline[entry]["custom_action_param"]["auto_claim_footprints_interval_minutes"],
@@ -4272,10 +4272,10 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
 
 class AssistFishingNewCatchTests(unittest.TestCase):
     def _run_one_bite(self, outcome: str, catch_info: object) -> dict[str, object]:
-        import maapetit.agent.daily.exploration as exp_mod
-        import maapetit.agent.fishing_vision as fv_mod
-        import maapetit.agent.resident_harvest as rh_mod
-        from maapetit.agent.game_keys import Binding
+        import arrowpetit.agent.daily.exploration as exp_mod
+        import arrowpetit.agent.fishing_vision as fv_mod
+        import arrowpetit.agent.resident_harvest as rh_mod
+        from arrowpetit.agent.game_keys import Binding
 
         clock = [0.0]
 
@@ -4327,7 +4327,7 @@ class AssistFishingNewCatchTests(unittest.TestCase):
         exp._viewport_generation = None
         exp.log = lambda *_a, **_kw: None
         exp._foreground_input = lambda: exp._input
-        exp._feature_enabled = lambda node, default=True: node == "MaaPetit_Assist_Fishing"
+        exp._feature_enabled = lambda node, default=True: node == "ArrowPetit_Assist_Fishing"
         exp._input_viewport = lambda: SimpleNamespace(to_capture=lambda x, y: (x, y), frame_size=(1280, 720))
 
         dummy_frame = np.zeros((720, 1280, 3), dtype=np.uint8)
@@ -4369,7 +4369,7 @@ class AssistFishingNewCatchTests(unittest.TestCase):
         return recorded
 
     def test_radiant_existing_species_is_not_counted_as_new_catch(self) -> None:
-        from maapetit.agent.fishing_vision import CatchOcrResult
+        from arrowpetit.agent.fishing_vision import CatchOcrResult
 
         recorded_radiant = self._run_one_bite(
             "new_catch",
@@ -4403,9 +4403,9 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
         enabled_nodes: set[str],
         start_time: float = 10.0,
     ):
-        import maapetit.agent.daily.exploration as exp_mod
-        from maapetit.agent.game_keys import Binding
-        from maapetit.agent.game_view import DisplayProfile
+        import arrowpetit.agent.daily.exploration as exp_mod
+        from arrowpetit.agent.game_keys import Binding
+        from arrowpetit.agent.game_view import DisplayProfile
 
         clock = [start_time]
         key_clicks: list[tuple[int, float]] = []
@@ -4500,23 +4500,23 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
         return exp, clock, _FakeClock, key_clicks, mouse_clicks
 
     def test_fishing_acted_invalidates_stale_frame_and_runs_downstream_on_next_fresh_frame(self) -> None:
-        import maapetit.agent.crafting_vision as cv_mod
-        import maapetit.agent.daily.exploration as exp_mod
-        import maapetit.agent.fishing_vision as fv_mod
-        import maapetit.agent.jump_vision as jv_mod
-        import maapetit.agent.resident_harvest as rh_mod
-        import maapetit.agent.tongs_vision as tv_mod
+        import arrowpetit.agent.crafting_vision as cv_mod
+        import arrowpetit.agent.daily.exploration as exp_mod
+        import arrowpetit.agent.fishing_vision as fv_mod
+        import arrowpetit.agent.jump_vision as jv_mod
+        import arrowpetit.agent.resident_harvest as rh_mod
+        import arrowpetit.agent.tongs_vision as tv_mod
 
         for reel_outcome in ("caught", "timeout"):
             with self.subTest(outcome=reel_outcome):
                 enabled = {
-                    "MaaPetit_Assist_Fishing",
-                    "MaaPetit_Assist_HarvestStats",
-                    "MaaPetit_Assist_Pickup",
-                    "MaaPetit_Assist_AutoJump",
-                    "MaaPetit_Assist_AutoCatch",
-                    "MaaPetit_Assist_AutoBug",
-                    "MaaPetit_Assist_Crafting",
+                    "ArrowPetit_Assist_Fishing",
+                    "ArrowPetit_Assist_HarvestStats",
+                    "ArrowPetit_Assist_Pickup",
+                    "ArrowPetit_Assist_AutoJump",
+                    "ArrowPetit_Assist_AutoCatch",
+                    "ArrowPetit_Assist_AutoBug",
+                    "ArrowPetit_Assist_Crafting",
                 }
                 exp, clock, fake_clock, key_clicks, mouse_clicks = self._make_assist_env(
                     enabled_nodes=enabled,
@@ -4656,20 +4656,20 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
                 self.assertFalse(any(ts <= 28.0 for _code, ts in mouse_clicks), mouse_clicks)
 
     def test_fishing_not_acted_allows_same_tick_downstream_modules_on_current_frame(self) -> None:
-        import maapetit.agent.crafting_vision as cv_mod
-        import maapetit.agent.daily.exploration as exp_mod
-        import maapetit.agent.fishing_vision as fv_mod
-        import maapetit.agent.jump_vision as jv_mod
-        import maapetit.agent.resident_harvest as rh_mod
-        import maapetit.agent.tongs_vision as tv_mod
+        import arrowpetit.agent.crafting_vision as cv_mod
+        import arrowpetit.agent.daily.exploration as exp_mod
+        import arrowpetit.agent.fishing_vision as fv_mod
+        import arrowpetit.agent.jump_vision as jv_mod
+        import arrowpetit.agent.resident_harvest as rh_mod
+        import arrowpetit.agent.tongs_vision as tv_mod
 
         enabled = {
-            "MaaPetit_Assist_Fishing",
-            "MaaPetit_Assist_HarvestStats",
-            "MaaPetit_Assist_Pickup",
-            "MaaPetit_Assist_AutoJump",
-            "MaaPetit_Assist_AutoBug",
-            "MaaPetit_Assist_Crafting",
+            "ArrowPetit_Assist_Fishing",
+            "ArrowPetit_Assist_HarvestStats",
+            "ArrowPetit_Assist_Pickup",
+            "ArrowPetit_Assist_AutoJump",
+            "ArrowPetit_Assist_AutoBug",
+            "ArrowPetit_Assist_Crafting",
         }
         exp, clock, fake_clock, key_clicks, mouse_clicks = self._make_assist_env(
             enabled_nodes=enabled,
@@ -4757,17 +4757,17 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
         self.assertEqual([code for code, _ts in mouse_clicks], [0])
 
     def test_fishing_acted_advances_overdue_schedules_and_clears_jump_missing_streak(self) -> None:
-        import maapetit.agent.daily.exploration as exp_mod
-        import maapetit.agent.fishing_vision as fv_mod
-        import maapetit.agent.jump_vision as jv_mod
-        import maapetit.agent.resident_harvest as rh_mod
+        import arrowpetit.agent.daily.exploration as exp_mod
+        import arrowpetit.agent.fishing_vision as fv_mod
+        import arrowpetit.agent.jump_vision as jv_mod
+        import arrowpetit.agent.resident_harvest as rh_mod
 
         enabled = {
-            "MaaPetit_Assist_Fishing",
-            "MaaPetit_Assist_AutoJump",
-            "MaaPetit_Assist_Pickup",
-            "MaaPetit_Assist_HarvestStats",
-            "MaaPetit_Assist_Dialogue",
+            "ArrowPetit_Assist_Fishing",
+            "ArrowPetit_Assist_AutoJump",
+            "ArrowPetit_Assist_Pickup",
+            "ArrowPetit_Assist_HarvestStats",
+            "ArrowPetit_Assist_Dialogue",
         }
         exp, clock, fake_clock, key_clicks, _mouse_clicks = self._make_assist_env(
             enabled_nodes=enabled,
@@ -4892,15 +4892,15 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
         self.assertGreaterEqual(jump_presses[1], 31.1 - 1e-3)
 
     def test_fishing_acted_clears_dialogue_exit_latch_and_passive_harvest_sig(self) -> None:
-        import maapetit.agent.daily.exploration as exp_mod
-        from maapetit.agent.daily.exploration import DialogueHit
-        import maapetit.agent.fishing_vision as fv_mod
-        import maapetit.agent.resident_harvest as rh_mod
+        import arrowpetit.agent.daily.exploration as exp_mod
+        from arrowpetit.agent.daily.exploration import DialogueHit
+        import arrowpetit.agent.fishing_vision as fv_mod
+        import arrowpetit.agent.resident_harvest as rh_mod
 
         # Case 1: dialogue_on=True -> pre-fishing dialogue_exit_latched must be cleared by fishing
         # so a post-fishing catch dialogue in typing state advances immediately on the next fresh frame.
         exp, clock, fake_clock, key_clicks, _mouse_clicks = self._make_assist_env(
-            enabled_nodes={"MaaPetit_Assist_Fishing", "MaaPetit_Assist_Dialogue"},
+            enabled_nodes={"ArrowPetit_Assist_Fishing", "ArrowPetit_Assist_Dialogue"},
             start_time=10.0,
         )
         d1_frame = _make_dialogue_text_frame(1)
@@ -4977,7 +4977,7 @@ class AssistFishingFrameInvalidationTests(unittest.TestCase):
         # Case 2: dialogue_on=False + harvest_stats_on=True -> pre-fishing passive teardrop signature
         # must be cleared by fishing so the post-fishing fresh teardrop frame is observed cleanly.
         exp2, clock2, fake_clock2, _keys2, _mouse2 = self._make_assist_env(
-            enabled_nodes={"MaaPetit_Assist_Fishing", "MaaPetit_Assist_HarvestStats"},
+            enabled_nodes={"ArrowPetit_Assist_Fishing", "ArrowPetit_Assist_HarvestStats"},
             start_time=10.0,
         )
         same_text_frame = _make_dialogue_text_frame(3)

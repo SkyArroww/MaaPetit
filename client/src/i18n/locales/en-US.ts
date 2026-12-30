@@ -435,7 +435,7 @@ export default {
     "sharedCreatures": "{{count}} shared species",
     "cookingLevel": "Cooking level {{level}}",
     "stamina": "Strength +{{value}}",
-    "recipeSource": "MaaPetit recipe record",
+    "recipeSource": "ArrowPetit recipe record",
     "unlocked": "In collection",
     "markUnlocked": "Mark as collected",
     "ingredients": "Ingredients and formula",
@@ -1138,12 +1138,12 @@ export default {
       'Choose different shortcuts for starting tasks, stopping tasks and toggling Resident Assist.',
     hotkeysGlobal: 'Global hotkeys',
     hotkeysGlobalHint:
-      'Off by default. Keyboard shortcuts normally work only when MaaPetit has focus. Turn this on to start or stop tasks and toggle Resident Assist while playing or when MaaPetit is minimized. On Windows, turn this on to use the middle or side mouse buttons.',
+      'Off by default. Keyboard shortcuts normally work only when ArrowPetit has focus. Turn this on to start or stop tasks and toggle Resident Assist while playing or when ArrowPetit is minimized. On Windows, turn this on to use the middle or side mouse buttons.',
     hotkeysMouseKeysUnsupported: 'Only keyboard keys and combos are supported on this platform; side buttons and middle click are Windows-only',
     hotkeysWaylandWarning: 'This is a Wayland session: global shortcuts rely on X11 key grabs and may appear enabled while never firing. Prefer the in-app buttons or the tray menu.',
     hotkeysGlobalOnlyStart: 'Only the first action listed for a shared key will run',
     hotkeysGlobalConflict:
-      '{{combo}} is already in use and cannot work globally. Other registered hotkeys still work. Choose another key, or close the app using it (including other copies of MaaPetit) and turn global hotkeys off and back on.',
+      '{{combo}} is already in use and cannot work globally. Other registered hotkeys still work. Choose another key, or close the app using it (including other copies of ArrowPetit) and turn global hotkeys off and back on.',
     hotkeysGlobalRegisterFailed:
       'Could not register {{combo}} globally. Other registered hotkeys still work. {{error}}',
     minimizeToTray: 'Minimize to tray on close',
@@ -1646,12 +1646,12 @@ export default {
     uinputSizeRequired: 'UInput needs the screen width and height in pixels (for example 1920 × 1080).',
     playcover: 'PlayCover (macOS)',
     macos: 'macOS Window',
-    macosPermissionsHint: 'Click Grant permissions to request both permissions. Enable MaaPetit in System Settings and restart the app if needed.',
+    macosPermissionsHint: 'Click Grant permissions to request both permissions. Enable ArrowPetit in System Settings and restart the app if needed.',
     macosScreenCapture: 'Screen Recording',
     macosAccessibility: 'Accessibility',
     macosGrantPermissions: 'Grant permissions',
     macosPermissionsRequired:
-      'Screen Recording and Accessibility permissions are required. Click Grant permissions to open the settings, then restart MaaPetit after granting access.',
+      'Screen Recording and Accessibility permissions are required. Click Grant permissions to open the settings, then restart ArrowPetit after granting access.',
     macosUnsupportedPlatform: 'The native macOS window controller is only available on macOS.',
     macosVersionRequired:
       'The native macOS window controller requires MaaFramework v5.10.0-beta.1 or later.',
@@ -1745,7 +1745,7 @@ export default {
     collapse: 'Collapse panels above',
     scrollToLogs: 'View logs',
     freeOpenSourceNotice:
-      '[Free & Open-Source Notice] MaaPetit is 100% free and open-source and is never sold by the authors. If you paid for it, request a refund and report the seller immediately! Repo: https://github.com/architect9331/MaaPetit · Official QQ Groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '[Free & Open-Source Notice] ArrowPetit is 100% free and open-source and is never sold by the authors. If you paid for it, request a refund and report the seller immediately! Repo: https://github.com/architect9331/ArrowPetit · Official QQ Groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     // Log messages
     messages: {
       // Connection messages
@@ -1819,10 +1819,10 @@ export default {
     supportProjectHint: 'Star {{projectName}} on GitHub',
     freeNoticeTitle: 'Free & Open-Source Statement',
     freeNoticeBody:
-      'MaaPetit is 100% free and open-source. The authors never sell it on any marketplace or via paid activation keys. If you paid to obtain this software, please request a refund and report the seller immediately!',
+      'ArrowPetit is 100% free and open-source. The authors never sell it on any marketplace or via paid activation keys. If you paid to obtain this software, please request a refund and report the seller immediately!',
     freeNoticeChannels: 'Official QQ groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135 · Official repository:',
     freeNoticeMirrorNote:
-      'Note: MirrorChyan is only an optional third-party high-speed download mirror. MaaPetit itself is completely free and unaffiliated with any reseller.',
+      'Note: MirrorChyan is only an optional third-party high-speed download mirror. ArrowPetit itself is completely free and unaffiliated with any reseller.',
   },
 
   // Debug
@@ -2134,9 +2134,9 @@ export default {
     originForbidden: 'This host or origin is not allowed. Check the address or the Allow LAN Access setting.',
     allowLanAccessHint: 'Unencrypted HTTP. Trusted networks only.',
     lanWarningTitle: 'Allow LAN access over HTTP?',
-    lanWarning: 'Others on the network could intercept pairing codes, sessions and game screenshots or take control of MaaPetit. Use only on a trusted home network. Never expose this service to the internet.',
+    lanWarning: 'Others on the network could intercept pairing codes, sessions and game screenshots or take control of ArrowPetit. Use only on a trusted home network. Never expose this service to the internet.',
     enableLanHttp: 'Enable LAN HTTP',
-    localSettings: 'Change listener settings on the computer running MaaPetit.',
+    localSettings: 'Change listener settings on the computer running ArrowPetit.',
     restartMessage: 'Restart to apply changes',
     restartHintShort: 'Restart required after changing port or toggling server',
     restartLater: 'Later',
@@ -2160,7 +2160,7 @@ export default {
     qrCameraHint: 'Scan with your phone camera or default browser. Opening in an in-app browser and switching later will drop the pairing code.',
     qrError: 'Could not generate QR code',
     inviteDetected: 'Pairing invite detected',
-    inviteHint: 'Confirm connection to this MaaPetit Web service:',
+    inviteHint: 'Confirm connection to this ArrowPetit Web service:',
     enterManually: 'Enter code manually',
     copyLink: 'Copy pairing link',
     copyLinkHint: 'Contains a one-time pairing code. Use only on trusted devices and do not share.',
@@ -2176,7 +2176,7 @@ export default {
     connectionAddress: 'Connection address',
     localOnlyTag: 'Local only',
     showQrButton: 'Show QR code',
-    localOnlyPairingHint: 'To pair by scanning a QR code from your phone, enable "Allow LAN Access" and restart MaaPetit.',
+    localOnlyPairingHint: 'To pair by scanning a QR code from your phone, enable "Allow LAN Access" and restart ArrowPetit.',
     lanNoNicHint: 'No supported LAN adapter detected. Use the local link for now or check your network connection.',
     lanUnsupportedNicHint: 'The selected adapter address does not support LAN pairing. Switch to another adapter or use the pairing code.',
     pairStatusError: 'Unable to read server or session status. QR code and pairing link actions are paused.',
@@ -2318,12 +2318,12 @@ export default {
     viewDetails: 'View Details',
     noDownloadUrl: 'No download URL available. Please fill in CDK or check network environment',
     platformNoPackage: 'No installable update package is published for Linux yet; "Check for updates" here only compares upstream version numbers. To upgrade, watch the Linux tar.gz builds on GitHub Releases.',
-    platformNoPackageMacOS: 'Stop tasks first. MaaPetit will download and verify the release from GitHub, then restart.',
+    platformNoPackageMacOS: 'Stop tasks first. ArrowPetit will download and verify the release from GitHub, then restart.',
     macInstall: 'Update now',
     githubToken: 'GitHub Token (optional)',
     githubTokenPlaceholder: 'ghp_... or github_pat_...',
     githubTokenHint:
-      'The GitHub Token is used only for GitHub update API requests and is managed by the operating system credential store (Windows Credential Manager / macOS Keychain / Linux Secret Service). MaaPetit no longer stores the full token or CDK in its config files, backups, or exports.',
+      'The GitHub Token is used only for GitHub update API requests and is managed by the operating system credential store (Windows Credential Manager / macOS Keychain / Linux Secret Service). ArrowPetit no longer stores the full token or CDK in its config files, backups, or exports.',
     githubTokenSaved: 'Saved token (ends in {{last4}})',
     cdkSaved: 'CDK saved (ends in {{last4}})',
     credentialConfigured: 'Configured',
@@ -2352,7 +2352,7 @@ export default {
       'Click Personal access tokens, then Fine-grained tokens.',
     githubTokenGuideFineStep4: 'Click Generate new token.',
     githubTokenGuideFineStep5:
-      'Enter any Token name, for example MaaPetit-Update. For Expiration, pick 90 days or 1 year. Under Repository access, choose Public repositories (read-only).',
+      'Enter any Token name, for example ArrowPetit-Update. For Expiration, pick 90 days or 1 year. Under Repository access, choose Public repositories (read-only).',
     githubTokenGuideFineStep6:
       'Under Permissions you do not need to select anything: reading public release metadata falls under public read-only access and requires no extra permission. Finally click Generate token and copy the string starting with github_pat_. It is shown only once, so copy it immediately.',
     githubTokenGuideOpenLink: 'Open the GitHub token creation page (name pre-filled)',
@@ -2360,7 +2360,7 @@ export default {
     githubTokenGuideClassicStep1:
       'Go to Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic).',
     githubTokenGuideClassicStep2:
-      'Enter MaaPetit-Update as the Note. For Expiration, pick 90 days.',
+      'Enter ArrowPetit-Update as the Note. For Expiration, pick 90 days.',
     githubTokenGuideClassicStep3:
       'Leave every Scope unchecked: a token with no scopes can only read public information, which is all this app needs. Never check repo, which grants read and write access to all your private repositories.',
     githubTokenGuideNotesTitle: 'Good to know',
@@ -2637,7 +2637,7 @@ export default {
     linuxIncompleteDescription:
       'MaaFramework library (maafw/libMaaFramework.so) was not found in the application directory. Re-extract the full Linux release archive or place the Linux MaaFramework libraries in the maafw directory and retry.',
     packageGuideTitle: 'Choose the right download file:',
-    packageFullLine: '✅ Full package: MaaPetit-vX.X.X-win-x86_64.zip (use this for fresh install)',
+    packageFullLine: '✅ Full package: ArrowPetit-vX.X.X-win-x86_64.zip (use this for fresh install)',
     packagePatchLine: '❌ Patch file: *-from-v*.patch.zip (for built-in auto-updater only)',
     patchOverlayToast:
       'Leftover incremental patch file (changes.json) detected. Use the built-in updater or extract a full package to avoid mismatched files.',
@@ -2933,17 +2933,17 @@ export default {
     stepPrepare: 'Prepare the Game',
     freeNoticeTitle: 'Free & Open-Source Statement',
     freeNoticeBody:
-      'MaaPetit is 100% free and open-source. The authors never sell it on any marketplace or via paid activation keys. If you paid to obtain this software, please request a refund and report the seller immediately!',
+      'ArrowPetit is 100% free and open-source. The authors never sell it on any marketplace or via paid activation keys. If you paid to obtain this software, please request a refund and report the seller immediately!',
     freeNoticeChannels:
-      'Official repository: https://github.com/architect9331/MaaPetit · Official QQ groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      'Official repository: https://github.com/architect9331/ArrowPetit · Official QQ groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     freeNoticeMirrorNote:
-      'Note: MirrorChyan is only an optional third-party high-speed download mirror. MaaPetit itself is completely free and unaffiliated with any reseller.',
+      'Note: MirrorChyan is only an optional third-party high-speed download mirror. ArrowPetit itself is completely free and unaffiliated with any reseller.',
     disclaimerBody:
-      'MaaPetit is an unofficial open-source tool unaffiliated with the game developer. It only interacts with Petit Planet via screenshots and simulated input without modifying game files or reading/writing memory, though third-party tools may still violate game terms. ',
+      'ArrowPetit is an unofficial open-source tool unaffiliated with the game developer. It only interacts with Petit Planet via screenshots and simulated input without modifying game files or reading/writing memory, though third-party tools may still violate game terms. ',
     disclaimerRisk: 'Use at your own risk.',
-    acceptNotice: 'I understand MaaPetit is completely free and open-source and accept the notice above',
+    acceptNotice: 'I understand ArrowPetit is completely free and open-source and accept the notice above',
     goalsPrompt:
-      'Choose what you want MaaPetit to handle. You can add, remove, or adjust tasks anytime later.',
+      'Choose what you want ArrowPetit to handle. You can add, remove, or adjust tasks anytime later.',
     groupDailyTitle: 'All-in-One Daily Routine (T0 + T1)',
     groupDailyDetail:
       "Resets daily at 06:00: Monthly Pass, Event Check-In, Free Wheel, Farm Scarecrow, StarDash, Today's Greenmarket, Galactic Bazaar, MiniCorner, Mailbox & Loomix Footprints",
@@ -2956,7 +2956,7 @@ export default {
     prepareItem2:
       'Confirm that Phone / Map / Backpack / Interact keybinds in Task Settings match your in-game bindings.',
     prepareItem3:
-      'Run MaaPetit as Administrator if the game runs elevated so screen capture and input work properly.',
+      'Run ArrowPetit as Administrator if the game runs elevated so screen capture and input work properly.',
     prepareItem4:
       "Petit Planet resets dailies at 06:00 daily, and Today's Greenmarket refreshes prices at 12:00 / 20:00.",
     prev: 'Back',
@@ -2964,7 +2964,7 @@ export default {
     start: 'Get Started',
     stepSelectTasks: 'Select Daily Tasks',
     stepConnectWindow: 'Detect & Connect Window',
-    welcomeTitle: 'Welcome to MaaPetit',
+    welcomeTitle: 'Welcome to ArrowPetit',
     welcomeSubtitle: 'Desktop automation & farming planner for Petit Planet. Finish {{count}} steps to get started.',
     githubRepo: 'Official GitHub Repo',
     qqGroup: 'Official QQ Groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
@@ -3042,15 +3042,15 @@ export default {
   aiAssistantSection: {
     title: 'AI Assistant',
     description:
-      'Let your own Codex or Claude Code configure MaaPetit for you via MCP by reading tasks, options, and manuals. MaaPetit never calls any model or uploads data.',
+      'Let your own Codex or Claude Code configure ArrowPetit for you via MCP by reading tasks, options, and manuals. ArrowPetit never calls any model or uploads data.',
     allowWrite: 'Allow AI to Edit Config',
     allowWriteHint:
-      'Generates a command that can edit task selections and options. Auto-backs up before writing and requires MaaPetit to be closed; AI cannot start tasks or control the game.',
+      'Generates a command that can edit task selections and options. Auto-backs up before writing and requires ArrowPetit to be closed; AI cannot start tasks or control the game.',
     codexTitle: 'Codex (~/.codex/config.toml)',
     skillTitle: 'Skill: Copy to ~/.claude/skills or ~/.codex/skills',
     promptTitle: 'Then try asking',
     promptSample:
-      'Use maapetit to help me set up MaaPetit for Petit Planet dailies and enable Resident Auto-Dialogue.',
+      'Use arrowpetit to help me set up ArrowPetit for Petit Planet dailies and enable Resident Auto-Dialogue.',
     copy: 'Copy',
     copied: 'Copied',
     copyAria: 'Copy {{title}}',
@@ -4220,7 +4220,7 @@ export default {
     errorExportInsideGameDir: 'Choose a destination outside the game and screenshot folders.',
     desktopOnlyTitle: 'Desktop App Only',
     desktopOnlyDesc:
-      'Local album export requires direct access to your local game folder. Please open it in the MaaPetit desktop app.',
+      'Local album export requires direct access to your local game folder. Please open it in the ArrowPetit desktop app.',
   },
 
   minimap: {
@@ -5475,8 +5475,8 @@ export default {
     },
     "autoPlay": {
       "title": "Recorder auto-play",
-      "hint": "Send the tile sequence above to MaaPetit's in-game controls. Open the recorder performance screen in the game and keep its window in the foreground first.",
-      "desktopOnly": "Auto-play is available only in the MaaPetit desktop app and requires a connected game window.",
+      "hint": "Send the tile sequence above to ArrowPetit's in-game controls. Open the recorder performance screen in the game and keep its window in the foreground first.",
+      "desktopOnly": "Auto-play is available only in the ArrowPetit desktop app and requires a connected game window.",
       "start": "Auto-play in game",
       "stop": "Stop auto-play",
       "starting": "Preparing the game window…",
@@ -5492,7 +5492,7 @@ export default {
       "noPlan": "Recognize a melody first, or use a saved music template below, to enable auto-play here.",
       "tip": "Open the recorder performance screen in the game first. Playback starts after about 1.8 seconds; do not switch windows while playing. Leaving the game window stops playback and releases all keys.",
       "titleDynamic": "{{instrument}} auto-play",
-      "hintDynamic": "Send the detected tile sequence to MaaPetit's in-game controls to auto-play the {{instrument}}. Open its performance screen in the game and keep the window in the foreground first.",
+      "hintDynamic": "Send the detected tile sequence to ArrowPetit's in-game controls to auto-play the {{instrument}}. Open its performance screen in the game and keep the window in the foreground first.",
       "doneDynamic": "{{instrument}} auto-play finished",
       "instrumentLabel": "Instrument",
       "instrumentNames": {

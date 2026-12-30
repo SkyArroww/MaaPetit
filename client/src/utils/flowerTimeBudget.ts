@@ -1,7 +1,7 @@
 import type { FlowerMinimums } from './flowerCandidates';
 import type { SolveMultiRecipeParams } from './flowerHybrid';
 
-export const FLOWER_SECONDS_KEY = 'maapetit-flower-solver-seconds-v1';
+export const FLOWER_SECONDS_KEY = 'arrowpetit-flower-solver-seconds-v1';
 export const DEFAULT_FLOWER_SECONDS = 5;
 export const MIN_FLOWER_SECONDS = 1;
 export const MAX_FLOWER_SECONDS = 30;

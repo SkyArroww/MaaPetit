@@ -555,7 +555,7 @@ describe('verifyAndFinalizeResourceLoad', () => {
 
       // Another tab clears the lock while storage is readable again; cache updates to false
       blockRead = false;
-      store.delete(`maapetit.dirtyResource.${id}`);
+      store.delete(`arrowpetit.dirtyResource.${id}`);
       expect(isResourceDirty(id)).toBe(false);
 
       // Subsequent read error after confirmed clear stays false
@@ -600,7 +600,7 @@ describe('verifyAndFinalizeResourceLoad', () => {
       vi.resetModules();
       const guard = await import('../src/utils/resourceLoadGuard');
       const id = 'inst-stale-event';
-      const key = `maapetit.dirtyResource.${id}`;
+      const key = `arrowpetit.dirtyResource.${id}`;
 
       // 1. Remote tab clears lock (event delayed), then local tab writes a fresh lock
       store.delete(key);

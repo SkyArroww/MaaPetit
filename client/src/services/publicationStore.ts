@@ -3,7 +3,7 @@ import { apiPost } from '@/utils/backendApi';
 import { isTauri } from '@/utils/paths';
 import { aggregatorWindowKey } from '@/market/listingRules';
 
-const prefix = 'maapetit.aggregator.';
+const prefix = 'arrowpetit.aggregator.';
 const channels = ['shop_items', 'vegetable_prices', 'featured_flowers', 'consignment_items', 'wanted_items'] as const;
 type Channel = typeof channels[number];
 type Group = { windowKey: string; tokens: Record<string, string> };

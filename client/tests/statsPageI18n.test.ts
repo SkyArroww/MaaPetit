@@ -633,7 +633,7 @@ describe('TaskStatsPage localization', () => {
     invokeMock.mockClear();
     await React.act(async () => buttonByText(dom, 'UID 100***001（2 天）')!.click());
     expect(getSelectedFishingAccountKey()).toBe('CN:100000001');
-    expect(storage.setItem).toHaveBeenCalledWith('maapetit.selectedFishingAccountKey', 'CN:100000001');
+    expect(storage.setItem).toHaveBeenCalledWith('arrowpetit.selectedFishingAccountKey', 'CN:100000001');
     expect(invokeMock).not.toHaveBeenCalled();
   });
 

@@ -62,8 +62,8 @@ import { getMaterialByName } from '@/utils/materialPrices';
 
 const ME = 'CN:500000001';
 const OTHER = 'CN:500000002';
-const CREATURES = 'maapetit-creature-owned-v1';
-const FLOWERS = 'maapetit-flower-owned-v1';
+const CREATURES = 'arrowpetit-creature-owned-v1';
+const FLOWERS = 'arrowpetit-flower-owned-v1';
 const [soup, stew, cake, salad] = CUISINE_RECIPES;
 const [carp, eel, trout] = creatures.filter(({ kind }) => kind === 'fish');
 const fishName = (fish: typeof carp) => fish.names['zh-CN'];
@@ -393,7 +393,7 @@ describe('the names', () => {
     setLanguage('en-US');
     cook(ME, soup, stew);
     mark(CREATURES, [carp.id, eel.id]);
-    mark('maapetit-crop-owned-v1', [30215]);
+    mark('arrowpetit-crop-owned-v1', [30215]);
     mark(FLOWERS, ['daisy:white']);
     mark(furnitureCatalog.progressKey, [idOf(furnitureCatalog, '灿烂月亮椅')]);
     await sync(report({

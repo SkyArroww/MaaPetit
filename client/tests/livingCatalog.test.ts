@@ -53,7 +53,7 @@ describe.each([['furniture', furnitureCatalog, 1000], ['clothing', clothingCatal
   });
 
   it('keeps its own progress', () => {
-    expect(catalog.progressKey).toBe(`maapetit-${id}-owned-v1`);
+    expect(catalog.progressKey).toBe(`arrowpetit-${id}-owned-v1`);
   });
 });
 

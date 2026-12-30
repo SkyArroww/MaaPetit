@@ -8,7 +8,7 @@ import { chestIsletIds, getIsletChestCard, getIsletCreatureIds, isletById, type 
 
 const IDS = new Set(isletById.keys());
 /** 生物图鉴的收集记录：星海页只读它（万象收藏同步也写这一份），标星屿去过不会改它 */
-const CREATURE_RECORD_KEY = 'maapetit-creature-owned-v1';
+const CREATURE_RECORD_KEY = 'arrowpetit-creature-owned-v1';
 const CREATURE_IDS: ReadonlySet<string> = new Set(creatures.map((creature) => creature.id));
 
 /**
@@ -24,7 +24,7 @@ export function useStarseaProgress(open: boolean, locale: string) {
   const { t } = useTranslation();
   // 只记星屿去没去过；批量标记也只改这一份，不会把岛上的生物记成已收集
   const { owned, saveFailed, toggle, mark } = useHandbookProgress(
-    'maapetit-starsea-visited-v1',
+    'arrowpetit-starsea-visited-v1',
     IDS,
     open,
     (isletId) => {
@@ -33,7 +33,7 @@ export function useStarseaProgress(open: boolean, locale: string) {
     },
   );
   const caught = useHandbookRecord(CREATURE_RECORD_KEY, CREATURE_IDS, open);
-  const chests = useHandbookProgress('maapetit-starsea-chest-v1', chestIsletIds, open);
+  const chests = useHandbookProgress('arrowpetit-starsea-chest-v1', chestIsletIds, open);
   const chestOf = (id: string): ChestMark | undefined =>
     chestIsletIds.has(id)
       ? { opened: chests.owned.has(id), onToggle: () => chests.toggle(id), card: getIsletChestCard(id) }

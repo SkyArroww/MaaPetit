@@ -45,10 +45,10 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from maapetit.agent.img_types import Frame
-from maapetit.agent.next.l2.cooking_resources import ICON_NAMES, PACK_SECTIONS, dish_icons, ingredient_pictures
-from maapetit.agent.next.l2.item_pictures import CELL, COMPARED, DISC_COLOURS, icon_picture
-from maapetit.agent.next.l2.seen_cells import look_difference
+from arrowpetit.agent.img_types import Frame
+from arrowpetit.agent.next.l2.cooking_resources import ICON_NAMES, PACK_SECTIONS, dish_icons, ingredient_pictures
+from arrowpetit.agent.next.l2.item_pictures import CELL, COMPARED, DISC_COLOURS, icon_picture
+from arrowpetit.agent.next.l2.seen_cells import look_difference
 
 type Icon = NDArray[np.integer[Any] | np.floating[Any]]
 
@@ -106,7 +106,7 @@ def fetch(name: str, path: str, offline: bool) -> Icon | None:
         return None
     for _ in range(3):
         try:
-            with urlopen(Request(WIKI + path, headers={"User-Agent": "MaaPetit-IconCache/1.0"}), timeout=25) as response:
+            with urlopen(Request(WIKI + path, headers={"User-Agent": "ArrowPetit-IconCache/1.0"}), timeout=25) as response:
                 data = response.read(MAX_BYTES + 1)
         except OSError:
             continue

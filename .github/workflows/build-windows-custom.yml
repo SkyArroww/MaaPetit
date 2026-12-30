@@ -45,7 +45,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .build/client-cache
-          key: client-custom-v2-${{ runner.os }}-${{ hashFiles('client/**', '.node-version', 'rust-toolchain.toml', 'build/update-mirrors.json', 'build/resource-packs/living-icons.json', 'resource/data/diagnostic_images.json', 'resource/data/living_items.json', 'src/maapetit/agent/no_catch_minutes.json') }}
+          key: client-custom-v2-${{ runner.os }}-${{ hashFiles('client/**', '.node-version', 'rust-toolchain.toml', 'build/update-mirrors.json', 'build/resource-packs/living-icons.json', 'resource/data/diagnostic_images.json', 'resource/data/living_items.json', 'src/arrowpetit/agent/no_catch_minutes.json') }}
       - name: Restore runtime download cache
         uses: actions/cache@v5
         with:
@@ -97,15 +97,18 @@ jobs:
         shell: pwsh
         env:
           CARGO_INCREMENTAL: '0'
-          MAAPETIT_REQUIRE_INTEGRITY_SIGNATURE: '0'
+          INTEGRITY_SIGNING_KEY: ${{ secrets.INTEGRITY_SIGNING_KEY }}
+          ARROWPETIT_REQUIRE_INTEGRITY_SIGNATURE: '0'
+          ARROWPETIT_SELF_SIGN_AUTHENTICODE: '1'
         run: |
           ./scripts/build.ps1 -Action Package -InstallerMode ${{ inputs.installer_mode || 'Skip' }} -ClientCache .build/client-cache -SaveClientCache .build/client-cache
       - uses: actions/upload-artifact@v6
         with:
-          name: MaaPetit-Custom-Windows-x64
+          name: ArrowPetit-Custom-Windows-x64
           path: |
             artifacts/*-win-x86_64.zip
             artifacts/*-win-x86_64-setup.exe
             artifacts/*-SHA256SUMS.txt
+            artifacts/ArrowPetit-CodeSigning.cer
           if-no-files-found: error
           retention-days: 14

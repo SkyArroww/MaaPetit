@@ -66,7 +66,7 @@ fn default_app_data_dir() -> Result<PathBuf, String> {
 }
 
 /// 获取应用数据目录
-/// - 若宿主已注入覆盖路径（如 `maapetitd --data-dir`），优先返回覆盖路径
+/// - 若宿主已注入覆盖路径（如 `arrowpetitd --data-dir`），优先返回覆盖路径
 /// - macOS: ~/Library/Application Support/MXU/
 /// - Windows/Linux: exe 所在目录（保持便携式部署）
 pub fn get_app_data_dir() -> Result<PathBuf, String> {
@@ -128,7 +128,7 @@ fn default_exe_directory() -> Result<PathBuf, String> {
     #[cfg(debug_assertions)]
     {
         // Lets a debug build run against a separate home, such as sample data for screenshots.
-        if let Some(home) = std::env::var_os("MAAPETIT_DEV_HOME") {
+        if let Some(home) = std::env::var_os("ARROWPETIT_DEV_HOME") {
             return Ok(normalize_path(&PathBuf::from(home).to_string_lossy()));
         }
         // The storage crate is one level below crates/system.
@@ -225,7 +225,7 @@ mod tests {
 
     #[test]
     fn resolve_dir_with_override_prefers_override_without_calling_fallback() {
-        let overridden = Path::new("/srv/maapetit/custom");
+        let overridden = Path::new("/srv/arrowpetit/custom");
         let resolved = resolve_dir_with_override(Some(overridden), || {
             Err("fallback should not be invoked when override is set".to_string())
         })
@@ -237,9 +237,9 @@ mod tests {
     #[test]
     fn resolve_dir_with_override_uses_fallback_when_unset() {
         let resolved =
-            resolve_dir_with_override(None, || Ok(PathBuf::from("/opt/maapetit/default")))
+            resolve_dir_with_override(None, || Ok(PathBuf::from("/opt/arrowpetit/default")))
                 .expect("fallback should resolve when override is unset");
-        assert_eq!(resolved, PathBuf::from("/opt/maapetit/default"));
+        assert_eq!(resolved, PathBuf::from("/opt/arrowpetit/default"));
 
         let err = resolve_dir_with_override(None, || Err("missing default dir".to_string()));
         assert_eq!(err, Err("missing default dir".to_string()));
@@ -261,14 +261,14 @@ mod tests {
 
         static SEQ: AtomicU64 = AtomicU64::new(1);
         let dir = std::env::temp_dir().join(format!(
-            "maapetit-write-atomic-{}-{}",
+            "arrowpetit-write-atomic-{}-{}",
             std::process::id(),
             SEQ.fetch_add(1, Ordering::Relaxed)
         ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
 
-        let target = Arc::new(dir.join("mxu-MaaPetit.json"));
+        let target = Arc::new(dir.join("mxu-ArrowPetit.json"));
         let workers = 8usize;
         let barrier = Arc::new(Barrier::new(workers));
         let mut handles = Vec::with_capacity(workers);

@@ -1,0 +1,14 @@
+[package]
+name = "arrowpetit-account"
+version.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+log.workspace = true
+chrono.workspace = true
+arrowpetit-storage.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "time"] }

@@ -60,7 +60,7 @@ runs:
         .build/macos/runtime/python/bin/python3 -B -m unittest discover -s tests -p 'test_macos_host.py' -q
         .build/macos/runtime/python/bin/python3 -B -m unittest discover -s tests -p 'test_macos_packaging.py' -q
         .build/macos/runtime/python/bin/python3 -B -m unittest tests.test_optimize_onnx_models.InlandSegmenterModelParityTest -q
-        MAAPETIT_ORT_DISABLE_COREML=1 .build/macos/runtime/python/bin/python3 -B -m unittest tests.test_optimize_onnx_models.InlandSegmenterModelParityTest -q
+        ARROWPETIT_ORT_DISABLE_COREML=1 .build/macos/runtime/python/bin/python3 -B -m unittest tests.test_optimize_onnx_models.InlandSegmenterModelParityTest -q
     - name: Build desktop client
       shell: bash
       working-directory: client
@@ -72,11 +72,11 @@ runs:
       shell: bash
       env:
         INTEGRITY_SIGNING_KEY: ${{ inputs.integrity-signing-key }}
-        MAAPETIT_REQUIRE_INTEGRITY_SIGNATURE: ${{ inputs.require-integrity-signature }}
+        ARROWPETIT_REQUIRE_INTEGRITY_SIGNATURE: ${{ inputs.require-integrity-signature }}
       run: python scripts/release_macos.py package
     - uses: actions/upload-artifact@v6
       with:
-        name: MaaPetit-macOS-ARM64
+        name: ArrowPetit-macOS-ARM64
         path: |
           artifacts/macos/*.dmg
           artifacts/macos/*.zip

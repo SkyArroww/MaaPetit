@@ -184,7 +184,7 @@ export type ExplorationSettings = Record<ExplorationFeature, boolean> & {
   starOrderMuted?: boolean;
   starOrderOptions?: StarOrderOptions;
 };
-export const EXPLORATION_INSTANCE_ID = 'maapetit-exploration';
+export const EXPLORATION_INSTANCE_ID = 'arrowpetit-exploration';
 
 export function hasAgentExploration(settings: ExplorationSettings): boolean {
   return agentExplorationFeatures.some(({ key }) => settings[key]);

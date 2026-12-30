@@ -89,9 +89,9 @@ describe('collected ingredients for the cooking inventory scan', () => {
   it('maps owned creatures, crops and flowers to material ids and lists only saved groups', () => {
     const fish = creatures.find((c) => c.names['zh-CN'] === '罗非鱼')!;
     const insect = creatures.find((c) => c.kind === 'insect')!;
-    values.set('maapetit-creature-owned-v1', JSON.stringify([fish.id, insect.id]));
+    values.set('arrowpetit-creature-owned-v1', JSON.stringify([fish.id, insect.id]));
     const tomato = CROP_CATALOG.flatMap((c) => c.fruits).find((f) => f.name === '番茄')!;
-    values.set('maapetit-crop-owned-v1', JSON.stringify([tomato.id]));
+    values.set('arrowpetit-crop-owned-v1', JSON.stringify([tomato.id]));
 
     const result = collectedIngredients();
     expect(result.categories).toEqual(['aquatic', 'coastal', 'crop']);
@@ -99,14 +99,14 @@ describe('collected ingredients for the cooking inventory scan', () => {
   });
 
   it('treats corrupt progress as unknown rather than empty', () => {
-    values.set('maapetit-flower-owned-v1', '{bad');
+    values.set('arrowpetit-flower-owned-v1', '{bad');
     expect(collectedIngredients().categories).toEqual([]);
   });
 
   it('can reach every album-covered ingredient used in recipes', () => {
-    values.set('maapetit-creature-owned-v1', JSON.stringify(creatures.map((c) => c.id)));
-    values.set('maapetit-crop-owned-v1', JSON.stringify(CROP_CATALOG.flatMap((c) => c.fruits.map((f) => f.id))));
-    values.set('maapetit-flower-owned-v1', JSON.stringify([...flowerTargets.values()].map(({ family, color }) => flowerKey(family, color))));
+    values.set('arrowpetit-creature-owned-v1', JSON.stringify(creatures.map((c) => c.id)));
+    values.set('arrowpetit-crop-owned-v1', JSON.stringify(CROP_CATALOG.flatMap((c) => c.fruits.map((f) => f.id))));
+    values.set('arrowpetit-flower-owned-v1', JSON.stringify([...flowerTargets.values()].map(({ family, color }) => flowerKey(family, color))));
     const reached = new Set(collectedIngredients().items);
     const used = new Set(Object.values(atlasSlots as Record<string, string[][]>).flat(2));
     expect(used.size).toBeGreaterThan(150);

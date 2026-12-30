@@ -76,7 +76,7 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', storage);
   // 菜品收集实际写进料理记录（见 cuisineRecordStore.test.ts）；这里用同一个内存存储代替
   setDishProgressStorage({
-    marks: async () => new Map([[ACCOUNT, storage.getItem('maapetit-cuisine-owned-v1')]]),
+    marks: async () => new Map([[ACCOUNT, storage.getItem('arrowpetit-cuisine-owned-v1')]]),
     getItem: (key) => storage.getItem(key),
     setItem: (key, value) => storage.setItem(key, value),
   });
@@ -93,7 +93,7 @@ afterEach(() => {
 
 describe('albumProgress', () => {
   it.each(['z香鱼', '香鱼A', 'ｚ香鱼'])('accepts a unique outside letter, but lists nothing to unmark on such a guess: %s', async (raw) => {
-    storage.setItem('maapetit-creature-owned-v1', '["41052"]');
+    storage.setItem('arrowpetit-creature-owned-v1', '["41052"]');
     const results = { fish: page(raw) };
     const plan = await planNow(results);
     expect(plan.changes[0]?.add).toEqual(['41024']);
@@ -129,9 +129,9 @@ describe('albumProgress', () => {
         c.kind === 'fish' &&
         !sampleFish.some((s) => s.id === c.id),
     )!;
-    storage.setItem('maapetit-creature-owned-v1', JSON.stringify([existingCreature.id]));
-    storage.setItem('maapetit-crop-owned-v1', JSON.stringify([sampleCrop[1].id]));
-    storage.setItem('maapetit-flower-owned-v1', JSON.stringify([]));
+    storage.setItem('arrowpetit-creature-owned-v1', JSON.stringify([existingCreature.id]));
+    storage.setItem('arrowpetit-crop-owned-v1', JSON.stringify([sampleCrop[1].id]));
+    storage.setItem('arrowpetit-flower-owned-v1', JSON.stringify([]));
 
     const results: AlbumResults = {
       fish: page(sampleFish[0].names['zh-CN']),
@@ -155,32 +155,32 @@ describe('albumProgress', () => {
     const msg = await commitAlbumSync(plan);
     expect(msg).toBeTruthy();
 
-    const savedCreatures = JSON.parse(storage.getItem('maapetit-creature-owned-v1')!);
+    const savedCreatures = JSON.parse(storage.getItem('arrowpetit-creature-owned-v1')!);
     expect(savedCreatures).toContain(existingCreature.id);
     expect(savedCreatures).toContain(sampleFish[0].id);
     expect(savedCreatures).toContain(sampleInsect[0].id);
     expect(savedCreatures).toContain(sampleShore[0].id);
 
-    const savedCrops = JSON.parse(storage.getItem('maapetit-crop-owned-v1')!);
+    const savedCrops = JSON.parse(storage.getItem('arrowpetit-crop-owned-v1')!);
     expect(savedCrops).toEqual([sampleCrop[1].id, sampleCrop[0].id]);
     expect(savedCrops.every((id: unknown) => typeof id === 'number')).toBe(true);
 
-    const savedFlowers = JSON.parse(storage.getItem('maapetit-flower-owned-v1')!);
+    const savedFlowers = JSON.parse(storage.getItem('arrowpetit-flower-owned-v1')!);
     expect(savedFlowers).toEqual([flowerKey(sampleFlower[0].family, sampleFlower[0].color)]);
 
-    const savedDishes = JSON.parse(storage.getItem('maapetit-cuisine-owned-v1')!);
+    const savedDishes = JSON.parse(storage.getItem('arrowpetit-cuisine-owned-v1')!);
     expect(savedDishes).toEqual([sampleDish[0].id]);
 
     expect(events).toEqual([
-      'maapetit-cuisine-owned-v1',
-      'maapetit-creature-owned-v1',
-      'maapetit-crop-owned-v1',
-      'maapetit-flower-owned-v1',
+      'arrowpetit-cuisine-owned-v1',
+      'arrowpetit-creature-owned-v1',
+      'arrowpetit-crop-owned-v1',
+      'arrowpetit-flower-owned-v1',
     ]);
   });
 
   it('matches mixed scripts on all six tabs', async () => {
-    storage.setItem('maapetit-flower-owned-v1', '[]');
+    storage.setItem('arrowpetit-flower-owned-v1', '[]');
     const results = {
       fish: { count: 2, names: ['银鯧', '黑珍珠鳉'] },
       land: { count: 2, names: ['紅星藍弄蝶', '酢浆灰蝶'] },
@@ -273,11 +273,11 @@ describe('albumProgress', () => {
     expect(plan.summaries[0].unmatched).toEqual(['完全不存在的菜名XYZ']);
 
     await commitAlbumSync(plan);
-    expect(JSON.parse(storage.getItem('maapetit-cuisine-owned-v1')!)).toEqual([sampleDish[0].id]);
+    expect(JSON.parse(storage.getItem('arrowpetit-cuisine-owned-v1')!)).toEqual([sampleDish[0].id]);
   });
 
   it('lists what a tab does not have only when all of it was read, and unmarks nothing else', async () => {
-    const key = 'maapetit-cuisine-owned-v1';
+    const key = 'arrowpetit-cuisine-owned-v1';
     const [first, second] = sampleDish;
     storage.setItem(key, JSON.stringify([first.id, second.id]));
     for (const dishes of [
@@ -306,7 +306,7 @@ describe('albumProgress', () => {
   });
 
   it('says nothing about the creature tabs that were not read', async () => {
-    storage.setItem('maapetit-creature-owned-v1', JSON.stringify([sampleFish[0].id, sampleInsect[0].id]));
+    storage.setItem('arrowpetit-creature-owned-v1', JSON.stringify([sampleFish[0].id, sampleInsect[0].id]));
     const plan = await planNow({ fish: page(sampleFish[1].names['zh-CN']) });
     expect(plan.stale).toMatchObject([{ ids: [sampleFish[0].id] }]);
     expect(plan.changes[0].add).toEqual([sampleFish[1].id]);
@@ -315,9 +315,9 @@ describe('albumProgress', () => {
   it('migrates legacy flower/recipe IDs and tolerates corrupted localStorage', async () => {
     // Legacy flower key 'daisy:champagne' migrates to 'daisy:pastel_pink'
     // Legacy recipe ID '绵密麦奶' migrates to '绵绵麦奶'
-    storage.setItem('maapetit-flower-owned-v1', JSON.stringify(['daisy:champagne']));
-    storage.setItem('maapetit-cuisine-owned-v1', JSON.stringify(['绵密麦奶']));
-    storage.setItem('maapetit-crop-owned-v1', '{corrupted-json');
+    storage.setItem('arrowpetit-flower-owned-v1', JSON.stringify(['daisy:champagne']));
+    storage.setItem('arrowpetit-cuisine-owned-v1', JSON.stringify(['绵密麦奶']));
+    storage.setItem('arrowpetit-crop-owned-v1', '{corrupted-json');
 
     const pastelDaisy = [...flowerTargets.values()].find(
       (item) => item.family === 'daisy' && item.color === 'pastel_pink',
@@ -334,13 +334,13 @@ describe('albumProgress', () => {
     expect(plan.stale).toEqual([]);
     // Corrupted crop storage was tolerated and replaced cleanly
     await commitAlbumSync(plan);
-    expect(JSON.parse(storage.getItem('maapetit-crop-owned-v1')!)).toEqual([sampleCrop[0].id]);
+    expect(JSON.parse(storage.getItem('arrowpetit-crop-owned-v1')!)).toEqual([sampleCrop[0].id]);
   });
 
   describe('saving the dishes with the host and the rest here', () => {
-    const CROPS = 'maapetit-crop-owned-v1';
-    const FLOWERS = 'maapetit-flower-owned-v1';
-    const DISHES = 'maapetit-cuisine-owned-v1';
+    const CROPS = 'arrowpetit-crop-owned-v1';
+    const FLOWERS = 'arrowpetit-flower-owned-v1';
+    const DISHES = 'arrowpetit-cuisine-owned-v1';
     const crops = CROP_CATALOG.flatMap((c) => c.fruits).slice(0, 4);
     const [daisy] = sampleFlower;
     const results: AlbumResults = {
@@ -432,14 +432,14 @@ describe('albumProgress', () => {
     vi.stubGlobal('window', dom.document.defaultView);
 
     const setItemSpy = vi.spyOn(storage, 'setItem');
-    const load = () => new Set<string>(JSON.parse(storage.getItem('maapetit-cuisine-owned-v1') ?? '[]'));
+    const load = () => new Set<string>(JSON.parse(storage.getItem('arrowpetit-cuisine-owned-v1') ?? '[]'));
 
     let observed: string[] = [];
     function Harness() {
       const [owned, setOwned] = React.useState<Set<string>>(() => load());
       observed = [...owned];
       useSaveWorkbenchProgress(
-        'maapetit-cuisine-owned-v1',
+        'arrowpetit-cuisine-owned-v1',
         owned,
         true,
         undefined,
@@ -468,7 +468,7 @@ describe('albumProgress', () => {
   });
 
   it('takes the base flowers for marks only until the game says which there are', async () => {
-    const key = 'maapetit-flower-owned-v1';
+    const key = 'arrowpetit-flower-owned-v1';
     const base = new Set(getAllBaseFlowerKeys());
     const hybrid = [...flowerTargets.values()].find((f) => !base.has(flowerKey(f.family, f.color)))!;
     const id = flowerKey(hybrid.family, hybrid.color);
@@ -530,7 +530,7 @@ describe('albumProgress', () => {
   });
 
   it('computes totalMissing per tab and resolves canonical alias IDs', () => {
-    storage.setItem('maapetit-crop-owned-v1', JSON.stringify([sampleCrop[0].id]));
+    storage.setItem('arrowpetit-crop-owned-v1', JSON.stringify([sampleCrop[0].id]));
     const plan = planAlbumSync(
       {
         crop: { count: 1, names: [sampleCrop[0].name] },
@@ -554,14 +554,14 @@ describe('albumProgress', () => {
     vi.stubGlobal('window', dom.document.defaultView);
 
     const setItemSpy = vi.spyOn(storage, 'setItem');
-    const load = () => new Set<string>(JSON.parse(storage.getItem('maapetit-cuisine-owned-v1') ?? '[]'));
+    const load = () => new Set<string>(JSON.parse(storage.getItem('arrowpetit-cuisine-owned-v1') ?? '[]'));
 
     let observed: string[] = [];
     function Harness() {
       const [owned, setOwned] = React.useState<Set<string>>(() => load());
       observed = [...owned];
       useSaveWorkbenchProgress(
-        'maapetit-cuisine-owned-v1',
+        'arrowpetit-cuisine-owned-v1',
         owned,
         true,
         undefined,
@@ -578,10 +578,10 @@ describe('albumProgress', () => {
     setItemSpy.mockClear();
 
     await React.act(async () => {
-      storage.setItem('maapetit-cuisine-owned-v1', JSON.stringify([sampleDish[1].id]));
+      storage.setItem('arrowpetit-cuisine-owned-v1', JSON.stringify([sampleDish[1].id]));
       setItemSpy.mockClear();
       const evt = new Event('storage');
-      Object.defineProperty(evt, 'key', { value: 'maapetit-cuisine-owned-v1' });
+      Object.defineProperty(evt, 'key', { value: 'arrowpetit-cuisine-owned-v1' });
       dom.document.defaultView!.dispatchEvent(evt);
     });
 

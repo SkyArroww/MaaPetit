@@ -54,7 +54,7 @@ export async function startFlowerTask(label: string, params: Record<string, unkn
   try {
     await runWorkbenchTask({
       instanceId: FLOWER_INSTANCE_ID, taskName: 'flower_placement', label,
-      entry: 'MaaPetit_FlowerPlacement', signal: active.signal, params, onSuccess,
+      entry: 'ArrowPetit_FlowerPlacement', signal: active.signal, params, onSuccess,
       failureDetail,
     });
   } finally {

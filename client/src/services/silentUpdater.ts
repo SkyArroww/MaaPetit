@@ -249,7 +249,7 @@ export async function checkForSilentUpdate(force = false, onFailure?: () => void
       resourceId: project.mirrorchyan_rid || '',
       currentVersion: project.version,
       channel,
-      userAgent: 'MaaPetit',
+      userAgent: 'ArrowPetit',
       githubUrl: project.github,
       proxyUrl: state.proxySettings?.url,
       projectName: project.name,

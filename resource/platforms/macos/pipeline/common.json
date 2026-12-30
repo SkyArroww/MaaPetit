@@ -1,19 +1,19 @@
 {
-  "MaaPetit_ReturnMain": {
+  "ArrowPetit_ReturnMain": {
     "action": "Custom",
-    "custom_action": "maapetit.game_key",
+    "custom_action": "arrowpetit.game_key",
     "custom_action_param": {"key": 27}
   },
-  "MaaPetit_StartGame_Enter": {
+  "ArrowPetit_StartGame_Enter": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "arrowpetit.click_recognized"
   },
-  "MaaPetit_StartGame_UpdateConfirm": {
+  "ArrowPetit_StartGame_UpdateConfirm": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "arrowpetit.click_recognized"
   },
-  "MaaPetit_StartGame_Login": {
+  "ArrowPetit_StartGame_Login": {
     "action": "Custom",
-    "custom_action": "maapetit.click_recognized"
+    "custom_action": "arrowpetit.click_recognized"
   }
 }

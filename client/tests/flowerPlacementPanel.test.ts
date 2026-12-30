@@ -324,7 +324,7 @@ it.each(['dye', 'hidden', 'silent', 'notified'])('merges a delayed scan once int
   else await render(false);
   expect(button('placement.stop')).toBeUndefined();
   const changed = path === 'silent' || path === 'notified';
-  const ownedKey = 'maapetit-flower-owned-v1';
+  const ownedKey = 'arrowpetit-flower-owned-v1';
   const note = { reserve: 2, planted: 0, picked: 0, reminder: 0, zero: true };
   if (changed) {
     values.set(FLOWER_INVENTORY_KEY, JSON.stringify({ 'moon_rose:mauve': 9 }));

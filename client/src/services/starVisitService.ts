@@ -32,9 +32,9 @@ import { dailyWindowReserved, reserveDailyWindow } from '@/services/explorationS
 import { syncDisplayProfile } from '@/services/displayProfileService';
 import { stopInstanceTasks, type RunCleanup } from '@/services/taskStopService';
 
-export const STAR_VISIT_INSTANCE_ID = 'maapetit-star-visit';
+export const STAR_VISIT_INSTANCE_ID = 'arrowpetit-star-visit';
 export const STAR_VISIT_TASK_NAME = 'star_visit';
-export const STAR_VISIT_ENTRY = 'MaaPetit_StarVisit';
+export const STAR_VISIT_ENTRY = 'ArrowPetit_StarVisit';
 
 /**
  * Python `visit_by_star_code` waits up to 90s for arrival after opening the panel
@@ -83,7 +83,7 @@ let pending: Promise<boolean> | null = null;
 let cancellation: AbortController | null = null;
 
 /**
- * Match `src/maapetit/agent/star_visit.py::normalize_code` strictly:
+ * Match `src/arrowpetit/agent/star_visit.py::normalize_code` strictly:
  * Keep the server prefix for verification against the game panel before typing.
  * Never silently truncate longer strings or accept all-digit UIDs.
  */

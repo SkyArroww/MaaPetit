@@ -154,7 +154,7 @@ export function CreatureWorkbenchModal({
   const [albumMode, setAlbumMode] = useState<'detailed' | 'compact'>('detailed');
   const inAlbum = layout === 'album';
   const { owned, toggle, mark, saveFailed } = useHandbookProgress(
-    'maapetit-creature-owned-v1',
+    'arrowpetit-creature-owned-v1',
     IDS,
     open,
     (creatureId) => {

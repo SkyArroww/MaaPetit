@@ -28,7 +28,7 @@ vi.mock('@/components/ui/SelectDropdown', async (original) => ({
 
 import { CreatureWorkbenchModal } from '@/components/CreatureWorkbenchModal';
 
-const OWNED_KEY = 'maapetit-creature-owned-v1';
+const OWNED_KEY = 'arrowpetit-creature-owned-v1';
 
 let dom: ReturnType<typeof makeWorkbenchDom>;
 let root: Root;

@@ -1,16 +1,16 @@
 import json
 from pathlib import Path
 
-from maapetit.agent.action.recipe_hint import recipe_card
-from maapetit.agent.cooking_text import CookingText
-from maapetit.agent.next.l3.cooking_stove import CookRun
-from maapetit.agent.next.l4.cooking_auto_cook import STOP_TEXT, _done
-from maapetit.agent.next.l4.cooking_inventory_scan import InventoryTally, _progress as inventory_progress
-from maapetit.agent.next.l4.cooking_recipe_scan import _progress as recipe_progress
+from arrowpetit.agent.action.recipe_hint import recipe_card
+from arrowpetit.agent.cooking_text import CookingText
+from arrowpetit.agent.next.l3.cooking_stove import CookRun
+from arrowpetit.agent.next.l4.cooking_auto_cook import STOP_TEXT, _done
+from arrowpetit.agent.next.l4.cooking_inventory_scan import InventoryTally, _progress as inventory_progress
+from arrowpetit.agent.next.l4.cooking_recipe_scan import _progress as recipe_progress
 
 
 def test_vietnamese_overlay_uses_client_locale_and_keeps_ocr_names(monkeypatch):
-    monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "vi-VN"}})
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "vi-VN"}})
     text = CookingText.load()
     root = Path(__file__).resolve().parents[1]
     recipes = json.loads((root / "resource/data/cuisine_recipes.json").read_text(encoding="utf8"))
@@ -31,8 +31,8 @@ def test_missing_translation_does_not_disable_other_messages(monkeypatch, tmp_pa
     bundle = {"languages": ["vi-VN", "en-US"], "messages": {"新菜": ["", "New dish"], "选择": ["Chọn", "Select"]}}
     (data / "cooking_overlay.json").write_text(json.dumps(bundle), encoding="utf8")
     (data / "cooking_names.json").write_text('{"vi-VN": {}}', encoding="utf8")
-    monkeypatch.setattr("maapetit.agent.cooking_text.app_root", lambda: tmp_path)
-    monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "vi-VN"}})
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.app_root", lambda: tmp_path)
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "vi-VN"}})
     text = CookingText.load()
     assert text("新菜") == "新菜"
     assert text("选择") == "Chọn"
@@ -45,15 +45,15 @@ def test_invalid_translation_formats_use_the_source_template():
 
 
 def test_chinese_and_unknown_locale_keep_original(monkeypatch):
-    monkeypatch.setattr("maapetit.agent.cooking_text.locale.getlocale", lambda: ("en_US", "UTF-8"))
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.locale.getlocale", lambda: ("en_US", "UTF-8"))
     for settings in ({"language": "zh-CN"}, {"language": "unknown"}):
-        monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": settings})
+        monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": settings})
         assert CookingText.load()("煮锅") == "煮锅"
 
 
 def test_progress_counts_and_stop_reasons_follow_the_task_locale(monkeypatch):
-    monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "system"}})
-    monkeypatch.setattr("maapetit.agent.cooking_text.locale.getlocale", lambda: ("vi_VN", "UTF-8"))
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": "system"}})
+    monkeypatch.setattr("arrowpetit.agent.cooking_text.locale.getlocale", lambda: ("vi_VN", "UTF-8"))
     text = CookingText.load()
     run = CookRun(rounds=2, portions=7)
     assert _done(run, 12, t=text) == "Đã nấu 7/12 phần (2 vòng)"
@@ -75,11 +75,11 @@ def test_every_stop_reason_is_translated():
 
 
 def test_all_client_languages_translate_overlay_and_keep_error_context(monkeypatch):
-    from maapetit.agent.action.recipe_explore import finish_batch
+    from arrowpetit.agent.action.recipe_explore import finish_batch
     from unittest.mock import Mock
 
     for lang in ("vi-VN", "en-US", "zh-TW", "ja-JP", "ko-KR"):
-        monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": lang}})
+        monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": lang}})
         t = CookingText.load()
         assert t.words
         assert "item 123" in t.detail("item 123")
@@ -101,10 +101,10 @@ def test_release_cooking_names_match_source_for_all_languages(monkeypatch, tmp_p
     bundle = json.loads((data / "cooking_overlay.json").read_text(encoding="utf8"))
     packed = json.loads((data / "cooking_names.json").read_text(encoding="utf8"))
     for lang in bundle["languages"]:
-        monkeypatch.setattr("maapetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": lang}})
-        monkeypatch.setattr("maapetit.agent.cooking_text.app_root", lambda: release.ROOT)
+        monkeypatch.setattr("arrowpetit.agent.cooking_text.mxu_config", lambda root: {"settings": {"language": lang}})
+        monkeypatch.setattr("arrowpetit.agent.cooking_text.app_root", lambda: release.ROOT)
         source = CookingText.load()
-        monkeypatch.setattr("maapetit.agent.cooking_text.app_root", lambda: tmp_path)
+        monkeypatch.setattr("arrowpetit.agent.cooking_text.app_root", lambda: tmp_path)
         installed = CookingText.load()
         assert packed[lang]
         for name in packed[lang].keys() | bundle["messages"].keys():

@@ -9,7 +9,7 @@
 日常连接有两条基本约束：
 
 - **不要最小化游戏窗口**：游戏最小化到任务栏后，Windows 会停止渲染该窗口画面，导致截图冻结或黑屏。窗口可以被其他普通窗口部分遮挡（纯界面后台模式下），但必须保持非最小化状态。
-- **保持管理员权限一致**：当游戏客户端以管理员权限运行时，普通权限的 `MaaPetit.exe` 可以正常截图识别，但发出的模拟点击与按键会被 Windows 用户界面特权隔离（UIPI）静默丢弃。右键 `MaaPetit.exe` 选择「以管理员身份运行」即可恢复控制。
+- **保持管理员权限一致**：当游戏客户端以管理员权限运行时，普通权限的 `ArrowPetit.exe` 可以正常截图识别，但发出的模拟点击与按键会被 Windows 用户界面特权隔离（UIPI）静默丢弃。右键 `ArrowPetit.exe` 选择「以管理员身份运行」即可恢复控制。
 
 ## 游戏画面配置（16:9 / 16:10 / 21:9）
 
@@ -36,10 +36,10 @@
 
 在开启了 Windows 系统 HDR 的显示器上，传统 SDR 截图通道拿到的画面往往高光过曝、整体泛白，容易导致海面金边鱼影漏判、鱼线红线张力失真或烹饪槽位品质底色拒识。
 
-MaaPetit 桌面端内置了专门的 HDR 采集通道，通过 Windows Graphics Capture（WGC）FP16 半精度浮点采集配合 D3D11 GPU 保色相色调映射，结合系统显示器的 SDR 参考白亮度（默认基准 `203` nit）将高动态画面实时还原为正常 SDR 色彩。
+ArrowPetit 桌面端内置了专门的 HDR 采集通道，通过 Windows Graphics Capture（WGC）FP16 半精度浮点采集配合 D3D11 GPU 保色相色调映射，结合系统显示器的 SDR 参考白亮度（默认基准 `203` nit）将高动态画面实时还原为正常 SDR 色彩。
 
 > [!TIP]
-> HDR 画面兼容仅处理 MaaPetit 内部拿到的采集图像缓冲区，不会改动 Windows 系统 HDR 设置，也不会影响你肉眼看到的游戏 HDR 显示效果。
+> HDR 画面兼容仅处理 ArrowPetit 内部拿到的采集图像缓冲区，不会改动 Windows 系统 HDR 设置，也不会影响你肉眼看到的游戏 HDR 显示效果。
 
 ### 模式与亮度微调
 
@@ -105,7 +105,7 @@ Linux 桌面端仅依赖纯视觉识别与标准系统协议（PipeWire / `libei
 通过 `xdg-desktop-portal` ScreenCast 获取 PipeWire 截图流，并通过 `/dev/uinput` 发送绝对/相对键鼠输入，无需套一层 Gamescope，适合直接在原生 GNOME 桌面会话运行社区启动器（如 `anime-games-launcher`）。
 
 1. **确认 `/dev/uinput` 权限**：确保当前用户对 `/dev/uinput` 具备读写权限（否则连接会因权限不足失败）。
-2. **游戏设为全屏或无边框全屏**：`/dev/uinput` 投递的是整块显示器的绝对坐标，单窗口偏移或标题栏会导致点击位置不准；同时在 MaaPetit「设置 → 游戏画面与引擎 → 游戏画面配置」中确认 `16:9 窗口（默认）`、`16:10 全屏` 或 `21:9 超宽屏`（连接后会自动识别并同步，通常无需手动选择）（例如 `1920×1200` / `2560×1600` 屏幕全屏会归一化为 `1152×720`，须选 `16:10 全屏`）。
+2. **游戏设为全屏或无边框全屏**：`/dev/uinput` 投递的是整块显示器的绝对坐标，单窗口偏移或标题栏会导致点击位置不准；同时在 ArrowPetit「设置 → 游戏画面与引擎 → 游戏画面配置」中确认 `16:9 窗口（默认）`、`16:10 全屏` 或 `21:9 超宽屏`（连接后会自动识别并同步，通常无需手动选择）（例如 `1920×1200` / `2560×1600` 屏幕全屏会归一化为 `1152×720`，须选 `16:10 全屏`）。
 3. **连接时选择「整个显示器」**：在面板右侧填入游戏所在显示器的真实像素宽高（例如 `1920 × 1080` 或 `2560 × 1600`），点击刷新/连接后，在 GNOME 弹出的 ScreenCast 授权窗口中**共享整块显示器**（不要只选单个窗口），使截图坐标与 `/dev/uinput` 坐标系 1:1 对齐。
 4. **切出游戏提醒**：Wayland 协议不允许外部进程查询全局前景窗口，因此 `Portal + UInput` 模式下切出游戏窗口时不会触发自动暂停，模拟输入会落到当前前台窗口。挂机期间请保持游戏处于前台。
 
@@ -113,13 +113,13 @@ Linux 桌面端仅依赖纯视觉识别与标准系统协议（PipeWire / `libei
 
 通过 MaaFramework 自动发现的 Gamescope PipeWire 截图节点与 `libei` EIS socket 通信，无需 `/dev/uinput` 权限，也不依赖游戏窗口一直置于桌面最前方。
 
-- 如果通过 **Flatpak 版**启动器（例如 `moe.launcher.anime-games-launcher`）启动游戏，Flatpak 沙箱默认会隔离 `XDG_RUNTIME_DIR` 与 `pipewire-0`，直接在启动器内部勾选内置 Gamescope 可能导致宿主机上的 MaaPetit 找不到实例。建议从宿主机终端用原生 `gamescope` 从外层包装启动器：
+- 如果通过 **Flatpak 版**启动器（例如 `moe.launcher.anime-games-launcher`）启动游戏，Flatpak 沙箱默认会隔离 `XDG_RUNTIME_DIR` 与 `pipewire-0`，直接在启动器内部勾选内置 Gamescope 可能导致宿主机上的 ArrowPetit 找不到实例。建议从宿主机终端用原生 `gamescope` 从外层包装启动器：
 
 ```bash
 gamescope -W 1280 -H 720 -w 1280 -h 720 --expose-wayland -- flatpak run moe.launcher.anime-games-launcher
 ```
 
-- 启动器进入游戏后，在 MaaPetit 右侧切换为「**星布谷地 Linux (Gamescope)**」并点击刷新，即可选中发现的 `gamescope-0` 实例完成连接。
+- 启动器进入游戏后，在 ArrowPetit 右侧切换为「**星布谷地 Linux (Gamescope)**」并点击刷新，即可选中发现的 `gamescope-0` 实例完成连接。
 
 ### 实机验证与环境覆盖矩阵
 

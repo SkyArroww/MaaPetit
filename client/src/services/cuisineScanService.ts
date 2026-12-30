@@ -11,7 +11,7 @@ import { useCuisineRecordStore } from '@/stores/cuisineRecordStore';
 import { parseDishScan, type DishScan, type Policy } from '@/utils/dishPlan';
 import { getConfigDir, joinPath, isTauri, isWindowsOS } from '@/utils/paths';
 
-const INSTANCE_ID = 'maapetit-cuisine-scan';
+const INSTANCE_ID = 'arrowpetit-cuisine-scan';
 
 // Load the toast library lazily so that importing the workbench stays cheap.
 function notifyToast(kind: 'success' | 'error', message: string): void {
@@ -91,35 +91,35 @@ async function showCurrentAccount(): Promise<void> {
 const SCANS: Record<CuisineScanKind, { taskName: string; entry: string; label: string; running: string; done: string }> = {
   foodScan: {
     taskName: 'glenn_food',
-    entry: 'MaaPetit_GlennFood',
+    entry: 'ArrowPetit_GlennFood',
     label: 'dishShop.scan',
     running: 'dishShop.scanning',
     done: 'dishShop.scanned',
   },
   foodSelect: {
     taskName: 'glenn_food',
-    entry: 'MaaPetit_GlennFood',
+    entry: 'ArrowPetit_GlennFood',
     label: 'dishShop.select',
     running: 'dishShop.selecting',
     done: 'dishShop.selected',
   },
   inventory: {
     taskName: 'cooking_inventory_scan_next',
-    entry: 'MaaPetit_CookingInventoryScanNext',
+    entry: 'ArrowPetit_CookingInventoryScanNext',
     label: 'cookingWorkbench.inventoryScan',
     running: 'cookingWorkbench.inventoryScanRunning',
     done: 'cookingWorkbench.inventoryScanDone',
   },
   recipes: {
     taskName: 'cooking_recipe_scan_next',
-    entry: 'MaaPetit_CookingRecipeScanNext',
+    entry: 'ArrowPetit_CookingRecipeScanNext',
     label: 'cookingWorkbench.syncStation',
     running: 'cookingWorkbench.syncStationRunning',
     done: 'cookingWorkbench.syncStationDone',
   },
   autoCook: {
     taskName: 'auto_cook',
-    entry: 'MaaPetit_AutoCook',
+    entry: 'ArrowPetit_AutoCook',
     label: 'cookingWorkbench.autoCookStart',
     running: 'cookingWorkbench.autoCookRunning',
     done: 'cookingWorkbench.autoCookDone',

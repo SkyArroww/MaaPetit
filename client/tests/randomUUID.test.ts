@@ -8,7 +8,7 @@ const { apiGetMock, apiPostMock } = vi.hoisted(() => ({
 vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
 vi.mock('@tauri-apps/api/event', () => ({ listen: vi.fn() }));
 vi.mock('@/utils/developerTasks', () => ({
-  ROUTE_TEST_ENTRY: 'MaaPetit_RouteTest',
+  ROUTE_TEST_ENTRY: 'ArrowPetit_RouteTest',
   isDeveloperTask: () => false,
 }));
 vi.mock('@/utils/backendApi', () => ({
@@ -27,7 +27,7 @@ vi.mock('@/stores/appStore', () => ({
       devMode: false,
       projectInterface: {
         version: '0.2.2',
-        task: [{ name: 'fishing_coastal', entry: 'MaaPetit_CoastalFishing' }],
+        task: [{ name: 'fishing_coastal', entry: 'ArrowPetit_CoastalFishing' }],
       },
       helpImproveRouteTelemetry: false,
       helpImproveCoastalSamples: false,
@@ -131,19 +131,19 @@ describe('randomUUID non-secure context compatibility', () => {
 
     const taskIds = await maaService.startTasks(
       'inst-lan',
-      [{ entry: 'MaaPetit_CoastalFishing', pipeline_override: '{}' }],
-      [{ child_exec: './python/python.exe', child_args: ['-u', '-m', 'maapetit.agent'] }],
-      'D:\\MaaPetit',
+      [{ entry: 'ArrowPetit_CoastalFishing', pipeline_override: '{}' }],
+      [{ child_exec: './python/python.exe', child_args: ['-u', '-m', 'arrowpetit.agent'] }],
+      'D:\\ArrowPetit',
     );
 
     expect(taskIds).toEqual([42]);
-    expect(dataset.maapetitStarting).toBeUndefined();
+    expect(dataset.arrowpetitStarting).toBeUndefined();
     expect(apiPostMock).toHaveBeenCalledTimes(1);
     const [endpoint, body] = apiPostMock.mock.calls[0] as [
       string,
       { pi_envs: Record<string, string> },
     ];
     expect(endpoint).toBe('/maa/instances/inst-lan/tasks/start');
-    expect(body.pi_envs?.PI_MAAPETIT_RUN_PLAN).toBeUndefined();
+    expect(body.pi_envs?.PI_ARROWPETIT_RUN_PLAN).toBeUndefined();
   });
 });

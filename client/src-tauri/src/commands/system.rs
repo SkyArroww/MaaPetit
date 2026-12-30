@@ -4,12 +4,12 @@ use log::info;
 use std::sync::Arc;
 use tauri::{Manager, State};
 
-use maapetit_app::prepare::DesktopStartupQueue;
-use maapetit_core::{self as runtime, MouseHotkeyBinding, SystemInfo, WebView2DirInfo};
-use maapetit_maa::{EventBus, FailureNotice, MaaState};
+use arrowpetit_app::prepare::DesktopStartupQueue;
+use arrowpetit_core::{self as runtime, MouseHotkeyBinding, SystemInfo, WebView2DirInfo};
+use arrowpetit_maa::{EventBus, FailureNotice, MaaState};
 
 /// The desktop owns at most one serving task.
-type Web = std::sync::Mutex<Option<maapetit_web::ServerHandle>>;
+type Web = std::sync::Mutex<Option<arrowpetit_web::ServerHandle>>;
 
 fn listener(state: &Web) -> Option<(u16, bool)> {
     state.lock().ok()?.as_ref()?.listener()
@@ -44,7 +44,7 @@ pub fn cleanup_before_exit(app_handle: &tauri::AppHandle) {
         }
     }
     if let Some(state) = app_handle.try_state::<Arc<MaaState>>() {
-        tauri::async_runtime::block_on(maapetit_app::shutdown(&state));
+        tauri::async_runtime::block_on(arrowpetit_app::shutdown(&state));
     }
     runtime::cleanup_core_before_exit(
         app_handle
@@ -57,13 +57,13 @@ pub fn cleanup_before_exit(app_handle: &tauri::AppHandle) {
     super::minimap::shutdown(app_handle);
     // 服务停止后再放锁。等待遥测期间的新启动不应被转交给即将退出的旧进程。
     release_single_instance_lock(app_handle);
-    maapetit_telemetry::on_app_exit();
+    arrowpetit_telemetry::on_app_exit();
 }
 
 /// 幂等释放单实例锁：普通退出与 `restart_app` 在 `cleanup_before_exit` 末尾调用；
 /// `restart_as_admin` 因已先拉起新进程并由 `--replace-pid` 交接，可在清理前提前放锁避免超时。
 fn release_single_instance_lock(app_handle: &tauri::AppHandle) {
-    if let Some(guard) = app_handle.try_state::<maapetit_core::single_instance::InstanceGuard>() {
+    if let Some(guard) = app_handle.try_state::<arrowpetit_core::single_instance::InstanceGuard>() {
         guard.release();
     }
 }
@@ -76,7 +76,7 @@ pub fn restart_app(
     after_update: Option<bool>,
 ) -> Result<(), String> {
     if after_update == Some(true) {
-        maapetit_maa::verify_update_restart(&state)?;
+        arrowpetit_maa::verify_update_restart(&state)?;
     }
     relaunch(&app_handle)
 }
@@ -87,7 +87,7 @@ pub(crate) fn relaunch(app_handle: &tauri::AppHandle) -> ! {
     // Windows 下传递当前 PID 给新进程做重启交接兜底（Unix 在多线程环境下不调用 set_var，且锁已同步释放）。
     #[cfg(windows)]
     std::env::set_var(
-        maapetit_core::single_instance::REPLACE_PID_ENV,
+        arrowpetit_core::single_instance::REPLACE_PID_ENV,
         std::process::id().to_string(),
     );
     app_handle.restart();
@@ -109,7 +109,7 @@ pub fn restart_as_admin(app_handle: tauri::AppHandle) -> Result<(), String> {
 
         let replace_params = format!(
             "--wait-for-host {} {}",
-            maapetit_core::single_instance::REPLACE_PID_ARG,
+            arrowpetit_core::single_instance::REPLACE_PID_ARG,
             std::process::id()
         );
         let result = ShellExecuteEx(&SHELLEXECUTEINFO {
@@ -170,7 +170,7 @@ pub fn get_system_info() -> SystemInfo {
 }
 
 // ============================================================================
-// 薄 Tauri 命令封装（委托给 maapetit_core）
+// 薄 Tauri 命令封装（委托给 arrowpetit_core）
 // ============================================================================
 
 #[tauri::command]
@@ -195,7 +195,7 @@ pub async fn run_and_wait(file_path: String) -> Result<i32, String> {
 
 #[tauri::command]
 pub fn is_process_running(program: String) -> bool {
-    maapetit_platform::check_process_running(&program)
+    arrowpetit_platform::check_process_running(&program)
 }
 
 #[tauri::command]
@@ -263,7 +263,7 @@ pub fn get_maa_library_failure(
 
 #[tauri::command]
 pub fn check_vcredist_missing() -> bool {
-    maapetit_maa::check_vcredist_missing()
+    arrowpetit_maa::check_vcredist_missing()
 }
 
 #[tauri::command]
@@ -378,9 +378,9 @@ pub fn get_web_server_port(web: State<'_, Web>) -> u16 {
 #[tauri::command]
 pub async fn get_web_server_info(
     web: State<'_, Web>,
-) -> Result<maapetit_web::WebServerInfo, String> {
+) -> Result<arrowpetit_web::WebServerInfo, String> {
     let addr = listener(&web);
-    tauri::async_runtime::spawn_blocking(move || maapetit_web::web_server_info(addr))
+    tauri::async_runtime::spawn_blocking(move || arrowpetit_web::web_server_info(addr))
         .await
         .map_err(|e| e.to_string())
 }
@@ -493,7 +493,7 @@ fn render_pairing_qr_data_url(url: &str) -> Result<String, String> {
 
 /// Active paired browsers for the local settings page.
 #[tauri::command]
-pub fn web_sessions(web: State<'_, Web>) -> Result<maapetit_web::SessionSnapshot, String> {
+pub fn web_sessions(web: State<'_, Web>) -> Result<arrowpetit_web::SessionSnapshot, String> {
     Ok(web
         .lock()
         .map_err(|e| e.to_string())?
@@ -520,7 +520,7 @@ mod tests {
     fn only_main_can_claim_and_begin_the_deferred_instance_once() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let data = tempfile::tempdir().unwrap();
-        let store = maapetit_config::AppConfigState::open(&root, data.path());
+        let store = arrowpetit_config::AppConfigState::open(&root, data.path());
         let mut snapshot = store.snapshot();
         snapshot.value = std::sync::Arc::new(serde_json::json!({
             "instances": [
@@ -528,7 +528,7 @@ mod tests {
                 {"id":"regular", "tasks":[{"id":"b","taskName":"claim_mail","enabled":true}]}
             ]
         }));
-        let load = |id: &str| maapetit_app::prepare::desktop_startup_queue(&store, &snapshot, id);
+        let load = |id: &str| arrowpetit_app::prepare::desktop_startup_queue(&store, &snapshot, id);
         let mut native = Some("mixed".into());
         let startup = super::DesktopStartup::split(&mut native, load);
         assert!(native.is_none());

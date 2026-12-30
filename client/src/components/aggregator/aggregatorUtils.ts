@@ -130,8 +130,8 @@ export const shopCardGrid = marketCardGrid + ' [--card-min:332px]';
 export type AggregatorViewMode = 'card' | 'list';
 
 const SAFE_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
-const MY_OFFERS_STORAGE_KEY = 'maapetit.aggregator.myWantedOffers';
-const VIEW_MODE_STORAGE_KEY = 'maapetit.aggregator.viewMode';
+const MY_OFFERS_STORAGE_KEY = 'arrowpetit.aggregator.myWantedOffers';
+const VIEW_MODE_STORAGE_KEY = 'arrowpetit.aggregator.viewMode';
 
 /** Only local translations reach the UI; upstream messages may contain internal data. */
 export function getAggregatorErrorKey(error: unknown): string {

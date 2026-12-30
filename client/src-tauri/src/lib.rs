@@ -14,10 +14,10 @@ mod tray;
 #[cfg(windows)]
 mod webview_profile;
 
-use maapetit_config::AppConfigState;
-use maapetit_core as runtime;
-pub use maapetit_core::{init_cli, is_elevated, maybe_run_maintenance_cli};
-use maapetit_maa::MaaState;
+use arrowpetit_config::AppConfigState;
+use arrowpetit_core as runtime;
+pub use arrowpetit_core::{init_cli, is_elevated, maybe_run_maintenance_cli};
+use arrowpetit_maa::MaaState;
 use std::sync::Arc;
 #[cfg(target_os = "macos")]
 use tauri::{
@@ -27,24 +27,24 @@ use tauri::{
 use tauri::{Emitter, Manager};
 use tauri_plugin_log::{RotationStrategy, Target, TargetKind, TimezoneStrategy};
 
-/// Tauri 桌面宿主事件接收器：将核心层 [`maapetit_maa::CoreEvent`] 桥接到原 Tauri 事件名与载荷。
+/// Tauri 桌面宿主事件接收器：将核心层 [`arrowpetit_maa::CoreEvent`] 桥接到原 Tauri 事件名与载荷。
 struct TauriEventSink(tauri::AppHandle);
 
-impl maapetit_maa::EventSink for TauriEventSink {
-    fn emit(&self, event: &maapetit_maa::CoreEvent) -> bool {
+impl arrowpetit_maa::EventSink for TauriEventSink {
+    fn emit(&self, event: &arrowpetit_maa::CoreEvent) -> bool {
         #[cfg(windows)]
-        if let maapetit_maa::CoreEvent::HarvestSessionCommitted(payload) = event {
+        if let arrowpetit_maa::CoreEvent::HarvestSessionCommitted(payload) = event {
             commands::overlay::island::resident::commit(payload);
         }
         #[cfg(windows)]
-        if matches!(event, maapetit_maa::CoreEvent::FishingCommitHint { .. }
-            | maapetit_maa::CoreEvent::FishingStatsChanged
-            | maapetit_maa::CoreEvent::HarvestStatsChanged
-            | maapetit_maa::CoreEvent::HarvestSessionCommitted(_))
+        if matches!(event, arrowpetit_maa::CoreEvent::FishingCommitHint { .. }
+            | arrowpetit_maa::CoreEvent::FishingStatsChanged
+            | arrowpetit_maa::CoreEvent::HarvestStatsChanged
+            | arrowpetit_maa::CoreEvent::HarvestSessionCommitted(_))
         {
             commands::overlay::island::feed::REVISION.fetch_add(1, std::sync::atomic::Ordering::Release);
         }
-        if let maapetit_maa::CoreEvent::StateChanged { instance_id, kind } = event {
+        if let arrowpetit_maa::CoreEvent::StateChanged { instance_id, kind } = event {
             if let (Some(video), Some(maa)) = (
                 self.0.try_state::<commands::task_video::VideoHub>(),
                 self.0.try_state::<Arc<MaaState>>(),
@@ -52,7 +52,7 @@ impl maapetit_maa::EventSink for TauriEventSink {
                 video.on_state(&self.0, maa.inner(), instance_id, kind);
             }
         }
-        if let maapetit_maa::CoreEvent::ConfigChanged { .. } = event {
+        if let arrowpetit_maa::CoreEvent::ConfigChanged { .. } = event {
             if let (Some(video), Some(config)) = (
                 self.0.try_state::<commands::task_video::VideoHub>(),
                 self.0.try_state::<Arc<AppConfigState>>(),
@@ -61,14 +61,14 @@ impl maapetit_maa::EventSink for TauriEventSink {
             }
         }
         match event {
-            maapetit_maa::CoreEvent::AgentOutput { instance_id, stream, line } => {
+            arrowpetit_maa::CoreEvent::AgentOutput { instance_id, stream, line } => {
                 debug_trace::push(serde_json::json!({
                     "instance": instance_id, "source": "Agent", "stream": stream,
                     "message": line.chars().take(1600).collect::<String>(),
                     "truncated": line.chars().nth(1600).is_some()
                 }));
             }
-            maapetit_maa::CoreEvent::StateChanged { instance_id, kind } => {
+            arrowpetit_maa::CoreEvent::StateChanged { instance_id, kind } => {
                 debug_trace::push(serde_json::json!({
                     "instance": instance_id, "source": "Core", "message": kind
                 }));
@@ -76,11 +76,11 @@ impl maapetit_maa::EventSink for TauriEventSink {
             _ => {}
         }
         let (event_name, result) = match event {
-            maapetit_maa::CoreEvent::MaaCallback(event) => {
+            arrowpetit_maa::CoreEvent::MaaCallback(event) => {
                 debug_trace::callback(event.instance_id.as_deref(), &event.message, &event.details);
                 ("maa-callback", self.0.emit("maa-callback", event))
             }
-            maapetit_maa::CoreEvent::AgentOutput {
+            arrowpetit_maa::CoreEvent::AgentOutput {
                 instance_id,
                 stream,
                 line,
@@ -88,76 +88,76 @@ impl maapetit_maa::EventSink for TauriEventSink {
                 "maa-agent-output",
                 self.0.emit(
                     "maa-agent-output",
-                    maapetit_maa::AgentOutputEvent {
+                    arrowpetit_maa::AgentOutputEvent {
                         instance_id: instance_id.clone(),
                         stream: stream.clone(),
                         line: line.clone(),
                     },
                 ),
             ),
-            maapetit_maa::CoreEvent::AgentEvent(payload) => (
+            arrowpetit_maa::CoreEvent::AgentEvent(payload) => (
                 "maa-agent-event",
                 self.0.emit("maa-agent-event", payload.clone()),
             ),
-            maapetit_maa::CoreEvent::HarvestSessionCommitted(payload) => (
+            arrowpetit_maa::CoreEvent::HarvestSessionCommitted(payload) => (
                 "harvest-session-committed",
                 self.0.emit("harvest-session-committed", payload.clone()),
             ),
-            maapetit_maa::CoreEvent::ConfigChanged { revision, change } => (
+            arrowpetit_maa::CoreEvent::ConfigChanged { revision, change } => (
                 "config-changed-external",
                 self.0.emit(
                     "config-changed-external",
                     serde_json::json!({"revision":revision,"change":change}),
                 ),
             ),
-            maapetit_maa::CoreEvent::StateChanged { instance_id, kind } => (
+            arrowpetit_maa::CoreEvent::StateChanged { instance_id, kind } => (
                 "state-changed",
                 self.0.emit(
                     "state-changed",
-                    maapetit_maa::StateChangedEvent {
+                    arrowpetit_maa::StateChangedEvent {
                         instance_id: instance_id.clone(),
                         kind: kind.clone(),
                     },
                 ),
             ),
-            maapetit_maa::CoreEvent::ExitAfterRun { instance_id } => {
+            arrowpetit_maa::CoreEvent::ExitAfterRun { instance_id } => {
                 log::info!("Exiting after {instance_id} settled");
                 self.0.exit(0);
                 return true;
             }
-            maapetit_maa::CoreEvent::FishingCommitHint { scope } => (
+            arrowpetit_maa::CoreEvent::FishingCommitHint { scope } => (
                 "fishing-stats-changed",
                 self.0.emit("fishing-stats-changed", serde_json::json!({"commitScope": scope})),
             ),
-            maapetit_maa::CoreEvent::FishingStatsChanged => (
+            arrowpetit_maa::CoreEvent::FishingStatsChanged => (
                 "fishing-stats-changed",
                 self.0.emit("fishing-stats-changed", ()),
             ),
-            maapetit_maa::CoreEvent::HarvestStatsChanged => (
+            arrowpetit_maa::CoreEvent::HarvestStatsChanged => (
                 "harvest-stats-changed",
                 self.0.emit("harvest-stats-changed", ()),
             ),
-            maapetit_maa::CoreEvent::RedeemCodesChanged => (
+            arrowpetit_maa::CoreEvent::RedeemCodesChanged => (
                 "redeem-codes-changed",
                 self.0.emit("redeem-codes-changed", ()),
             ),
-            maapetit_maa::CoreEvent::FertilizerTimerChanged => (
+            arrowpetit_maa::CoreEvent::FertilizerTimerChanged => (
                 "fertilizer-timer-changed",
                 self.0.emit("fertilizer-timer-changed", ()),
             ),
-            maapetit_maa::CoreEvent::CuisineRecordChanged => (
+            arrowpetit_maa::CoreEvent::CuisineRecordChanged => (
                 "cuisine-record-changed",
                 self.0.emit("cuisine-record-changed", ()),
             ),
-            maapetit_maa::CoreEvent::WishlistChanged => (
+            arrowpetit_maa::CoreEvent::WishlistChanged => (
                 "wishlist-changed",
                 self.0.emit("wishlist-changed", ()),
             ),
-            maapetit_maa::CoreEvent::IntegrityChanged => (
+            arrowpetit_maa::CoreEvent::IntegrityChanged => (
                 "integrity-changed",
                 self.0.emit("integrity-changed", ()),
             ),
-            maapetit_maa::CoreEvent::MouseHotkey { action } => (
+            arrowpetit_maa::CoreEvent::MouseHotkey { action } => (
                 "mxu-mouse-hotkey",
                 self.0.emit("mxu-mouse-hotkey", action.clone()),
             ),
@@ -211,7 +211,7 @@ fn session_marker_json() -> Option<String> {
     }
     let kind = detect_session_type();
     Some(format!(
-        "window.__MAAPETIT_SESSION__ = {{ type: {}, source: 'backend' }};",
+        "window.__ARROWPETIT_SESSION__ = {{ type: {}, source: 'backend' }};",
         serde_json::to_string(kind).ok()?
     ))
 }
@@ -220,26 +220,26 @@ fn shutdown_desktop(app: &tauri::AppHandle) {
     // 退出前统一清理 Agent 子进程、释放 Web 监听端口并收尾遥测
     commands::overlay::diagnostics(app, false);
     commands::system::cleanup_before_exit(app);
-    maapetit_maa::island_trace::shutdown();
+    arrowpetit_maa::island_trace::shutdown();
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     // 在初始化日志、清理 WebView2 缓存及构建 Tauri 前正式抢占同目录单实例锁，
     // 兜底处理冷启动瞬间并发双击导致的竞态。
-    let instance_guard = match maapetit_storage::get_app_data_dir() {
-        Ok(data_dir) => match maapetit_core::single_instance::acquire(
+    let instance_guard = match arrowpetit_storage::get_app_data_dir() {
+        Ok(data_dir) => match arrowpetit_core::single_instance::acquire(
             &data_dir,
             runtime::is_autostart(),
         ) {
-            maapetit_core::single_instance::AcquireOutcome::Acquired(guard) => Some(guard),
-            maapetit_core::single_instance::AcquireOutcome::HandedOff => std::process::exit(0),
+            arrowpetit_core::single_instance::AcquireOutcome::Acquired(guard) => Some(guard),
+            arrowpetit_core::single_instance::AcquireOutcome::HandedOff => std::process::exit(0),
         },
         Err(_) => None,
     };
 
     #[cfg(windows)]
-    let webview_data_dir = match maapetit_storage::get_app_data_dir()
+    let webview_data_dir = match arrowpetit_storage::get_app_data_dir()
         .and_then(|dir| webview_profile::select(&dir))
     {
         Ok(dir) => {
@@ -255,7 +255,7 @@ pub fn run() {
     };
 
     // 日志目录：exe 目录/debug/logs（与前端日志同目录）
-    let logs_dir = maapetit_storage::get_logs_dir();
+    let logs_dir = arrowpetit_storage::get_logs_dir();
 
     // 确保日志目录存在
     let _ = std::fs::create_dir_all(&logs_dir);
@@ -302,15 +302,15 @@ pub fn run() {
             }
 
             // 注入桌面壳运行时标识，供 User-Agent 与系统环境信息复用
-            maapetit_platform::set_user_agent_runtime(format!("Tauri/{}", tauri::VERSION));
+            arrowpetit_platform::set_user_agent_runtime(format!("Tauri/{}", tauri::VERSION));
 
             // 创建 MaaState 并注册为 Tauri 管理状态
             let maa_state = Arc::new(MaaState::default());
 
             // 创建 AppConfigState：加载 interface.json 和配置文件
-            let base = maapetit_storage::get_exe_directory()?;
-            let data_dir = maapetit_storage::get_app_data_dir()?;
-            if maapetit_maa::island_trace::start(&maapetit_storage::get_logs_dir()).is_err() {
+            let base = arrowpetit_storage::get_exe_directory()?;
+            let data_dir = arrowpetit_storage::get_app_data_dir()?;
+            if arrowpetit_maa::island_trace::start(&arrowpetit_storage::get_logs_dir()).is_err() {
                 log::warn!("Could not start island diagnostics");
             }
             debug_incidents::start(data_dir.join("debug-island-errors"));
@@ -322,7 +322,7 @@ pub fn run() {
             } else {
                 // The previous desktop releases its wake listener before telemetry,
                 // but retains the configuration writer until process exit.
-                maapetit_telemetry::TELEMETRY_EXIT_TIMEOUT + std::time::Duration::from_secs(1)
+                arrowpetit_telemetry::TELEMETRY_EXIT_TIMEOUT + std::time::Duration::from_secs(1)
             };
             let app_config = match AppConfigState::acquire_with_timeout(&base, &data_dir, timeout) {
                 Ok(config) => Arc::new(config),
@@ -332,8 +332,8 @@ pub fn run() {
                     if !runtime::is_autostart() {
                         use winsafe::{co::MB, prelude::*, HWND};
                         let _ = HWND::NULL.MessageBox(
-                            "此目录已有 MaaPetit 服务在运行。请先退出 maapetitd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother MaaPetit host is using this directory. Stop it before opening the desktop app.",
-                            "MaaPetit",
+                            "此目录已有 ArrowPetit 服务在运行。请先退出 arrowpetitd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother ArrowPetit host is using this directory. Stop it before opening the desktop app.",
+                            "ArrowPetit",
                             MB::OK | MB::ICONWARNING,
                         );
                     }
@@ -344,7 +344,7 @@ pub fn run() {
             };
 
             // 创建统一领域事件总线（容量 256，同时桥接 Tauri WebView 与 WebSocket 客户端）
-            let events = Arc::new(maapetit_maa::EventBus::with_sink(
+            let events = Arc::new(arrowpetit_maa::EventBus::with_sink(
                 256,
                 Arc::new(TauriEventSink(app.handle().clone())),
             ));
@@ -354,7 +354,7 @@ pub fn run() {
             #[cfg(windows)]
             runtime::migrate_legacy_autostart(app_config.loaded_project_name());
             app.manage(Arc::new(commands::minimap::MinimapState::default()));
-            match maapetit_config::migrate_legacy_at_startup(&app_config, &data_dir) {
+            match arrowpetit_config::migrate_legacy_at_startup(&app_config, &data_dir) {
                 Ok(report) if !report.migrated.is_empty() => {
                     log::info!("Credential migration: migrated {:?}", report.migrated);
                 }
@@ -367,7 +367,7 @@ pub fn run() {
                 }
             }
             // 尽早初始化遥测，使后续启动流程中的崩溃也能上报
-            maapetit_telemetry::init_at_startup(&app_config);
+            arrowpetit_telemetry::init_at_startup(&app_config);
 
             // 先注册共享状态，再启动依赖这些状态的后台任务，避免启动竞态
             app.manage(commands::task_video::VideoHub::load(
@@ -376,8 +376,8 @@ pub fn run() {
             app.manage(events.clone());
             app.manage(app_config.clone());
             let aggregator = Arc::new(
-                maapetit_aggregator::AggregatorState::new(
-                    maapetit_storage::get_app_data_dir()
+                arrowpetit_aggregator::AggregatorState::new(
+                    arrowpetit_storage::get_app_data_dir()
                         .ok()
                         .map(|d| d.join("cache").join("aggregator")),
                 )
@@ -385,10 +385,10 @@ pub fn run() {
             );
             app.manage(aggregator.clone());
 
-            let settings = maapetit_web::WebSettings::desktop(&app_config.snapshot().value);
+            let settings = arrowpetit_web::WebSettings::desktop(&app_config.snapshot().value);
             let server = if settings.enabled {
                 tauri::async_runtime::block_on(async {
-                    match maapetit_web::WebServer::bind(
+                    match arrowpetit_web::WebServer::bind(
                         settings,
                         true,
                         app_config.clone(),
@@ -425,7 +425,7 @@ pub fn run() {
                 let old_dir = std::path::Path::new(&data_dir).join("cache").join("old");
                 if old_dir.exists() {
                     std::thread::spawn(move || {
-                        let (deleted, failed) = maapetit_update::cleanup_dir_contents(&old_dir);
+                        let (deleted, failed) = arrowpetit_update::cleanup_dir_contents(&old_dir);
                         if deleted > 0 || failed > 0 {
                             if failed == 0 {
                                 log::info!("Cleaned up cache/old: {} items deleted", deleted);
@@ -450,17 +450,17 @@ pub fn run() {
             let autostart = runtime::is_autostart();
             let requested = autostart.then(runtime::get_start_instance).flatten();
             let snapshot = app_config.snapshot();
-            let mut startup = maapetit_app::schedule::startup(
+            let mut startup = arrowpetit_app::schedule::startup(
                 &snapshot.value,
                 autostart,
                 requested.as_deref(),
             );
             app.manage(startup.clone());
             app.manage(commands::system::DesktopStartup::split(&mut startup, |id| {
-                maapetit_app::prepare::desktop_startup_queue(&app_config, &snapshot, id)
+                arrowpetit_app::prepare::desktop_startup_queue(&app_config, &snapshot, id)
             }));
             let app_handle = app.handle().clone();
-            let clock = tauri::async_runtime::spawn(maapetit_app::unattended(
+            let clock = tauri::async_runtime::spawn(arrowpetit_app::unattended(
                 app_config.clone(),
                 maa_state.clone(),
                 events.clone(),
@@ -470,7 +470,7 @@ pub fn run() {
             app.manage(std::sync::OnceLock::from(clock));
             // QQ 指令网关：有已配置的 QQ 机器人渠道时自动连 QQ 网关收私聊指令
             let qq_handle = app.handle().clone();
-            let qq_start: maapetit_app::bot::StartNotifier = Arc::new(move |instance_id, request_id| {
+            let qq_start: arrowpetit_app::bot::StartNotifier = Arc::new(move |instance_id, request_id| {
                 qq_handle
                     .emit(
                         "qq-command-start",
@@ -479,7 +479,7 @@ pub fn run() {
                     .is_ok()
             });
             let qq_stats_handle = app.handle().clone();
-            let qq_stats: maapetit_app::bot::StatNotifier =
+            let qq_stats: arrowpetit_app::bot::StatNotifier =
                 Arc::new(move |kind, request_id| {
                     qq_stats_handle
                         .emit(
@@ -488,13 +488,13 @@ pub fn run() {
                         )
                         .is_ok()
                 });
-            tauri::async_runtime::spawn(maapetit_app::bot::run_qq(
+            tauri::async_runtime::spawn(arrowpetit_app::bot::run_qq(
                 app_config.clone(),
                 maa_state.clone(),
                 qq_start.clone(),
                 qq_stats.clone(),
             ));
-            tauri::async_runtime::spawn(maapetit_app::bot::run_weixin(
+            tauri::async_runtime::spawn(arrowpetit_app::bot::run_weixin(
                 app_config.clone(),
                 maa_state.clone(),
                 qq_start,
@@ -516,7 +516,7 @@ pub fn run() {
             });
 
             // 创建主窗口前清理可重建的 WebView2 磁盘缓存（此时 WebView2 尚未锁定文件）
-            if let Ok(data_dir) = maapetit_storage::get_app_data_dir() {
+            if let Ok(data_dir) = arrowpetit_storage::get_app_data_dir() {
                 let stats = runtime::run_pre_window_cleanup(&data_dir);
                 if stats.deleted_files > 0 {
                     log::info!(
@@ -555,7 +555,7 @@ pub fn run() {
                 let mut builder =
                     tauri::WebviewWindowBuilder::from_config(app.handle(), &main_cfg)?;
 
-                if maapetit_maa::island_trace::enabled() {
+                if arrowpetit_maa::island_trace::enabled() {
                     builder = builder.initialization_script(island_trace::INIT);
                 }
                 // 把会话类型（X11 / Wayland）在页面脚本执行前注入前端。
@@ -625,16 +625,16 @@ pub fn run() {
             }
 
             // 绑定同目录单实例唤醒回调：与托盘单击共用 tray::show_main_window，保证窗口状态一致
-            if let Some(guard) = app.try_state::<maapetit_core::single_instance::InstanceGuard>() {
+            if let Some(guard) = app.try_state::<arrowpetit_core::single_instance::InstanceGuard>() {
                 let handle = app.handle().clone();
                 guard.set_wake_handler(move |action| match action {
-                    maapetit_core::single_instance::WakeAction::ShowMainWindow => {
+                    arrowpetit_core::single_instance::WakeAction::ShowMainWindow => {
                         let h = handle.clone();
                         let _ = handle.run_on_main_thread(move || {
                             tray::show_main_window(&h);
                         });
                     }
-                    maapetit_core::single_instance::WakeAction::IgnoreAutostart => {
+                    arrowpetit_core::single_instance::WakeAction::IgnoreAutostart => {
                         log::info!("Single instance: ignored --autostart wake from secondary launch");
                     }
                 });
@@ -697,7 +697,7 @@ mod session_tests {
             return;
         }
         let script = session_marker_json().expect("Linux should inject a session marker");
-        assert!(script.contains("window.__MAAPETIT_SESSION__"));
+        assert!(script.contains("window.__ARROWPETIT_SESSION__"));
         assert!(script.trim_end().ends_with(';'));
         // type 必须是三个已知取值之一，且被引号包裹成合法的 JS 字符串。
         let known = ["\"wayland\"", "\"x11\"", "\"unknown\""];

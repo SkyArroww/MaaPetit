@@ -89,7 +89,7 @@ import { EXPLORATION_INSTANCE_ID } from '../src/types/exploration';
 function makeInterface(): ProjectInterface {
   return {
     interface_version: 2,
-    name: 'MaaPetit',
+    name: 'ArrowPetit',
     version: '0.3.0-beta.4',
     controller: [
       {
@@ -112,21 +112,21 @@ function makeInterface(): ProjectInterface {
             name: 'Windowed16x9',
             label: '16:9 窗口',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Windowed16x9' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Windowed16x9' } },
             },
           },
           {
             name: 'Fullscreen16x10',
             label: '16:10 全屏',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Fullscreen16x10' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Fullscreen16x10' } },
             },
           },
           {
             name: 'Ultrawide',
             label: '21:9 超宽屏',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
             },
           },
         ],
@@ -140,14 +140,14 @@ function makeInterface(): ProjectInterface {
             name: 'Pause',
             label: '暂停',
             pipeline_override: {
-              MaaPetit_FocusLost: { custom_action_param: { mode: 'pause' } },
+              ArrowPetit_FocusLost: { custom_action_param: { mode: 'pause' } },
             },
           },
           {
             name: 'Return',
             label: '切回',
             pipeline_override: {
-              MaaPetit_FocusLost: { custom_action_param: { mode: 'return' } },
+              ArrowPetit_FocusLost: { custom_action_param: { mode: 'return' } },
             },
           },
         ],
@@ -160,14 +160,14 @@ function makeInterface(): ProjectInterface {
             name: 'Yes',
             label: '开',
             pipeline_override: {
-              MaaPetit_Exploration: { custom_action_param: { dialogue: true } },
+              ArrowPetit_Exploration: { custom_action_param: { dialogue: true } },
             },
           },
           {
             name: 'No',
             label: '关',
             pipeline_override: {
-              MaaPetit_Exploration: { custom_action_param: { dialogue: false } },
+              ArrowPetit_Exploration: { custom_action_param: { dialogue: false } },
             },
           },
         ],
@@ -208,7 +208,7 @@ describe('explorationService post-sync display profile handling', () => {
       backendOS: 'windows',
       maaInitialized: false,
       maaVersion: null,
-      basePath: 'C:/MaaPetit',
+      basePath: 'C:/ArrowPetit',
       language: 'zh-CN',
       interfaceTranslations: {},
       tcpCompatMode: false,
@@ -270,7 +270,7 @@ describe('explorationService post-sync display profile handling', () => {
       ];
       const overrides = JSON.parse(tasks[0].pipeline_override) as Record<string, unknown>[];
       expect(overrides).toContainEqual({
-        MaaPetit_DisplayProfile: { custom_action_param: { profile: expectedProfile } },
+        ArrowPetit_DisplayProfile: { custom_action_param: { profile: expectedProfile } },
       });
       expect(tasks[0].pipeline_override).not.toContain('Windowed16x9');
       expect(envs.PI_CLIENT_MAAFW_VERSION).toBe('v5.2.0');
@@ -299,7 +299,7 @@ describe('explorationService post-sync display profile handling', () => {
       Array<{ pipeline_override: string }>,
     ];
     expect(JSON.parse(tasks[0].pipeline_override)).toContainEqual({
-      MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
+      ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
     });
 
     stopMonitor = monitorExploration();
@@ -344,10 +344,10 @@ describe('explorationService post-sync display profile handling', () => {
     ];
     const secondOverrides = JSON.parse(secondTasks[0].pipeline_override) as Record<string, unknown>[];
     expect(secondOverrides).toContainEqual({
-      MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
+      ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
     });
     expect(secondOverrides).toContainEqual({
-      MaaPetit_FocusLost: { custom_action_param: { mode: 'return' } },
+      ArrowPetit_FocusLost: { custom_action_param: { mode: 'return' } },
     });
 
     // Next watcher pass stays stable with no additional restart.

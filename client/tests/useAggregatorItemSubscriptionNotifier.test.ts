@@ -102,7 +102,7 @@ describe('subscription receipts', () => {
   });
 });
 
-const storageKey = 'maapetit.aggregator.itemSubscriptions';
+const storageKey = 'arrowpetit.aggregator.itemSubscriptions';
 
 afterEach(() => {
   hookHarness.clear();

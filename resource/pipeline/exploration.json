@@ -1,34 +1,34 @@
 {
-  "MaaPetit_Exploration": {
+  "ArrowPetit_Exploration": {
     "action": "Custom",
-    "custom_action": "maapetit.exploration"
+    "custom_action": "arrowpetit.exploration"
   },
-  "MaaPetit_Assist_Dialogue": {
+  "ArrowPetit_Assist_Dialogue": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": true
     }
   },
-  "MaaPetit_Assist_DialogueChoice": {
+  "ArrowPetit_Assist_DialogueChoice": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "mode": "first",
       "skip_npc_menu": true,
       "blacklist": ""
     }
   },
-  "MaaPetit_Assist_Pickup": {
+  "ArrowPetit_Assist_Pickup": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_PickupFilter": {
+  "ArrowPetit_Assist_PickupFilter": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "mode": "tap",
       "allow_pick": true,
@@ -41,59 +41,59 @@
       "walk_hold_s": "0.65"
     }
   },
-  "MaaPetit_Assist_Fishing": {
+  "ArrowPetit_Assist_Fishing": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoEat": {
+  "ArrowPetit_Assist_AutoEat": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoJump": {
+  "ArrowPetit_Assist_AutoJump": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoSprint": {
+  "ArrowPetit_Assist_AutoSprint": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoWater": {
+  "ArrowPetit_Assist_AutoWater": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoWaterConfig": {
+  "ArrowPetit_Assist_AutoWaterConfig": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "walk_s": "0",
       "water_s": "0.50"
     }
   },
-  "MaaPetit_Assist_AutoChop": {
+  "ArrowPetit_Assist_AutoChop": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoChopConfig": {
+  "ArrowPetit_Assist_AutoChopConfig": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "chop_hold_s": "2.50",
       "pickup_hold_s": "1.20",
@@ -101,72 +101,72 @@
       "face_w_s": "0.06"
     }
   },
-  "MaaPetit_Assist_AutoCatch": {
+  "ArrowPetit_Assist_AutoCatch": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_AutoBug": {
+  "ArrowPetit_Assist_AutoBug": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_Rhythm": {
+  "ArrowPetit_Assist_Rhythm": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_Rhythm_Audio": {
+  "ArrowPetit_Assist_Rhythm_Audio": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": true
     }
   },
-  "MaaPetit_Assist_Cooking": {
+  "ArrowPetit_Assist_Cooking": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_Crafting": {
+  "ArrowPetit_Assist_Crafting": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_FertilizerReminder": {
+  "ArrowPetit_Assist_FertilizerReminder": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_Footprints": {
+  "ArrowPetit_Assist_Footprints": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_Encyclopedia": {
+  "ArrowPetit_Assist_Encyclopedia": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": false
     }
   },
-  "MaaPetit_Assist_HarvestStats": {
+  "ArrowPetit_Assist_HarvestStats": {
     "action": "Custom",
-    "custom_action": "maapetit.feature_settings",
+    "custom_action": "arrowpetit.feature_settings",
     "custom_action_param": {
       "value": true
     }

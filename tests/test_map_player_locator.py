@@ -7,8 +7,8 @@ import cv2
 import numpy as np
 import pytest
 
-from maapetit.agent.navigation import beacon_nav as _bn
-from maapetit.agent.navigation.map_player_locator import (
+from arrowpetit.agent.navigation import beacon_nav as _bn
+from arrowpetit.agent.navigation.map_player_locator import (
     MapPlayerLocateState,
     _make_runtime_ocr_reader,
     _pan_map,
@@ -487,9 +487,9 @@ def test_pan_map_prefers_semantic_hold_key_and_passes_duration_ms_to_swipe() -> 
 
 def test_reprobe_player_on_map_uses_pure_cv_white_arrow_fallback_without_ocr() -> None:
     from contextlib import contextmanager
-    from maapetit.agent.navigation.map_panorama import ISLAND_2D_CONFIG, IslandPanoramaCache
-    from maapetit.agent.navigation.map_rectify import build_trapezoid_homography
-    from maapetit.agent.navigation.pose_fusion import reprobe_player_on_map
+    from arrowpetit.agent.navigation.map_panorama import ISLAND_2D_CONFIG, IslandPanoramaCache
+    from arrowpetit.agent.navigation.map_rectify import build_trapezoid_homography
+    from arrowpetit.agent.navigation.pose_fusion import reprobe_player_on_map
 
     rng = np.random.default_rng(77)
     world = cv2.GaussianBlur(rng.integers(60, 175, size=(720, 1800, 3), dtype=np.uint8), (7, 7), 1.4)

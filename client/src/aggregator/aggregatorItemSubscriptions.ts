@@ -11,7 +11,7 @@ export interface AggregatorItemSubscription {
   pendingRequestId?: string;
 }
 
-const STORAGE_KEY = 'maapetit.aggregator.itemSubscriptions';
+const STORAGE_KEY = 'arrowpetit.aggregator.itemSubscriptions';
 export const AGGREGATOR_ITEM_SUBSCRIPTIONS_UPDATED = 'aggregator-item-subscriptions-updated';
 export const MAX_ITEM_SUBSCRIPTIONS = 100;
 export const MAX_ITEMS_PER_REMINDER = 10;

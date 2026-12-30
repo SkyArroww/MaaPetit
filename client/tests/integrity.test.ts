@@ -54,7 +54,7 @@ describe('integrity helpers and diagnostic pipeline', () => {
     const summary = formatIntegritySummary(sampleModified);
     const snapshot = buildClientConfigSnapshot({
       projectVersion: '0.2.6-beta.7',
-      clientVersion: '2.7.1-maapetit.29',
+      clientVersion: '2.7.1-arrowpetit.29',
       integrityStatus: sampleModified.status,
       integritySummary: summary,
     });

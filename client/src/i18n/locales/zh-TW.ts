@@ -435,7 +435,7 @@ export default {
     "sharedCreatures": "共有 {{count}} 種",
     "cookingLevel": "烹飪能力 {{level}}",
     "stamina": "力氣 +{{value}}",
-    "recipeSource": "MaaPetit 菜譜紀錄",
+    "recipeSource": "ArrowPetit 菜譜紀錄",
     "unlocked": "已收集到圖鑑",
     "markUnlocked": "標記圖鑑已收集",
     "ingredients": "食材與配方",
@@ -1136,12 +1136,12 @@ export default {
     hotkeysConflict: '請為開始任務、結束任務和切換常駐輔助設定不同的快捷鍵。',
     hotkeysGlobal: '全域快捷鍵',
     hotkeysGlobalHint:
-      '預設關閉，鍵盤快捷鍵僅在 MaaPetit 視窗取得焦點時生效。開啟後，即使遊戲在前景或 MaaPetit 已最小化，也能啟停任務、切換常駐輔助。Windows 下使用滑鼠中鍵或側鍵也需開啟此項。',
+      '預設關閉，鍵盤快捷鍵僅在 ArrowPetit 視窗取得焦點時生效。開啟後，即使遊戲在前景或 ArrowPetit 已最小化，也能啟停任務、切換常駐輔助。Windows 下使用滑鼠中鍵或側鍵也需開啟此項。',
     hotkeysMouseKeysUnsupported: '目前系統只支援鍵盤按鍵與組合鍵；滑鼠側鍵與中鍵僅 Windows 可用',
     hotkeysWaylandWarning: '目前是 Wayland 工作階段：全域快捷鍵走 X11 抓鍵，可能顯示已啟用但實際不觸發。建議改用應用程式內按鈕或托盤選單啟停。',
     hotkeysGlobalOnlyStart: '同一按鍵只會執行清單中排在最前面的操作',
     hotkeysGlobalConflict:
-      '{{combo}} 已被佔用，無法在背景使用。其他已註冊的快捷鍵仍有效。請換鍵，或結束佔用該鍵的程式（包括其他 MaaPetit 執行個體）後重新開啟全域快捷鍵。',
+      '{{combo}} 已被佔用，無法在背景使用。其他已註冊的快捷鍵仍有效。請換鍵，或結束佔用該鍵的程式（包括其他 ArrowPetit 執行個體）後重新開啟全域快捷鍵。',
     hotkeysGlobalRegisterFailed: '無法註冊全域快捷鍵 {{combo}}。其他已註冊的快捷鍵仍有效。錯誤訊息：{{error}}',
     minimizeToTray: '關閉時最小化到托盤',
     minimizeToTrayHint: '點選關閉按鈕時隱藏到系統托盤而非退出程式',
@@ -1633,12 +1633,12 @@ export default {
     uinputSizeRequired: 'UInput 需要填寫螢幕寬高（像素），例如 1920 × 1080。',
     playcover: 'PlayCover (macOS)',
     macos: 'macOS 視窗',
-    macosPermissionsHint: '點擊「授予權限」申請兩項權限；在系統設定中開啟 MaaPetit，必要時重新啟動應用。',
+    macosPermissionsHint: '點擊「授予權限」申請兩項權限；在系統設定中開啟 ArrowPetit，必要時重新啟動應用。',
     macosScreenCapture: '螢幕錄製',
     macosAccessibility: '輔助使用',
     macosGrantPermissions: '授予權限',
     macosPermissionsRequired:
-      '螢幕錄製和輔助使用權限尚未齊全。點擊「授予權限」開啟對應設定，授權後重新啟動 MaaPetit。',
+      '螢幕錄製和輔助使用權限尚未齊全。點擊「授予權限」開啟對應設定，授權後重新啟動 ArrowPetit。',
     macosUnsupportedPlatform: 'macOS 原生視窗控制器僅可在 macOS 上使用。',
     macosVersionRequired: 'macOS 原生視窗控制器需要 MaaFramework v5.10.0-beta.1 或更新版本。',
     macosSystemVersionRequired: 'macOS 原生視窗控制器需要 macOS 14.0 或更新版本。',
@@ -1727,7 +1727,7 @@ export default {
     collapse: '摺疊上方面板',
     scrollToLogs: '查看日誌',
     freeOpenSourceNotice:
-      '【免費開源聲明】MaaPetit 完全免費開源，官方從未在閒魚/淘寶等任何平台販售，若您為付費購買請立即申請退款並檢舉賣家！官方儲存庫：https://github.com/architect9331/MaaPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '【免費開源聲明】ArrowPetit 完全免費開源，官方從未在閒魚/淘寶等任何平台販售，若您為付費購買請立即申請退款並檢舉賣家！官方儲存庫：https://github.com/architect9331/ArrowPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     // 日誌訊息
     messages: {
       // 連接訊息
@@ -1799,7 +1799,7 @@ export default {
     supportProjectHint: '在 GitHub 上為 {{projectName}} 點個 Star',
     freeNoticeTitle: '免費開源防詐騙聲明',
     freeNoticeBody:
-      'MaaPetit 完全免費開源，官方從未在閒魚、淘寶、拼多多等任何平台販售，也不存在付費卡密或啟用碼。如果您是透過付費購買取得的本軟體，請立即申請退款並檢舉賣家！',
+      'ArrowPetit 完全免費開源，官方從未在閒魚、淘寶、拼多多等任何平台販售，也不存在付費卡密或啟用碼。如果您是透過付費購買取得的本軟體，請立即申請退款並檢舉賣家！',
     freeNoticeChannels: '官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135 · 官方儲存庫：',
     freeNoticeMirrorNote:
       '註：Mirror醬 僅為可選第三方高速下載通道，軟體本體 100% 免費，與任何收費商家無關。',
@@ -2108,9 +2108,9 @@ export default {
     originForbidden: '此存取來源未獲允許，請檢查主機位址或「允許區域網路存取」設定。',
     allowLanAccessHint: 'HTTP 明文傳輸，僅限信任的網路。',
     lanWarningTitle: '允許區域網路透過 HTTP 存取？',
-    lanWarning: '同一網路中的其他人可能攔截配對碼、工作階段與遊戲截圖，甚至控制 MaaPetit。請只在信任的家用網路中開啟，切勿暴露至公網。',
+    lanWarning: '同一網路中的其他人可能攔截配對碼、工作階段與遊戲截圖，甚至控制 ArrowPetit。請只在信任的家用網路中開啟，切勿暴露至公網。',
     enableLanHttp: '開啟區域網路 HTTP',
-    localSettings: '請在執行 MaaPetit 的電腦上修改監聽設定。',
+    localSettings: '請在執行 ArrowPetit 的電腦上修改監聽設定。',
     restartMessage: '重新啟動後生效',
     restartHintShort: '修改連接埠或啟停後需重新啟動生效',
     restartLater: '稍後重啟',
@@ -2133,7 +2133,7 @@ export default {
     qrCameraHint: '請使用手機系統相機或預設瀏覽器掃碼；在內建瀏覽器開啟後再跳轉外部瀏覽器會遺失配對碼。',
     qrError: '無法產生 QR Code',
     inviteDetected: '已偵測到配對邀請',
-    inviteHint: '確認連線至目前位址的 MaaPetit Web 服務：',
+    inviteHint: '確認連線至目前位址的 ArrowPetit Web 服務：',
     enterManually: '改用手動輸入',
     copyLink: '複製配對連結',
     copyLinkHint: '連結包含一次性配對碼，僅用於信任的裝置，請勿分享給他人。',
@@ -2149,7 +2149,7 @@ export default {
     connectionAddress: '連線位址',
     localOnlyTag: '僅本機',
     showQrButton: '顯示 QR Code',
-    localOnlyPairingHint: '如需手機掃碼配對，請先開啟「允許區域網路存取」並重啟 MaaPetit。',
+    localOnlyPairingHint: '如需手機掃碼配對，請先開啟「允許區域網路存取」並重啟 ArrowPetit。',
     lanNoNicHint: '目前未偵測到可用的區域網路介面，可先使用本機連結，或檢查網路連線。',
     lanUnsupportedNicHint: '目前所選網路位址不支援區域網路配對，請切換其他網卡或改用配對碼。',
     pairStatusError: '無法取得服務或工作階段狀態，已暫停 QR Code 與配對連結功能。',
@@ -2291,7 +2291,7 @@ export default {
     githubToken: 'GitHub Token（選填）',
     githubTokenPlaceholder: 'ghp_... 或 github_pat_...',
     githubTokenHint:
-      'GitHub Token 僅用於 GitHub 更新 API 請求，並由作業系統憑證庫（Windows 認證管理員 / macOS 鑰匙串 / Linux Secret Service）安全管理。MaaPetit 的設定檔、備份與匯出中不再保存完整 Token 或 CDK。',
+      'GitHub Token 僅用於 GitHub 更新 API 請求，並由作業系統憑證庫（Windows 認證管理員 / macOS 鑰匙串 / Linux Secret Service）安全管理。ArrowPetit 的設定檔、備份與匯出中不再保存完整 Token 或 CDK。',
     githubTokenSaved: '已儲存 Token（末四位 {{last4}}）',
     cdkSaved: 'CDK 已儲存（末四位 {{last4}}）',
     credentialConfigured: '已設定',
@@ -2317,7 +2317,7 @@ export default {
       '點擊「Personal access tokens」（個人存取權杖），再點擊「Fine-grained tokens」（精細化權杖）。',
     githubTokenGuideFineStep4: '點擊「Generate new token」（產生新權杖）。',
     githubTokenGuideFineStep5:
-      '「Token name」（權杖名稱）填寫任意名稱，例如 MaaPetit-Update；「Expiration」（到期日）建議選擇 90 天或 1 年；「Repository access」（儲存庫存取權限）選擇「Public repositories」（公開儲存庫，唯讀）。',
+      '「Token name」（權杖名稱）填寫任意名稱，例如 ArrowPetit-Update；「Expiration」（到期日）建議選擇 90 天或 1 年；「Repository access」（儲存庫存取權限）選擇「Public repositories」（公開儲存庫，唯讀）。',
     githubTokenGuideFineStep6:
       '「Permissions」（權限）無需勾選任何項目：讀取公開儲存庫的發佈資訊屬於公開唯讀範圍，不需要額外權限。最後點擊「Generate token」（產生權杖），複製以 github_pat_ 開頭的字串——該值只顯示一次，請立即複製。',
     githubTokenGuideOpenLink: '開啟 GitHub 建立頁面（已預填名稱）',
@@ -2325,7 +2325,7 @@ export default {
     githubTokenGuideClassicStep1:
       '「Developer settings」→「Personal access tokens」→「Tokens (classic)」（權杖（經典））→「Generate new token (classic)」（產生新權杖（經典））。',
     githubTokenGuideClassicStep2:
-      '「Note」（備註）填寫 MaaPetit-Update；「Expiration」（到期日）建議選擇 90 天。',
+      '「Note」（備註）填寫 ArrowPetit-Update；「Expiration」（到期日）建議選擇 90 天。',
     githubTokenGuideClassicStep3:
       '「Scopes」（作用域）一個都不要勾：沒有作用域的權杖只能讀取公開資訊，正好夠用。切勿勾選 repo，那會授予全部私有儲存庫的讀寫權限。',
     githubTokenGuideNotesTitle: '注意事項',
@@ -2596,7 +2596,7 @@ export default {
     linuxIncompleteDescription:
       '未在程式目錄找到 MaaFramework 動態函式庫（maafw/libMaaFramework.so）。請重新下載並完整解壓 Linux 發行包，或將 Linux 版 MaaFramework 動態函式庫放入 maafw 目錄後重試。',
     packageGuideTitle: '請認準正確的檔案名稱：',
-    packageFullLine: '✅ 完整包：MaaPetit-vX.X.X-win-x86_64.zip（首次或重裝請下載這個）',
+    packageFullLine: '✅ 完整包：ArrowPetit-vX.X.X-win-x86_64.zip（首次或重裝請下載這個）',
     packagePatchLine: '❌ 增量包：*-from-v*.patch.zip（僅供軟體內自動更新，無需手動下載）',
     patchOverlayToast:
       '偵測到目錄殘留增量包檔案（changes.json），建議使用軟體內自動更新或覆蓋完整包，避免檔案錯亂。',
@@ -2887,15 +2887,15 @@ export default {
     stepPrepare: '準備遊戲',
     freeNoticeTitle: '免費開源防詐騙聲明',
     freeNoticeBody:
-      'MaaPetit 完全免費開源，官方從未在閒魚、淘寶、拼多多等任何平台販售，也不存在付費卡密或啟用碼。如果您是透過付費購買取得的本軟體，請立即申請退款並檢舉賣家！',
+      'ArrowPetit 完全免費開源，官方從未在閒魚、淘寶、拼多多等任何平台販售，也不存在付費卡密或啟用碼。如果您是透過付費購買取得的本軟體，請立即申請退款並檢舉賣家！',
     freeNoticeChannels:
-      '官方儲存庫：https://github.com/architect9331/MaaPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '官方儲存庫：https://github.com/architect9331/ArrowPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     freeNoticeMirrorNote:
       '註：Mirror醬 僅為可選第三方高速下載通道，軟體本體 100% 免費，與任何收費商家無關。',
-    disclaimerBody: 'MaaPetit 是非官方的開源工具，與遊戲開發商無關。它僅透過截圖和模擬鍵鼠操作《星布谷地》，不修改遊戲檔案，也不讀寫記憶體，但第三方工具仍可能不符合遊戲規範。',
+    disclaimerBody: 'ArrowPetit 是非官方的開源工具，與遊戲開發商無關。它僅透過截圖和模擬鍵鼠操作《星布谷地》，不修改遊戲檔案，也不讀寫記憶體，但第三方工具仍可能不符合遊戲規範。',
     disclaimerRisk: '使用風險由你自行承擔。',
     acceptNotice: '我已知悉本軟體完全免費開源及上述使用風險，繼續使用',
-    goalsPrompt: '選擇想讓 MaaPetit 處理的內容，之後也可以隨時在任務列表中增減或調整。',
+    goalsPrompt: '選擇想讓 ArrowPetit 處理的內容，之後也可以隨時在任務列表中增減或調整。',
     groupDailyTitle: '日常一條龍（T0 + T1）',
     groupDailyDetail: '每日 06:00 更新：月卡、活動簽到、免費轉盤券、守耕稻草人、星訂單、今日菜市、星空街市、小街角、飛件箱與絡米足跡領獎',
     groupMarketTitle: '今日菜市獨立查價',
@@ -2903,14 +2903,14 @@ export default {
     preparePrompt: '開始前請確認：',
     prepareItem1: '遊戲畫面保持 16:9（推薦 1920×1080 或 1280×720 視窗／無邊框），關閉 HDR 與濾鏡覆蓋層。',
     prepareItem2: '已在任務選項中核對「手機鍵 / 地圖鍵 / 背包鍵 / 互動鍵」與遊戲內一致。',
-    prepareItem3: '以管理員權限執行 MaaPetit，以便正常截圖並向遊戲視窗傳送鍵鼠輸入。',
+    prepareItem3: '以管理員權限執行 ArrowPetit，以便正常截圖並向遊戲視窗傳送鍵鼠輸入。',
     prepareItem4: '《星布谷地》每日 06:00 重置日常，今日菜市於每日 12:00 / 20:00 更新菜價。',
     prev: '上一步',
     next: '下一步',
     start: '開始使用',
     stepSelectTasks: '選擇日常任務',
     stepConnectWindow: '偵測並連接視窗',
-    welcomeTitle: '歡迎使用 MaaPetit',
+    welcomeTitle: '歡迎使用 ArrowPetit',
     welcomeSubtitle: '《星布谷地》桌面自動化與種植規劃夥伴，完成 {{count}} 步即可開始日常掛機。',
     githubRepo: 'GitHub 官方儲存庫',
     qqGroup: '官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
@@ -2987,11 +2987,11 @@ export default {
     title: 'AI 助手',
     description: '讓你自己的 Codex 或 Claude Code 幫你完成設定。它們透過 MCP 讀取任務、選項和手冊；軟體不會呼叫任何模型，也不會上傳內容。',
     allowWrite: '允許 AI 修改設定',
-    allowWriteHint: '開啟後產生的指令可以寫入任務勾選和選項。寫入前自動備份，關閉 MaaPetit 後才能寫入；AI 無法啟動任務或操作遊戲。',
+    allowWriteHint: '開啟後產生的指令可以寫入任務勾選和選項。寫入前自動備份，關閉 ArrowPetit 後才能寫入；AI 無法啟動任務或操作遊戲。',
     codexTitle: 'Codex（~/.codex/config.toml）',
     skillTitle: 'Skill：複製到 ~/.claude/skills 或 ~/.codex/skills',
     promptTitle: '然後可以這樣說',
-    promptSample: '請用 maapetit 幫我完成 MaaPetit 的首次設定，我想每天跑完《星布谷地》日常並開啟常駐自動對話。',
+    promptSample: '請用 arrowpetit 幫我完成 ArrowPetit 的首次設定，我想每天跑完《星布谷地》日常並開啟常駐自動對話。',
     copy: '複製',
     copied: '已複製',
     copyAria: '複製{{title}}',
@@ -4143,7 +4143,7 @@ export default {
     errorScanFailed: '掃描本機相簿失敗：{{error}}',
     errorExportInsideGameDir: '請選擇遊戲目錄與截圖資料夾以外的匯出位置。',
     desktopOnlyTitle: '僅桌面用戶端可用',
-    desktopOnlyDesc: '本機相簿匯出需要直接讀取本機遊戲目錄，請在 Windows 桌面端 MaaPetit 中使用。',
+    desktopOnlyDesc: '本機相簿匯出需要直接讀取本機遊戲目錄，請在 Windows 桌面端 ArrowPetit 中使用。',
   },
 
   minimap: {
@@ -5398,8 +5398,8 @@ export default {
     },
     "autoPlay": {
       "title": "笛子自動演奏",
-      "hint": "把上方地磚序列交給 MaaPetit 的遊戲內操作。請先把遊戲切到笛子演奏介面，並保持視窗在前景。",
-      "desktopOnly": "自動演奏僅在 MaaPetit 桌面用戶端中可用，且需要先連接遊戲視窗。",
+      "hint": "把上方地磚序列交給 ArrowPetit 的遊戲內操作。請先把遊戲切到笛子演奏介面，並保持視窗在前景。",
+      "desktopOnly": "自動演奏僅在 ArrowPetit 桌面用戶端中可用，且需要先連接遊戲視窗。",
       "start": "在遊戲內自動演奏",
       "stop": "停止自動演奏",
       "starting": "正在準備遊戲視窗…",
@@ -5415,7 +5415,7 @@ export default {
       "noPlan": "先辨識一段旋律，或使用下方的音樂範本，即可在這裡自動演奏。",
       "tip": "先在遊戲內打開笛子演奏介面；約 1.8 秒準備後開始演奏，期間不要切換視窗，離開遊戲視窗會自動停止並鬆開按鍵。",
       "titleDynamic": "{{instrument}}自動演奏",
-      "hintDynamic": "把上面辨識出的地磚序列交給 MaaPetit 的遊戲內操作，自動演奏{{instrument}}。請先切到對應樂器的演奏介面，並保持視窗在前景。",
+      "hintDynamic": "把上面辨識出的地磚序列交給 ArrowPetit 的遊戲內操作，自動演奏{{instrument}}。請先切到對應樂器的演奏介面，並保持視窗在前景。",
       "doneDynamic": "{{instrument}}自動演奏完成",
       "instrumentLabel": "演奏樂器",
       "instrumentNames": {

@@ -1,7 +1,7 @@
 import { useAppStore } from '@/stores/appStore';
 import { withTimeout } from '@/utils/withTimeout';
 
-export const FLOWER_INSTANCE_ID = 'maapetit-flower';
+export const FLOWER_INSTANCE_ID = 'arrowpetit-flower';
 const PREFIX = '【自动摆阵】';
 
 export function trackFlowerProgress(onMessage: (message: string) => void) {

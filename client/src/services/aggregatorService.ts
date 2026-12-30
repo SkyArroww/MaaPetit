@@ -399,7 +399,7 @@ export interface ShopOcrCaptureResult {
   rawTexts: string[];
 }
 
-const SHOP_OCR_HOTKEY_STORAGE_KEY = 'maapetit.aggregator.shopOcrHotkey';
+const SHOP_OCR_HOTKEY_STORAGE_KEY = 'arrowpetit.aggregator.shopOcrHotkey';
 export const DEFAULT_SHOP_OCR_HOTKEY = 'F8';
 
 export function getShopOcrHotkey(): string {
@@ -527,7 +527,7 @@ function sanitizeMutationResponse(value: unknown, allowOwnerToken: boolean): unk
   return Object.fromEntries(Object.entries(value).filter(([key]) => !key.toLowerCase().endsWith('token') || allowOwnerToken && key === 'ownerToken').map(([key, child]) => [key, sanitizeMutationResponse(child, allowOwnerToken)]));
 }
 
-const STORAGE_PREFIX = 'maapetit.aggregator.';
+const STORAGE_PREFIX = 'arrowpetit.aggregator.';
 function readLocal<T>(key: string, fallback: T): T {
   try { const value = localStorage.getItem(STORAGE_PREFIX + key); return value ? JSON.parse(value) as T : fallback; } catch { return fallback; }
 }

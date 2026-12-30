@@ -1,6 +1,6 @@
 import { ALBUM_TABS, type AlbumResults, type AlbumSuggestion, type AlbumTab } from './albumProgress';
 
-const KEY = 'maapetit-album-corrections-v1';
+const KEY = 'arrowpetit-album-corrections-v1';
 const LIMIT = 100;
 
 type Correction = { tab: AlbumTab; raw: string; label: string };

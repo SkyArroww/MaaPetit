@@ -1,6 +1,6 @@
 # 参与贡献与 PR 指南
 
-欢迎为 MaaPetit 提交问题修复、游戏机制适配、性能优化或文档改进。为减少评审往返并保护所有用户的本地配置与账号安全，提交 Pull Request 前请先查阅 [功能永久不予实现声明](non-goals.md) 确认提案未触及项目红线，并阅读以下协作约定。
+欢迎为 ArrowPetit 提交问题修复、游戏机制适配、性能优化或文档改进。为减少评审往返并保护所有用户的本地配置与账号安全，提交 Pull Request 前请先查阅 [功能永久不予实现声明](non-goals.md) 确认提案未触及项目红线，并阅读以下协作约定。
 
 ## 开工前先认领，避免重复撞车
 
@@ -12,13 +12,13 @@
 
 ## Fork 与分支工作流
 
-1. Fork 上游仓库 `architect9331/MaaPetit` 到个人账号，从最新的上游 `main` 分支切出独立的功能或修复分支（例如 `feat/bazaar-route`、`fix/hdr-crop`、`docs/fishing-faq`）。
+1. Fork 上游仓库 `architect9331/ArrowPetit` 到个人账号，从最新的上游 `main` 分支切出独立的功能或修复分支（例如 `feat/bazaar-route`、`fix/hdr-crop`、`docs/fishing-faq`）。
 2. 保持每个 PR 聚焦单一议题。如果同时发现了另一处不相关的缺陷或想顺手做代码清理，请拆分成单独的 PR 提交，方便维护者独立审阅、测试与按需回滚。
 3. 提交说明建议采用简明的前缀分类（如 `feat(fishing): ...`、`fix(hdr): ...`、`docs(manual): ...`、`test(coastal): ...`），直接写清改了什么和为什么改。
 
 ## 改动范围与仓库卫生边界
 
-- **最小改动原则**：不要在功能 PR 中对未触及的文件批量运行格式化工具、重排无关导入或重命名既有的公开配置键名（修改 `tasks/*.json` 与 `options/*.json` 中已发布的 `name` 会导致老用户 `config/mxu-MaaPetit.json` 中的保存项失效）。
+- **最小改动原则**：不要在功能 PR 中对未触及的文件批量运行格式化工具、重排无关导入或重命名既有的公开配置键名（修改 `tasks/*.json` 与 `options/*.json` 中已发布的 `name` 会导致老用户 `config/mxu-ArrowPetit.json` 中的保存项失效）。
 - **禁止提交个人本地 AI 辅助文件**：`scripts/release.py` 定义了严格的 `LOCAL_HELPER_PATTERNS` 过滤表。仓库根目录的 `AGENTS.md` 是面向所有协作者公开维护的项目规范，`ai/` 是随发行包公开给终端用户使用的标准 MCP 组件；除此之外，请勿向仓库提交个人开发环境生成的 `AGENTS.override.md`、`AGENTS.local.md`、`CLAUDE*.md`、`GEMINI*.md`、`.agents/`、`.codex/`、`.claude/`、`.gemini/`、`.cursor/`、`.windsurf/`、`.mcp.json` 或 `.github/copilot-instructions.md` 等个人规则与临时文件。
 - **禁止提交运行期产物与隐私数据**：确认 `git status` 中不包含 `.build/`、`artifacts/`、`config/`、`logs/`、`debug/`、测试生成的临时截图，以及任何硬编码的 Token、Webhook URL、本地绝对路径或未涂黑右下角玩家 UID 的游戏画面。
 
@@ -75,6 +75,6 @@
 
 ## 开源许可与社区交流
 
-- **AGPL-3.0-only 许可**：MaaPetit 项目代码采用 `AGPL-3.0-only` 许可证（见根目录 `LICENSE`）。向本仓库提交 Pull Request 即表示你拥有所提交代码的合法权利，并同意按 `AGPL-3.0-only` 条款公开授权。
+- **AGPL-3.0-only 许可**：ArrowPetit 项目代码采用 `AGPL-3.0-only` 许可证（见根目录 `LICENSE`）。向本仓库提交 Pull Request 即表示你拥有所提交代码的合法权利，并同意按 `AGPL-3.0-only` 条款公开授权。
 - **第三方素材与代码合规**：严禁引入许可证不兼容（如闭源专有代码或禁止商业/演绎分发的素材）的片段。引入宽松许可（MIT / Apache-2.0 / BSD / LGPL-3.0）的上游组件或视觉模板时，须在 `licenses/` 保存许可原文并在 `THIRD_PARTY_NOTICES.md` 中添加来源署名。
-- **开发交流渠道**：遇到架构疑问、计划开展较大规模的模块开发或希望认领待办功能前，欢迎先在 GitHub Issues 发起讨论，或加入 **MaaPetit 开发 QQ 群：`1136899996`** 与维护团队沟通方案。
+- **开发交流渠道**：遇到架构疑问、计划开展较大规模的模块开发或希望认领待办功能前，欢迎先在 GitHub Issues 发起讨论，或加入 **ArrowPetit 开发 QQ 群：`1136899996`** 与维护团队沟通方案。

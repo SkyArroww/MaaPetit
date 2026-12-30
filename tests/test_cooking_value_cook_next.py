@@ -15,17 +15,17 @@ from unittest.mock import patch
 
 import numpy as np
 
-from maapetit.agent.cuisine_catalog import load_catalog, load_tiers
-from maapetit.agent.next.l1 import Observation
-from maapetit.agent.next.l2.cooking_catalog import CookingCatalogVision
-from maapetit.agent.next.l2.cooking_picker import SlotIcon
-from maapetit.agent.next.l3 import PENDING, CookRun, RecipeCatalogMacros
-from maapetit.agent.next.l4.cooking_auto_cook import Recipes
-from maapetit.agent.next.l4.cooking_value_cook import LEAST, LOOSER, OPEN_TO, Pantry, value_cook_task
-from maapetit.agent.next.l4.cooking_value_plan import (
+from arrowpetit.agent.cuisine_catalog import load_catalog, load_tiers
+from arrowpetit.agent.next.l1 import Observation
+from arrowpetit.agent.next.l2.cooking_catalog import CookingCatalogVision
+from arrowpetit.agent.next.l2.cooking_picker import SlotIcon
+from arrowpetit.agent.next.l3 import PENDING, CookRun, RecipeCatalogMacros
+from arrowpetit.agent.next.l4.cooking_auto_cook import Recipes
+from arrowpetit.agent.next.l4.cooking_value_cook import LEAST, LOOSER, OPEN_TO, Pantry, value_cook_task
+from arrowpetit.agent.next.l4.cooking_value_plan import (
     Combo, Unit, best, only_choice, portions, rounding, sale, schedule,
 )
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.task_control import TaskStopped
 from tests.test_cooking_auto_cook_next import KitchenMacros, RefillingKitchen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -261,9 +261,9 @@ class ValueCookTaskTest(unittest.TestCase):
 
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.enterContext(patch("maapetit.agent.cuisine_record._root", return_value=self.root))
+        self.enterContext(patch("arrowpetit.agent.cuisine_record._root", return_value=self.root))
         # The overlay is read below: in Chinese, whatever the machine is set to.
-        self.enterContext(patch("maapetit.agent.cooking_text.mxu_config", return_value={"settings": {"language": "zh-CN"}}))
+        self.enterContext(patch("arrowpetit.agent.cooking_text.mxu_config", return_value={"settings": {"language": "zh-CN"}}))
 
     def kitchen(self, *stacks, slot=None, other=None):
         """``stacks``: (name, stars, rank, owned) from the left; the game put the first in both slots."""
@@ -282,7 +282,7 @@ class ValueCookTaskTest(unittest.TestCase):
             selected_dish=lambda names: (dish, tier) if dish in names else None))
         with patch.object(self.stove, "overlay", return_value=contextlib.nullcontext(self.shown.append)), \
                 patch.object(self.stove, "account_key", return_value=None), \
-                patch("maapetit.agent.telemetry.record_task_metrics", side_effect=lambda **kw: self.metrics.update(kw)):
+                patch("arrowpetit.agent.telemetry.record_task_metrics", side_effect=lambda **kw: self.metrics.update(kw)):
             return value_cook_task(kitchen, {"max_quality": "white", "least": "good", **params})
 
     def left(self, screen):
@@ -313,7 +313,7 @@ class ValueCookTaskTest(unittest.TestCase):
         self.assertTrue(any("已做 25 份 · 凑整多赚 8.8" in text for text in self.shown), self.shown)
         self.assertEqual(screen.logs[-1], "性价比做饭结束：没有划算的搭配了。")
         # The record follows: read off the list first, then less what the rounds used.
-        from maapetit.agent.cuisine_record import read_record
+        from arrowpetit.agent.cuisine_record import read_record
         items = read_record("default", root=self.root)["inventory"]["items"]
         self.assertEqual((items["41002"], items["41012"]), ([0, 0, 0], [22, 0, 0]))
 
@@ -342,7 +342,7 @@ class ValueCookTaskTest(unittest.TestCase):
                 self.assertTrue(self.run_task(screen, dish="果酥烤鱼", max_quality="purple"), screen.logs)
                 self.assertEqual((self.metrics["portions"], self.left(screen)[fish, 1]), (made, 10 - made))
                 self.assertEqual(sum("底色却是白色，和它的品质（紫色）对不上" in line for line in screen.logs), int(not made))
-        from maapetit.agent.cuisine_record import read_record
+        from arrowpetit.agent.cuisine_record import read_record
         items = read_record("default", root=self.root)["inventory"]["items"]
         self.assertEqual([sum(count or 0 for count in counts) for counts in items.values()], [20, 0])
 
@@ -589,7 +589,7 @@ class ValueCookTaskTest(unittest.TestCase):
         # Not read off the screen: the record says, and without one nothing is cooked.
         self.assertFalse(self.run_task(screen, tier=None))
         self.assertIn("熟练度没读出来", screen.logs[-1])
-        with patch("maapetit.agent.next.l4.cooking_auto_cook.Account.proficiency", return_value=4):
+        with patch("arrowpetit.agent.next.l4.cooking_auto_cook.Account.proficiency", return_value=4):
             self.assertTrue(self.run_task(screen, tier=None, preview=True))
         self.assertFalse(self.run_task(screen, dish="没有这道菜"))
         self.assertIn("没有读到选中的菜", screen.logs[-1])
@@ -646,9 +646,9 @@ class ValueCookWiringTest(unittest.TestCase):
         names = [item["name"] for item in tasks["task"]]
         task = tasks["task"][names.index("value_cook")]
         self.assertEqual(names.index("value_cook"), names.index("auto_cook") + 1)
-        self.assertEqual((task["entry"], task["group"], task["default_check"]), ("MaaPetit_ValueCook", ["periodic"], False))
-        node = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))["MaaPetit_ValueCook"]
-        self.assertEqual(node["custom_action"], "maapetit.next.value_cook")
+        self.assertEqual((task["entry"], task["group"], task["default_check"]), ("ArrowPetit_ValueCook", ["periodic"], False))
+        node = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))["ArrowPetit_ValueCook"]
+        self.assertEqual(node["custom_action"], "arrowpetit.next.value_cook")
         # What each option sets, and that its default is the node's own value.
         options = {name: tasks["option"][name] for name in task["option"]}
         self.assertEqual(sorted(options), sorted(name for name in tasks["option"] if name.startswith("ValueCook_")))
@@ -656,7 +656,7 @@ class ValueCookWiringTest(unittest.TestCase):
         for name, option in options.items():
             for case in option.get("cases", [option]):
                 override, = case["pipeline_override"].items()
-                self.assertEqual(override[0], "MaaPetit_ValueCook")
+                self.assertEqual(override[0], "ArrowPetit_ValueCook")
                 (param, value), = override[1]["custom_action_param"].items()
                 choices.setdefault(param, {})[case["name"] if "cases" in option else ""] = value
                 if "cases" in option and case["name"] == option["default_case"]:
@@ -696,7 +696,7 @@ class ValueCookWiringTest(unittest.TestCase):
             self.assertTrue(text[f"option.ValueCook_Least.case.{wish}"].startswith(name), name)
 
     def test_the_overlay_has_its_words_in_every_language(self):
-        source = (ROOT / "src/maapetit/agent/next/l4/cooking_value_cook.py").read_text(encoding="utf-8")
+        source = (ROOT / "src/arrowpetit/agent/next/l4/cooking_value_cook.py").read_text(encoding="utf-8")
         used = set(re.findall(r'\bt\("([^"]+)"', source)) | set(re.findall(r'(?:if [\w.]+ else|t\() ?"(已做[^"]+|能做[^"]+)"', source))
         messages = json.loads((ROOT / "resource/data/cooking_overlay.json").read_text(encoding="utf-8"))["messages"]
         self.assertGreater(len(used), 5)

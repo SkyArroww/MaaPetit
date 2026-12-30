@@ -175,7 +175,7 @@ describe('Starlight Bazaar fusion UI', () => {
       new URL('../src/components/shell/DesktopSidebar.tsx', import.meta.url),
       'utf8',
     );
-    const css = readFileSync(new URL('../src/maapetit.css', import.meta.url), 'utf8');
+    const css = readFileSync(new URL('../src/arrowpetit.css', import.meta.url), 'utf8');
     expect(appShell).toContain('visitedWorkbenches.minigames');
     expect(sidebar).toContain("activeKey={currentPage === 'music' ? 'minigames' : currentPage}");
     expect(css).not.toContain('.mp-nav-row-music');

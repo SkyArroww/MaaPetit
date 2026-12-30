@@ -18,9 +18,9 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 
-from maapetit.agent.daily import exploration as exp_mod
-from maapetit.agent.game_keys import GameKeys
-from maapetit.agent.jump_vision import has_jump_prompt as detect_jump_prompt
+from arrowpetit.agent.daily import exploration as exp_mod
+from arrowpetit.agent.game_keys import GameKeys
+from arrowpetit.agent.jump_vision import has_jump_prompt as detect_jump_prompt
 
 SPACE = 32
 
@@ -55,7 +55,7 @@ def _make_exp() -> exp_mod.Exploration:
     exp.game_keys = GameKeys()
     exp.frame_viewport = None
     exp._detector = SimpleNamespace(ready=True, detect=lambda *a, **kw: None)
-    exp._feature_enabled = lambda name, _default: name == "MaaPetit_Assist_AutoJump"
+    exp._feature_enabled = lambda name, _default: name == "ArrowPetit_Assist_AutoJump"
     exp._choice_mode = lambda: "first"
     exp._choice_blacklist_config = lambda: (True, (), ())
     exp.log = Mock()
@@ -137,7 +137,7 @@ def _run_case(
     with (
         patch.object(exp_mod, "active_session", return_value=None),
         patch.object(exp_mod, "wall_time", clock),
-        patch("maapetit.agent.jump_vision.has_jump_prompt", side_effect=fake_has_jump_prompt),
+        patch("arrowpetit.agent.jump_vision.has_jump_prompt", side_effect=fake_has_jump_prompt),
     ):
         exp.run_assist()
 
@@ -188,7 +188,7 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
     def test_dialogue_on_keeps_existing_jump_path(self) -> None:
         exp = _make_exp()
         exp._feature_enabled = lambda name, _default: name in (
-            "MaaPetit_Assist_AutoJump", "MaaPetit_Assist_Dialogue",
+            "ArrowPetit_Assist_AutoJump", "ArrowPetit_Assist_Dialogue",
         )
         exp._detector.detect = Mock(return_value=None)
         scene = _flat_frame()
@@ -403,8 +403,8 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
         exp = _make_exp()
         if kind == "dialogue_guard":
             exp._feature_enabled = lambda name, _default: name in (
-                "MaaPetit_Assist_AutoJump",
-                "MaaPetit_Assist_Dialogue",
+                "ArrowPetit_Assist_AutoJump",
+                "ArrowPetit_Assist_Dialogue",
             )
         static = _flat_frame()
         state = {"prompt_calls": 0, "pending": False, "fired": False}
@@ -506,8 +506,8 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
         must not pair with the first post-session miss to re-arm."""
         exp = _make_exp()
         exp._feature_enabled = lambda name, _default: name in (
-            "MaaPetit_Assist_AutoJump",
-            "MaaPetit_Assist_Rhythm",
+            "ArrowPetit_Assist_AutoJump",
+            "ArrowPetit_Assist_Rhythm",
         )
         static = _flat_frame()
         state = {"sessions": 0, "prompt_calls": 0}
@@ -538,8 +538,8 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
             return n not in (2, 3, 5, 6)
 
         with (
-            patch("maapetit.agent.rhythm_vision.RhythmVision", _FakeRhythmVision),
-            patch("maapetit.agent.rhythm_vision.run_rhythm_session", side_effect=_fake_session),
+            patch("arrowpetit.agent.rhythm_vision.RhythmVision", _FakeRhythmVision),
+            patch("arrowpetit.agent.rhythm_vision.run_rhythm_session", side_effect=_fake_session),
         ):
             _run_case(
                 exp,
@@ -557,8 +557,8 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
         feature checks."""
         exp = _make_exp()
         exp._feature_enabled = lambda name, _default: name in (
-            "MaaPetit_Assist_AutoJump",
-            "MaaPetit_Assist_Footprints",
+            "ArrowPetit_Assist_AutoJump",
+            "ArrowPetit_Assist_Footprints",
         )
         exp._load_tool_tab_template = lambda: None
         exp._is_tab_hud_visible = lambda _frame: False
@@ -598,8 +598,8 @@ class TestResidentAutoJumpLatch(unittest.TestCase):
             return n not in (3, 4, 6, 7)
 
         with (
-            patch("maapetit.agent.claim_assist.CollectionAssistVision", _FakeCollectionVision),
-            patch("maapetit.agent.claim_assist.claim_footprints_current_page", side_effect=_fake_claim),
+            patch("arrowpetit.agent.claim_assist.CollectionAssistVision", _FakeCollectionVision),
+            patch("arrowpetit.agent.claim_assist.claim_footprints_current_page", side_effect=_fake_claim),
         ):
             _run_case(
                 exp,

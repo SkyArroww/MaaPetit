@@ -1,7 +1,7 @@
 {
-  "name": "maapetit-client",
+  "name": "arrowpetit-client",
   "private": true,
-  "version": "2.7.1-maapetit.36",
+  "version": "2.7.1-arrowpetit.36",
   "type": "module",
   "scripts": {
     "dev": "vite",

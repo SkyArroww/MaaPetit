@@ -1,13 +1,13 @@
 # Interface 与任务配置
 
-MaaPetit 采用 MaaFramework ProjectInterface v2 规范（`interface_version: 2`）描述控制器、资源目录、Python Agent 进程、任务分组、任务队列与可调选项。主清单位于仓库根目录 `interface.json`，具体任务与选项按职责拆分在 `tasks/*.json` 与 `options/*.json` 中。
+ArrowPetit 采用 MaaFramework ProjectInterface v2 规范（`interface_version: 2`）描述控制器、资源目录、Python Agent 进程、任务分组、任务队列与可调选项。主清单位于仓库根目录 `interface.json`，具体任务与选项按职责拆分在 `tasks/*.json` 与 `options/*.json` 中。
 
 > [!NOTE]
 > `interface.json`、`tasks/` 与 `options/` 均位于仓库根目录（打包后位于运行包根目录），不在 `resource/` 子目录下。修改或新增分片文件后，运行 `python scripts/release.py check` 可校验所有导入路径、语言文件与 JSON 语法。
 
 ## 文件分层结构
 
-客户端与 MCP 服务器（`python -m maapetit.mcp`）启动时先读取 `interface.json`，再按 `import` 数组的声明顺序依次读取分片文件并合并顶层字段：
+客户端与 MCP 服务器（`python -m arrowpetit.mcp`）启动时先读取 `interface.json`，再按 `import` 数组的声明顺序依次读取分片文件并合并顶层字段：
 
 - **列表型字段**（`task`、`pretask`、`preset`、`global_option`、`setting`）：按 `import` 顺序追加拼接。
 - **字典型字段**（`option`）：按选项键名合并到同一命名空间，后导入的同名键会覆盖先导入的定义，因此所有分片中的选项键名须保持全局唯一。
@@ -27,7 +27,7 @@ MaaPetit 采用 MaaFramework ProjectInterface v2 规范（`interface_version: 2`
 | `tasks/TreeChopping.json` | `option`, `task` | 自动砍树任务 `tree_chopping` 及路线选项、拾取砍树掉落物任务 `tree_chopping_pickup` |
 | `tasks/CloseGame.json` | `option`, `task` | 队列收尾关闭游戏任务 `close_game` |
 | `tasks/Daily.json` | `option`, `task` | 开发中占位任务（`daily_routine`、`crop_market_check`、`galactic_bazaar_daily`）及其子模块选项 |
-| `tasks/Exploration.json` | `global_option`, `setting`, `option` | 11 项常驻辅助开关、自动拾取过滤规则与节奏挑战音频识别开关（通过设置项与 `MaaPetit_Exploration` 会话生效，不含队列 `task`） |
+| `tasks/Exploration.json` | `global_option`, `setting`, `option` | 11 项常驻辅助开关、自动拾取过滤规则与节奏挑战音频识别开关（通过设置项与 `ArrowPetit_Exploration` 会话生效，不含队列 `task`） |
 | `tasks/Gathering.json` | `option`, `task` | 采集相关任务及选项 |
 | `tasks/Navigation.json` | `option`, `task` | 自动寻路相关任务及选项 |
 | `tasks/Presets.json` | `preset` | 新建配置页时可选的 6 套内置任务预设 |
@@ -41,12 +41,12 @@ MaaPetit 采用 MaaFramework ProjectInterface v2 规范（`interface_version: 2`
 | 字段 | 当前值 / 类型 | 说明 |
 | --- | --- | --- |
 | `interface_version` | `2` | MaaFramework ProjectInterface 协议主版本 |
-| `name` / `label` | `"MaaPetit"` | 项目内部标识与显示名称 |
+| `name` / `label` | `"ArrowPetit"` | 项目内部标识与显示名称 |
 | `version` | `"0.1.19-beta.1"`（随发版递增） | 项目业务版本号，也是运行包、源码包、增量补丁与 Git 标签 `v<version>` 的唯一基准 |
 | `welcome` / `description` / `contact` | `"$interface.*"` | 走多语言字典解析的欢迎语、简介与反馈渠道说明 |
 | `license` | `"AGPL-3.0-only AND LGPL-3.0-only AND Apache-2.0 AND MIT"` | 聚合运行包涉及的代码、框架与模型 SPDX 许可表达式 |
-| `github` | `"https://github.com/architect9331/MaaPetit"` | 上游仓库地址 |
-| `mirrorchyan_rid` | `"MaaPetit"` | Mirror酱分发资源 ID，`mirrorchyan_multiplatform` 设为 `true` |
+| `github` | `"https://github.com/architect9331/ArrowPetit"` | 上游仓库地址 |
+| `mirrorchyan_rid` | `"ArrowPetit"` | Mirror酱分发资源 ID，`mirrorchyan_multiplatform` 设为 `true` |
 | `auto_update_ui` / `auto_update_maafw` | `true` / `true` | 允许客户端托管界面与底层框架更新检查 |
 | `icon` | `"resource/icon.png"` | 应用图标相对路径 |
 | `agent_OS` | `["win", "linux"]` | 当前支持的目标操作系统标识 |
@@ -70,7 +70,7 @@ MaaPetit 采用 MaaFramework ProjectInterface v2 规范（`interface_version: 2`
 
 ### 控制器声明（`controller`）
 
-MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux 控制器（前端会根据后端操作系统自动过滤不可用的类型）：
+ArrowPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux 控制器（前端会根据后端操作系统自动过滤不可用的类型）：
 
 | 字段 | `petit_windows` | `petit_linux_gamescope` | `petit_linux_portal` | 说明 |
 | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 ### 资源与 Agent 进程（`resource` / `agent`）
 
 - `resource`：固定声明 `"default"` 资源集，`path` 为 `["./resource"]`，绑定 `controller: ["petit_windows", "petit_linux_gamescope", "petit_linux_portal"]`。MaaFramework 从 `./resource/pipeline/` 与 `./resource/model/ocr/` 加载流水线和 OCR 模型。
-- `agent`：`child_exec` 保留 `"./python/python.exe"`，`child_args` 为 `["-u", "-m", "maapetit.agent"]`。MaaFramework 启动 AgentClient 后，会自动把生成的 `AgentIdentifier`（`socket_id`）追加到 `child_args` 末尾拉起子进程。在非 Windows 平台上，若 `./python/python.exe` 不存在，Rust 端 `crates/maapetit-maa/src/agent.rs` 会按 `MAAPETIT_PYTHON` → `./python/bin/python3` → `./python/bin/python` → `./.venv/bin/python3` → `./venv/bin/python3` → `PATH` 中的 `python3` 自动解析解释器，既不破坏 Windows 便携包与 HTTP 白名单校验，也兼容 Linux venv/系统 Python。
+- `agent`：`child_exec` 保留 `"./python/python.exe"`，`child_args` 为 `["-u", "-m", "arrowpetit.agent"]`。MaaFramework 启动 AgentClient 后，会自动把生成的 `AgentIdentifier`（`socket_id`）追加到 `child_args` 末尾拉起子进程。在非 Windows 平台上，若 `./python/python.exe` 不存在，Rust 端 `crates/arrowpetit-maa/src/agent.rs` 会按 `ARROWPETIT_PYTHON` → `./python/bin/python3` → `./python/bin/python` → `./.venv/bin/python3` → `./venv/bin/python3` → `PATH` 中的 `python3` 自动解析解释器，既不破坏 Windows 便携包与 HTTP 白名单校验，也兼容 Linux venv/系统 Python。
 
 ### 任务分组与开发隐藏组（`group` / `HIDDEN_GROUPS`）
 
@@ -100,7 +100,7 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 | `daily` | 日常（开发中） | `Calendar` | 任务带 `"developer_only": true`，仅客户端开启开发者模式时在界面显示，且会被 MCP 屏蔽 |
 | `developer` | 开发与调试 | `Wrench` | 任务带 `"developer_only": true`，且被 MCP 列入 `HIDDEN_GROUPS` 强制屏蔽 |
 
-在 `src/maapetit/mcp/` 中，`visible()` 同时拦截命中 `HIDDEN_GROUPS`（`{"developer", "developer_zhaoxi", "developer_xinghai"}`）、带 `"developer_only": true` 或入口为 `MaaPetit_RouteTest` 的任务，确保其不会暴露在 `get_setup_status`、`list_tasks`、`list_presets`、`get_task_options` 中，且会被 `add_task`、`remove_task`、`reorder_tasks`、`apply_preset`、`set_task_enabled`、`set_task_option` 拒绝或原位跳过。
+在 `src/arrowpetit/mcp/` 中，`visible()` 同时拦截命中 `HIDDEN_GROUPS`（`{"developer", "developer_zhaoxi", "developer_xinghai"}`）、带 `"developer_only": true` 或入口为 `ArrowPetit_RouteTest` 的任务，确保其不会暴露在 `get_setup_status`、`list_tasks`、`list_presets`、`get_task_options` 中，且会被 `add_task`、`remove_task`、`reorder_tasks`、`apply_preset`、`set_task_enabled`、`set_task_option` 拒绝或原位跳过。
 
 ### 遥测端点配置（`telemetry`）
 
@@ -116,31 +116,31 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 
 ### 正式任务与开发任务（`task`）
 
-`start_game` 已调整为普通任务（保留对历史配置 `__MXU_PRETASK__start_game` / `__MXU_PRETASK__start_game_macos` 的自动兼容迁移），可排在队列任意位置；宿主在执行到 `start_game` 分段时自动通过已配置的 Python 解释器运行 `maapetit.agent.start_game` 完成启动器拉起与窗口重连。
+`start_game` 已调整为普通任务（保留对历史配置 `__MXU_PRETASK__start_game` / `__MXU_PRETASK__start_game_macos` 的自动兼容迁移），可排在队列任意位置；宿主在执行到 `start_game` 分段时自动通过已配置的 Python 解释器运行 `arrowpetit.agent.start_game` 完成启动器拉起与窗口重连。
 
 | 任务 `name` | 中文标签 | 定义文件 | 分组 | 默认勾选 | 开发者专属 | 入口节点 `entry` | 关联选项 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `start_game` | 启动游戏 | `tasks/StartGame.json` | `game_control` | `true` | 否 | `MaaPetit_StartGame` | `StartGameProgram`, `StartGameTimeout` |
-| `claim_mail` | 领取飞件箱 | `tasks/Routine.json` | `routine` | `true` | 否 | `MaaPetit_ClaimMail` | `Mail_DeleteRead` |
-| `claim_events` | 活动中心签到与领奖 | `tasks/Routine.json` | `routine` | `true` | 否 | `MaaPetit_ClaimEvents` | 无 |
-| `claim_footprints` | 领取络米足迹 | `tasks/Routine.json` | `routine` | `true` | 否 | `MaaPetit_ClaimFootprints` | 无 |
-| `claim_encyclopedia` | 领取万象收藏 | `tasks/Routine.json` | `routine` | `true` | 否 | `MaaPetit_ClaimEncyclopedia` | 无 |
-| `claim_bazaar_daily` | 星空街市 · 每日交游领奖 | `tasks/Routine.json` | `routine` | `false` | 否 | `MaaPetit_ClaimBazaarDaily` | 无 |
-| `auto_navigate` | 自动寻路（前往星空街市 / 找友邻） | `tasks/Routine.json` | `routine` | `false` | 否 | `MaaPetit_AutoNavigate` | `Nav_Mode`, `Nav_CustomNpc` |
-| `redeem_codes` | 兑换码兑换 | `tasks/Routine.json` | `routine` | `false` | 否 | `MaaPetit_RedeemCodes` | `Redeem_UseBuiltin`, `Redeem_Codes` |
-| `fishing_coastal` | 海岸巡逻自动钓鱼 | `tasks/Fishing.json` | `periodic` | `false` | 否 | `MaaPetit_CoastalFishing` | `CoastalFishing_MaxCatches`, `CoastalFishing_CustomStop`, `CoastalFishing_AutoRecover`, `CoastalFishing_TargetQuality`, `CoastalFishing_AutoEat`, `CoastalFishing_RecordHarvest` |
-| `fishing_bazaar_bridge` | 星空街市绕桥自动钓鱼 | `tasks/Fishing.json` | `periodic` | `false` | 否 | `MaaPetit_BazaarBridgeFishing` | `BazaarFishing_MaxCatches`, `BazaarFishing_AvoidCompetition`, `BazaarFishing_AutoEat`, `BazaarFishing_RecordHarvest` |
-| `auto_cook` | 自动做菜 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `MaaPetit_AutoCook` | `AutoCook_Scope`（选 `selected` 时显示 `AutoCook_MaxRounds`，选 `plan` 时显示 `AutoCook_Plan`、`AutoCook_MaxStars`、`AutoCook_Reserve`）, `AutoCook_MaxQuality`, `AutoCook_MaxBatch`, `AutoCook_StopWhenFull`, `AutoCook_MiracleFeastScreenshot` |
-| `value_cook` | 性价比做饭 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `MaaPetit_ValueCook` | `ValueCook_Least`, `ValueCook_Portions`, `ValueCook_Fruit`, `ValueCook_Vegetable`, `ValueCook_Fish`, `ValueCook_Flower`, `ValueCook_MaxQuality`, `ValueCook_MaxStars`, `ValueCook_Keep`, `ValueCook_Preview` |
-| `shop_bulk_buy` | 商店批量购买食材 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `MaaPetit_ShopBulkBuy` | `ShopBuy_Items`, `ShopBuy_Loops`, `ShopBuy_CustomLoops` |
-| `close_game` | 关闭游戏 | `tasks/CloseGame.json` | `game_control` | `false` | 否 | `MaaPetit_CloseGame` | `CloseGame_Mode` |
-| `coastal_patrol_test` | 海岸巡逻跑图测试（不钓鱼） | `tasks/Fishing.json` | `developer` | `false` | 是 | `MaaPetit_CoastalPatrolTest` | 无 |
-| `inspect_daily_ui` | 一键采图与 OCR 校准导出 | `tasks/Fishing.json` | `developer` | `false` | 是 | `MaaPetit_InspectUI` | `Inspect_Tag` |
-| `auto_recovery` | 自动复位 | `tasks/AutoRecovery.json` | `experimental` | `false` | 否 | `MaaPetit_AutoRecovery` | `AutoRecovery_UseStarCode` 默认关闭，开启后使用 `AutoRecovery_StarCode`（仅 Windows）；`AutoRecovery_CustomMovement` 开关，子选项 `AutoRecovery_Movements` 保存按顺序排列的移动步骤 |
-| `custom_movement` | 自定义移动 | `tasks/CustomMovement.json` | `experimental` | `false` | 否 | `MaaPetit_CustomMovement` | `CustomMovement_Movements` 保存按顺序排列的移动或等待步骤 |
-| `daily_routine` | 日常一条龙（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `MaaPetit_DailyRoutine` | `Daily_Modules`, `Daily_T1_Modules`, `Daily_T2_Modules`, `Daily_BuyStarAnchors`, `Daily_CropMarketMinRatio`, `Daily_StarExpressMaxOrders`, `Daily_ReturnHome`, `Daily_SkipCompletedToday`, `Daily_LittleCornerBrowseCount`, `Daily_DeleteReadMail`, `GameKey_Phone`, `GameKey_Map`, `GameKey_Backpack`, `GameKey_Interact` |
-| `crop_market_check` | 今日菜市查价与出货（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `MaaPetit_CropMarket` | `Daily_CropMarketMinRatio`, `GameKey_Map`, `GameKey_Interact` |
-| `galactic_bazaar_daily` | 星空街市每日交游（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `MaaPetit_GalacticBazaar` | `GameKey_Map`, `GameKey_Phone` |
+| `start_game` | 启动游戏 | `tasks/StartGame.json` | `game_control` | `true` | 否 | `ArrowPetit_StartGame` | `StartGameProgram`, `StartGameTimeout` |
+| `claim_mail` | 领取飞件箱 | `tasks/Routine.json` | `routine` | `true` | 否 | `ArrowPetit_ClaimMail` | `Mail_DeleteRead` |
+| `claim_events` | 活动中心签到与领奖 | `tasks/Routine.json` | `routine` | `true` | 否 | `ArrowPetit_ClaimEvents` | 无 |
+| `claim_footprints` | 领取络米足迹 | `tasks/Routine.json` | `routine` | `true` | 否 | `ArrowPetit_ClaimFootprints` | 无 |
+| `claim_encyclopedia` | 领取万象收藏 | `tasks/Routine.json` | `routine` | `true` | 否 | `ArrowPetit_ClaimEncyclopedia` | 无 |
+| `claim_bazaar_daily` | 星空街市 · 每日交游领奖 | `tasks/Routine.json` | `routine` | `false` | 否 | `ArrowPetit_ClaimBazaarDaily` | 无 |
+| `auto_navigate` | 自动寻路（前往星空街市 / 找友邻） | `tasks/Routine.json` | `routine` | `false` | 否 | `ArrowPetit_AutoNavigate` | `Nav_Mode`, `Nav_CustomNpc` |
+| `redeem_codes` | 兑换码兑换 | `tasks/Routine.json` | `routine` | `false` | 否 | `ArrowPetit_RedeemCodes` | `Redeem_UseBuiltin`, `Redeem_Codes` |
+| `fishing_coastal` | 海岸巡逻自动钓鱼 | `tasks/Fishing.json` | `periodic` | `false` | 否 | `ArrowPetit_CoastalFishing` | `CoastalFishing_MaxCatches`, `CoastalFishing_CustomStop`, `CoastalFishing_AutoRecover`, `CoastalFishing_TargetQuality`, `CoastalFishing_AutoEat`, `CoastalFishing_RecordHarvest` |
+| `fishing_bazaar_bridge` | 星空街市绕桥自动钓鱼 | `tasks/Fishing.json` | `periodic` | `false` | 否 | `ArrowPetit_BazaarBridgeFishing` | `BazaarFishing_MaxCatches`, `BazaarFishing_AvoidCompetition`, `BazaarFishing_AutoEat`, `BazaarFishing_RecordHarvest` |
+| `auto_cook` | 自动做菜 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `ArrowPetit_AutoCook` | `AutoCook_Scope`（选 `selected` 时显示 `AutoCook_MaxRounds`，选 `plan` 时显示 `AutoCook_Plan`、`AutoCook_MaxStars`、`AutoCook_Reserve`）, `AutoCook_MaxQuality`, `AutoCook_MaxBatch`, `AutoCook_StopWhenFull`, `AutoCook_MiracleFeastScreenshot` |
+| `value_cook` | 性价比做饭 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `ArrowPetit_ValueCook` | `ValueCook_Least`, `ValueCook_Portions`, `ValueCook_Fruit`, `ValueCook_Vegetable`, `ValueCook_Fish`, `ValueCook_Flower`, `ValueCook_MaxQuality`, `ValueCook_MaxStars`, `ValueCook_Keep`, `ValueCook_Preview` |
+| `shop_bulk_buy` | 商店批量购买食材 | `tasks/Cooking.json` | `periodic` | `false` | 否 | `ArrowPetit_ShopBulkBuy` | `ShopBuy_Items`, `ShopBuy_Loops`, `ShopBuy_CustomLoops` |
+| `close_game` | 关闭游戏 | `tasks/CloseGame.json` | `game_control` | `false` | 否 | `ArrowPetit_CloseGame` | `CloseGame_Mode` |
+| `coastal_patrol_test` | 海岸巡逻跑图测试（不钓鱼） | `tasks/Fishing.json` | `developer` | `false` | 是 | `ArrowPetit_CoastalPatrolTest` | 无 |
+| `inspect_daily_ui` | 一键采图与 OCR 校准导出 | `tasks/Fishing.json` | `developer` | `false` | 是 | `ArrowPetit_InspectUI` | `Inspect_Tag` |
+| `auto_recovery` | 自动复位 | `tasks/AutoRecovery.json` | `experimental` | `false` | 否 | `ArrowPetit_AutoRecovery` | `AutoRecovery_UseStarCode` 默认关闭，开启后使用 `AutoRecovery_StarCode`（仅 Windows）；`AutoRecovery_CustomMovement` 开关，子选项 `AutoRecovery_Movements` 保存按顺序排列的移动步骤 |
+| `custom_movement` | 自定义移动 | `tasks/CustomMovement.json` | `experimental` | `false` | 否 | `ArrowPetit_CustomMovement` | `CustomMovement_Movements` 保存按顺序排列的移动或等待步骤 |
+| `daily_routine` | 日常一条龙（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `ArrowPetit_DailyRoutine` | `Daily_Modules`, `Daily_T1_Modules`, `Daily_T2_Modules`, `Daily_BuyStarAnchors`, `Daily_CropMarketMinRatio`, `Daily_StarExpressMaxOrders`, `Daily_ReturnHome`, `Daily_SkipCompletedToday`, `Daily_LittleCornerBrowseCount`, `Daily_DeleteReadMail`, `GameKey_Phone`, `GameKey_Map`, `GameKey_Backpack`, `GameKey_Interact` |
+| `crop_market_check` | 今日菜市查价与出货（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `ArrowPetit_CropMarket` | `Daily_CropMarketMinRatio`, `GameKey_Map`, `GameKey_Interact` |
+| `galactic_bazaar_daily` | 星空街市每日交游（开发中占位） | `tasks/Daily.json` | `daily` | `false` | 是 | `ArrowPetit_GalacticBazaar` | `GameKey_Map`, `GameKey_Phone` |
 
 ## 内置预设全表
 
@@ -159,9 +159,9 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 
 ### 四种选项类型契约
 
-任务与全局设置共使用 `select`、`switch`、`checkbox`、`input` 四种选项类型（客户端与 MCP 校验器另兼容 `hotkey` 结构）。清单定义、MCP 简写传参与 `config/mxu-MaaPetit.json` 落盘格式的对应关系如下：
+任务与全局设置共使用 `select`、`switch`、`checkbox`、`input` 四种选项类型（客户端与 MCP 校验器另兼容 `hotkey` 结构）。清单定义、MCP 简写传参与 `config/mxu-ArrowPetit.json` 落盘格式的对应关系如下：
 
-| 类型 `type` | 清单定义关键字段 | `pipeline_override` 生效方式 | MCP 调用传参示例 | `mxu-MaaPetit.json` 存储形态 |
+| 类型 `type` | 清单定义关键字段 | `pipeline_override` 生效方式 | MCP 调用传参示例 | `mxu-ArrowPetit.json` 存储形态 |
 | --- | --- | --- | --- | --- |
 | `select` | `cases: [{name, label, description?, caution?, pipeline_override, option?}]`, `default_case: "<name>"` | 命中单个 `case.name` 后注入其 `pipeline_override`；若该 `case` 含嵌套 `option` 数组则激活子选项；选中的 `case` 有 `description` 时显示在下拉框下面，`caution: true` 时用红字，作为风险提示 | `"gold_priority"` | `{"type": "select", "caseName": "gold_priority"}` |
 | `switch` | `cases: [{name: "Yes", ...}, {name: "No", ...}]`, `default_case: "Yes" \| "No"` | 清单层面采用 `Yes` / `No` 二元 `cases` 声明各自的 `pipeline_override`；界面渲染为布尔开关 | `true` 或 `false` | `{"type": "switch", "value": true}`（运行时由客户端映射回 `"Yes"` / `"No"` 分支） |
@@ -170,7 +170,7 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 
 ### 全局选项与设置面板分组
 
-跨任务共享的选项通过顶层 `global_option` 声明，在 `config/mxu-MaaPetit.json` 中保存在根级 `globalOptionValues` 下。全局选项按 `setting` 分组。
+跨任务共享的选项通过顶层 `global_option` 声明，在 `config/mxu-ArrowPetit.json` 中保存在根级 `globalOptionValues` 下。全局选项按 `setting` 分组。
 
 | 设置组 `setting.name` | 中文名称 | 默认展开 | 包含的 `global_option` 键 |
 | --- | --- | --- | --- |
@@ -309,21 +309,21 @@ MaaPetit 在 `interface.json` 中声明 1 个 Windows 控制器与 2 个 Linux �
 
 | 名称 | 标签 | 分片 | 类型 | 入口 | 选项 |
 | --- | --- | --- | --- | --- | --- |
-| `start_game_macos` | 启动游戏 | `tasks/StartGame.json` | pretask | `MaaPetit_StartGame` | `StartGameProgram`, `StartGameTimeout` |
-| `npc_chat` | 自动找友邻聊天 | `tasks/Routine.json` | task | `MaaPetit_NpcChat` | `NpcChat_Target`, `NpcChat_CustomName`, `NpcChat_Rounds`, `NpcChat_CustomRounds`, `NpcChat_NavMode` |
-| `star_visit` | 星空码拜访 | `tasks/Routine.json` | task | `MaaPetit_StarVisit` | `StarVisit_Code` |
-| `fishing_inland_lake` | 鱼塘自动钓鱼 | `tasks/Fishing.json` | task | `MaaPetit_InlandLakeFishing` | `InlandLakeFishing_MaxCatches`, `InlandLakeFishing_CustomStop`, `InlandLakeFishing_IntervalNotify`, `SharedFishing_NoCatchNotify`, `InlandLakeFishing_NoCatchStop`, `InlandLakeFishing_TargetQuality`, `InlandLakeFishing_PatrolStrategy`, `InlandLakeFishing_CastStrategy`, `InlandLakeFishing_LineModel`, `InlandLakeFishing_RouteEndMode`, `InlandLakeFishing_EnableSprint`, `InlandLakeFishing_SunHours`, `InlandLakeFishing_AutoEat`, `InlandLakeFishing_RecordHarvest`, `InlandLakeFishing_AutoRadiantScreenshot`, `InlandLakeFishing_AutoClaimFootprints`, `InlandLakeFishing_KnockSound`, `InlandLakeFishing_AutoAcceptVisit` |
-| `pier_bypass_test` | 木码头往返绕行测试（不钓鱼） | `tasks/Fishing.json` | task | `MaaPetit_PierBypassTest` | `PierBypassTest_Mode`, `PierBypassTest_PostPassDistance` |
-| `glen_auto_select_daily_fish` | 格连自动勾选当日钓获鱼 | `tasks/GlenSell.json` | task | `MaaPetit_GlenAutoSelectDailyFish` | `GlenSell_QuotaMode`, `GlenSell_ExcludeUndonated`, `GlenSell_ExcludeRadiant`, `GlenSell_ReserveCount` |
-| `shop_item_scan` | 格连商店物品识别 | `tasks/ShopItemScan.json` | task | `MaaPetit_ShopItemScan` | `ShopItemScan_PublishIdentity` |
-| `recipe_explore` | 菜谱探索与配方提示 | `tasks/Cooking.json` | task | `MaaPetit_RecipeExplore` | `RecipeExplore_Mode`, `RecipeExplore_MaxQuality`, `RecipeExplore_Reserve`, `RecipeExplore_MaxRuns`, `RecipeExplore_ConfirmRare`, `RecipeExplore_Rescan` |
-| `tree_chopping` | 自动砍树 | `tasks/TreeChopping.json` | task | `MaaPetit_TreeChopping` | `TreeChopping_Route`, `TreeChopping_IntervalNotify` |
-| `tree_chopping_pickup` | 拾取砍树掉落物 | `tasks/TreeChopping.json` | task | `MaaPetit_TreeChoppingPickup` | — |
-| `island_map_init` | 岛屿地图初始化 / 重建（自动化扫图） | `tasks/Gathering.json` | task | `MaaPetit_IslandMapInit` | `MapSource`, `FlatMapDir`, `GameCacheRoot`, `IslandMap_PreserveOverrides`, `IslandMap_ExportDiagnostic` |
-| `island_map_update` | 岛屿地图更新（自动化增量扫图） | `tasks/Gathering.json` | task | `MaaPetit_IslandMapUpdate` | `IslandMap_ExportDiagnostic` |
-| `map_player_locate` | 大地图角色定位测试 | `tasks/Navigation.json` | task | `MaaPetit_MapPlayerLocate` | `MapLocate_TargetName`, `MapLocate_CloseOnFinish` |
-| `minimap_goto` | 小地图定点寻路测试 | `tasks/Navigation.json` | task | `MaaPetit_MinimapGoto` | — |
-| `coastal_route_test` | 自动巡海路线与朝海走线测试 | `tasks/Navigation.json` | task | `MaaPetit_CoastalRouteTest` | — |
+| `start_game_macos` | 启动游戏 | `tasks/StartGame.json` | pretask | `ArrowPetit_StartGame` | `StartGameProgram`, `StartGameTimeout` |
+| `npc_chat` | 自动找友邻聊天 | `tasks/Routine.json` | task | `ArrowPetit_NpcChat` | `NpcChat_Target`, `NpcChat_CustomName`, `NpcChat_Rounds`, `NpcChat_CustomRounds`, `NpcChat_NavMode` |
+| `star_visit` | 星空码拜访 | `tasks/Routine.json` | task | `ArrowPetit_StarVisit` | `StarVisit_Code` |
+| `fishing_inland_lake` | 鱼塘自动钓鱼 | `tasks/Fishing.json` | task | `ArrowPetit_InlandLakeFishing` | `InlandLakeFishing_MaxCatches`, `InlandLakeFishing_CustomStop`, `InlandLakeFishing_IntervalNotify`, `SharedFishing_NoCatchNotify`, `InlandLakeFishing_NoCatchStop`, `InlandLakeFishing_TargetQuality`, `InlandLakeFishing_PatrolStrategy`, `InlandLakeFishing_CastStrategy`, `InlandLakeFishing_LineModel`, `InlandLakeFishing_RouteEndMode`, `InlandLakeFishing_EnableSprint`, `InlandLakeFishing_SunHours`, `InlandLakeFishing_AutoEat`, `InlandLakeFishing_RecordHarvest`, `InlandLakeFishing_AutoRadiantScreenshot`, `InlandLakeFishing_AutoClaimFootprints`, `InlandLakeFishing_KnockSound`, `InlandLakeFishing_AutoAcceptVisit` |
+| `pier_bypass_test` | 木码头往返绕行测试（不钓鱼） | `tasks/Fishing.json` | task | `ArrowPetit_PierBypassTest` | `PierBypassTest_Mode`, `PierBypassTest_PostPassDistance` |
+| `glen_auto_select_daily_fish` | 格连自动勾选当日钓获鱼 | `tasks/GlenSell.json` | task | `ArrowPetit_GlenAutoSelectDailyFish` | `GlenSell_QuotaMode`, `GlenSell_ExcludeUndonated`, `GlenSell_ExcludeRadiant`, `GlenSell_ReserveCount` |
+| `shop_item_scan` | 格连商店物品识别 | `tasks/ShopItemScan.json` | task | `ArrowPetit_ShopItemScan` | `ShopItemScan_PublishIdentity` |
+| `recipe_explore` | 菜谱探索与配方提示 | `tasks/Cooking.json` | task | `ArrowPetit_RecipeExplore` | `RecipeExplore_Mode`, `RecipeExplore_MaxQuality`, `RecipeExplore_Reserve`, `RecipeExplore_MaxRuns`, `RecipeExplore_ConfirmRare`, `RecipeExplore_Rescan` |
+| `tree_chopping` | 自动砍树 | `tasks/TreeChopping.json` | task | `ArrowPetit_TreeChopping` | `TreeChopping_Route`, `TreeChopping_IntervalNotify` |
+| `tree_chopping_pickup` | 拾取砍树掉落物 | `tasks/TreeChopping.json` | task | `ArrowPetit_TreeChoppingPickup` | — |
+| `island_map_init` | 岛屿地图初始化 / 重建（自动化扫图） | `tasks/Gathering.json` | task | `ArrowPetit_IslandMapInit` | `MapSource`, `FlatMapDir`, `GameCacheRoot`, `IslandMap_PreserveOverrides`, `IslandMap_ExportDiagnostic` |
+| `island_map_update` | 岛屿地图更新（自动化增量扫图） | `tasks/Gathering.json` | task | `ArrowPetit_IslandMapUpdate` | `IslandMap_ExportDiagnostic` |
+| `map_player_locate` | 大地图角色定位测试 | `tasks/Navigation.json` | task | `ArrowPetit_MapPlayerLocate` | `MapLocate_TargetName`, `MapLocate_CloseOnFinish` |
+| `minimap_goto` | 小地图定点寻路测试 | `tasks/Navigation.json` | task | `ArrowPetit_MinimapGoto` | — |
+| `coastal_route_test` | 自动巡海路线与朝海走线测试 | `tasks/Navigation.json` | task | `ArrowPetit_CoastalRouteTest` | — |
 
 | 键 | 标签 | 类型 | 默认分支 | 分支或输入字段 |
 | --- | --- | --- | --- | --- |

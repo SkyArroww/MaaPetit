@@ -11,11 +11,11 @@ for _p in (str(ROOT), str(ROOT / "agent")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from maapetit.agent.navigation.flat_map import ChunkGrid, FlatMapBundle
-from maapetit.agent.navigation.game_cache import (
+from arrowpetit.agent.navigation.flat_map import ChunkGrid, FlatMapBundle
+from arrowpetit.agent.navigation.game_cache import (
     BtidLayerMask, NavGrid, WorldGrid,
 )
-from maapetit.agent.navigation.game_cache_map import (
+from arrowpetit.agent.navigation.game_cache_map import (
     attach_game_cache, build_cache_bundle, flat_cell_to_world, world_grid_meta,
 )
 
@@ -54,7 +54,7 @@ class TestGameCacheMap(unittest.TestCase):
                 grid=WorldGrid(width=192, height=144), layers={}, polygon_count=0, nav_coverage=0.0,
             ),
         )
-        with patch("maapetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
+        with patch("arrowpetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
             with self.assertRaises(ValueError):
                 attach_game_cache(bundle, "unused")
 
@@ -67,7 +67,7 @@ class TestGameCacheMap(unittest.TestCase):
             root=Path("C:/cache"), uid="1", scene=2, map_id=10000040, prefix="2_10000040",
             to_world_grid=lambda **_: world,
         )
-        with patch("maapetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
+        with patch("arrowpetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
             out, got_world, chosen = attach_game_cache(bundle, "unused")
         self.assertIs(out, bundle)
         self.assertIs(got_world, world)
@@ -94,7 +94,7 @@ class TestGameCacheMap(unittest.TestCase):
             root=Path("C:/cache"), uid="1", scene=2, map_id=10000040, prefix="2_10000040",
             to_world_grid=lambda **_: world,
         )
-        with patch("maapetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
+        with patch("arrowpetit.agent.navigation.game_cache_map.select_cache_set", return_value=fake_set):
             bundle, got_world, chosen = build_cache_bundle("unused", cell_px=16)
         self.assertIs(got_world, world)
         self.assertEqual(chosen.prefix, "2_10000040")

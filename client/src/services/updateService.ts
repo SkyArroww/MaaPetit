@@ -269,7 +269,7 @@ export async function checkUpdate(options: CheckUpdateOptions): Promise<UpdateIn
     return null;
   }
 
-  const { resourceId, currentVersion, channel = 'stable', userAgent = 'MaaPetit' } = options;
+  const { resourceId, currentVersion, channel = 'stable', userAgent = 'ArrowPetit' } = options;
 
   if (!resourceId) {
     log.warn('未配置 mirrorchyan_rid，跳过更新检查');
@@ -536,7 +536,7 @@ function getArchForDownload(arch: string): string {
 }
 
 /**
- * 构建直接下载链接候选（优先匹配 MaaPetit-v{version}-{os}-{arch}.{ext}，兼容旧格式）
+ * 构建直接下载链接候选（优先匹配 ArrowPetit-v{version}-{os}-{arch}.{ext}，兼容旧格式）
  */
 function buildDirectDownloadCandidates(
   owner: string,
@@ -940,8 +940,8 @@ async function checkGitHubUpdate(
     const hasUpdate = compareVersions(release.tag_name, currentVersion) > 0;
     const version = release.tag_name.replace(/^v/i, '');
     const baseVersion = currentVersion.replace(/^v/i, '');
-    const patch = hasUpdate && asset.name === `MaaPetit-v${version}-win-x86_64.zip`
-      ? release.assets.find((item) => item.name === `MaaPetit-v${version}-from-v${baseVersion}.patch.zip`
+    const patch = hasUpdate && asset.name === `ArrowPetit-v${version}-win-x86_64.zip`
+      ? release.assets.find((item) => item.name === `ArrowPetit-v${version}-from-v${baseVersion}.patch.zip`
         && (asset.size === 0 || (item.size > 0 && item.size < asset.size)))
       : undefined;
     const selected = patch || asset;
@@ -1095,7 +1095,7 @@ export async function getUpdateSavePath(filename?: string): Promise<string> {
 
 // changes.json 结构（增量包标识）
 interface ChangesJson {
-  maapetit_patch?: number;
+  arrowpetit_patch?: number;
   added: string[];
   deleted: string[];
   modified: string[];
@@ -1216,7 +1216,7 @@ async function installUpdatePackage(options: InstallUpdateOptions): Promise<Inst
       );
       onProgress?.('applying', 'incremental');
 
-      if (changesJson.maapetit_patch === 1) {
+      if (changesJson.arrowpetit_patch === 1) {
         await invoke('apply_project_patch', { extractDir, targetDir, newVersion });
       } else if (/\.patch\.zip$/i.test(zipPath)) {
         throw new Error('增量包缺少版本和文件校验信息');
@@ -1398,7 +1398,7 @@ export interface PendingUpdateInfo {
 }
 
 const RELEASE_DOWNLOAD_SECTION_RE =
-  /<!--\s*MAAPETIT-DOWNLOAD-TABLE:START\s*-->[\s\S]*?<!--\s*MAAPETIT-DOWNLOAD-TABLE:END\s*-->/g;
+  /<!--\s*ARROWPETIT-DOWNLOAD-TABLE:START\s*-->[\s\S]*?<!--\s*ARROWPETIT-DOWNLOAD-TABLE:END\s*-->/g;
 
 /**
  * 剥离 GitHub Release 顶部面向网页下载的平台徽章指引区块，

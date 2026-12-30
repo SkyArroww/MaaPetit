@@ -127,7 +127,7 @@ function createMemoryStorage(): Storage {
 }
 
 const TEST_INTERFACE: ProjectInterface = {
-  name: 'MaaPetit',
+  name: 'ArrowPetit',
   version: '0.2.2',
   controller: [{ name: 'win32_ctrl', type: 'Win32' }],
   resource: [{ name: 'default_res', path: 'resource' }],
@@ -221,8 +221,8 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
 
     useAppStore.setState({
       projectInterface: TEST_INTERFACE,
-      dataPath: 'D:/MaaPetit',
-      basePath: 'D:/MaaPetit',
+      dataPath: 'D:/ArrowPetit',
+      basePath: 'D:/ArrowPetit',
     });
   });
 
@@ -521,7 +521,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
     setTauriEnv(true);
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'ArrowPetit_CloseGame' }],
     } });
     const config = makeConfig();
     const flow = config.instances[0];
@@ -618,7 +618,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
   ])('migrates schedules using the active controller (spot=$spotOn, work=$workOn)', ({ savedSpot, spotOn, workOn, keep }) => {
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'ArrowPetit_CloseGame' }],
     } });
     const config = makeConfig();
     const flow = config.instances[0];
@@ -648,7 +648,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
     config.instances[0].schedulePolicies = [policy];
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'ArrowPetit_CloseGame' }],
     } });
     useAppStore.getState().importConfig(config);
     const migrated = useAppStore.getState().instances[0];

@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from maapetit.agent import cast_aim_mapping_diagnostic as diagnostic_mod
-from maapetit.agent import coastal_vision as cv_mod
-from maapetit.agent.cast_aim_mapping_diagnostic import MappingDiagnosticResult
+from arrowpetit.agent import cast_aim_mapping_diagnostic as diagnostic_mod
+from arrowpetit.agent import coastal_vision as cv_mod
+from arrowpetit.agent.cast_aim_mapping_diagnostic import MappingDiagnosticResult
 
 
 class CastAimRangeCalibrationTests(unittest.TestCase):

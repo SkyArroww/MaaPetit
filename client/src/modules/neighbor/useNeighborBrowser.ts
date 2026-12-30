@@ -14,7 +14,7 @@ export function useNeighborBrowser(
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<ProgressFilter>('all');
   const { owned, saveFailed, toggle, mark } = useHandbookProgress(
-    'maapetit-neighbor-met-v1',
+    'arrowpetit-neighbor-met-v1',
     neighborIds,
     open,
     (neighborId) => {

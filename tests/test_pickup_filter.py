@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from maapetit.agent.daily.exploration import (
+from arrowpetit.agent.daily.exploration import (
     DEFAULT_PICKUP_EXACT_LABELS,
     PICKUP_LABEL_HARVEST,
     PICKUP_LABEL_OPEN,
@@ -14,7 +14,7 @@ from maapetit.agent.daily.exploration import (
     PickupDetector,
     parse_pickup_keywords,
 )
-from maapetit.agent.daily.runtime import OCRHit
+from arrowpetit.agent.daily.runtime import OCRHit
 
 
 class _FakeRuntime:
@@ -185,7 +185,7 @@ class TestPickupFilter(unittest.TestCase):
         import json
         from pathlib import Path
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         assist = object.__new__(exp_mod.Exploration)
         assist.context = mock.Mock()
@@ -212,8 +212,8 @@ class TestPickupFilter(unittest.TestCase):
         self.assertEqual(tasks["option"]["AssistPickupAllowOpen"]["default_case"], "No")
         pickup_setting = next(s for s in tasks["setting"] if s["name"] == "pickup_assist")
         self.assertIn("AssistPickupAllowOpen", pickup_setting["option"])
-        self.assertIn("allow_open", pipeline["MaaPetit_Assist_PickupFilter"]["custom_action_param"])
-        self.assertFalse(pipeline["MaaPetit_Assist_PickupFilter"]["custom_action_param"]["allow_open"])
+        self.assertIn("allow_open", pipeline["ArrowPetit_Assist_PickupFilter"]["custom_action_param"])
+        self.assertFalse(pipeline["ArrowPetit_Assist_PickupFilter"]["custom_action_param"]["allow_open"])
 
 
 
@@ -233,9 +233,9 @@ class TestPickupModes(unittest.TestCase):
     ):
         import types
         from unittest import mock
-        from maapetit.agent.daily.exploration import Exploration
-        from maapetit.agent.game_keys import GameKeys
-        from maapetit.agent.navigation.controller import (
+        from arrowpetit.agent.daily.exploration import Exploration
+        from arrowpetit.agent.game_keys import GameKeys
+        from arrowpetit.agent.navigation.controller import (
             LinuxForegroundInput,
             Win32ForegroundInput,
         )
@@ -297,7 +297,7 @@ class TestPickupModes(unittest.TestCase):
 
     def test_pickup_mode_parsing_and_fallback(self) -> None:
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         for raw, expected in [
             (None, "tap"),
@@ -321,7 +321,7 @@ class TestPickupModes(unittest.TestCase):
 
     def test_trigger_pickup_hold_mode_presses_and_releases(self) -> None:
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         assist, adapter, events, now, _, _ = self._make_assist("hold")
         f_code = assist.game_keys.get("interact").code
@@ -335,7 +335,7 @@ class TestPickupModes(unittest.TestCase):
 
     def test_hold_binding_releases_on_down_wait_error_and_up_failures(self) -> None:
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         # 1) post_key_down().wait() raises -> finally still releases via release_key and clears held
         assist, adapter, events, now, _, _ = self._make_assist(
@@ -379,7 +379,7 @@ class TestPickupModes(unittest.TestCase):
 
     def test_hold_binding_aborts_on_focus_loss_without_refocus_and_on_stop(self) -> None:
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         # Focus loss during hold: abort early, skip post_key_up (no Seize refocus), use force_key_up
         assist, adapter, events, now, fg_state, _ = self._make_assist("hold")
@@ -418,8 +418,8 @@ class TestPickupModes(unittest.TestCase):
 
     def test_trigger_pickup_step_forward_timing_and_modifier_guard(self) -> None:
         from unittest import mock
-        from maapetit.agent import mouse_guard
-        from maapetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent import mouse_guard
+        from arrowpetit.agent.daily import exploration as exp_mod
 
         assist, adapter, events, now, _, _ = self._make_assist("step_forward")
         f_code = assist.game_keys.get("interact").code
@@ -478,8 +478,8 @@ class TestPickupModes(unittest.TestCase):
 
     def test_hold_binding_linux_release_failure_retries_keeps_held_and_raises(self) -> None:
         from unittest import mock
-        from maapetit.agent.daily import exploration as exp_mod
-        from maapetit.agent.navigation.controller import NavigationError
+        from arrowpetit.agent.daily import exploration as exp_mod
+        from arrowpetit.agent.navigation.controller import NavigationError
 
         # 1) Linux post_key_up returns succeeded=False -> retries once, keeps key in held, raises
         assist, adapter, events, now, _, _ = self._make_assist("hold", up_ok=False, linux=True)

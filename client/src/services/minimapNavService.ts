@@ -22,7 +22,7 @@ import { maaService } from './maaService';
 import { dailyWindowReserved, reserveDailyWindow } from './explorationService';
 import { stopInstanceTasks, type RunCleanup } from './taskStopService';
 
-export const MINIMAP_NAV_INSTANCE_ID = 'maapetit-minimap-nav';
+export const MINIMAP_NAV_INSTANCE_ID = 'arrowpetit-minimap-nav';
 const INSTANCE_ID = MINIMAP_NAV_INSTANCE_ID;
 
 type AllStatesSnapshot = Awaited<ReturnType<typeof maaService.getAllStates>>;
@@ -48,7 +48,7 @@ function hasOtherRunningBackendInstance(backend: AllStatesSnapshot): boolean {
 function isAnotherTaskStarting(): boolean {
   return (
     typeof document !== 'undefined'
-    && document.documentElement?.dataset?.maapetitStarting === 'yes'
+    && document.documentElement?.dataset?.arrowpetitStarting === 'yes'
   );
 }
 
@@ -183,7 +183,7 @@ async function runMinimapNav(signal: AbortSignal): Promise<void> {
       maaVersion: latest.maaVersion,
       translations: latest.interfaceTranslations[getInterfaceLangKey(latest.language)],
     });
-    latest.registerEntryTaskName('MaaPetit_MinimapGoto', '小地图定点寻路测试');
+    latest.registerEntryTaskName('ArrowPetit_MinimapGoto', '小地图定点寻路测试');
     const baseOverrides = generateTaskPipelineOverride(
       task,
       pi,
@@ -195,7 +195,7 @@ async function runMinimapNav(signal: AbortSignal): Promise<void> {
       INSTANCE_ID,
       [
         {
-          entry: 'MaaPetit_MinimapGoto',
+          entry: 'ArrowPetit_MinimapGoto',
           task_name: 'minimap_goto',
           selected_task_id: INSTANCE_ID,
           pipeline_override: baseOverrides,

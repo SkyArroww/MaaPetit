@@ -12,10 +12,10 @@ for p in (str(ROOT), str(ROOT / "agent")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import maapetit.agent.navigation as navigation
-from maapetit.agent.navigation import models
-from maapetit.agent.navigation.map_panorama import ISLAND_2D_CONFIG, IslandPanoramaCache
-from maapetit.agent.navigation.map_session import is_map_overlay_frame
+import arrowpetit.agent.navigation as navigation
+from arrowpetit.agent.navigation import models
+from arrowpetit.agent.navigation.map_panorama import ISLAND_2D_CONFIG, IslandPanoramaCache
+from arrowpetit.agent.navigation.map_session import is_map_overlay_frame
 
 
 class NavigationBaseTests(unittest.TestCase):
@@ -77,7 +77,7 @@ class NavigationBaseTests(unittest.TestCase):
         self.assertFalse(is_map_overlay_frame(np.zeros((0, 0, 3), dtype=np.uint8)))
 
     def test_beacon_nav_reexports_map_layout_constants(self) -> None:
-        from maapetit.agent.navigation import beacon_nav, map_session
+        from arrowpetit.agent.navigation import beacon_nav, map_session
         for name in (
             "MAP_CLOSE_PT",
             "MAP_HEADER_ROI",

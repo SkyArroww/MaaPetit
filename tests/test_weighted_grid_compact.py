@@ -17,8 +17,8 @@ for p in (str(ROOT), str(ROOT / "agent")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from maapetit.agent.navigation.map_objects import BuildingObject
-from maapetit.agent.navigation.weighted_grid import (
+from arrowpetit.agent.navigation.map_objects import BuildingObject
+from arrowpetit.agent.navigation.weighted_grid import (
     TERRAIN_BUILDING,
     WeightedTraversableGrid,
     build_weighted_grid_from_panorama,

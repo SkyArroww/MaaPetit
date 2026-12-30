@@ -52,7 +52,7 @@
           "name": "tap",
           "label": "$option.AssistPickupMode.case.tap",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "mode": "tap"
               }
@@ -63,7 +63,7 @@
           "name": "hold",
           "label": "$option.AssistPickupMode.case.hold",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "mode": "hold"
               }
@@ -74,7 +74,7 @@
           "name": "step_forward",
           "label": "$option.AssistPickupMode.case.step_forward",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "mode": "step_forward"
               }
@@ -85,7 +85,7 @@
           "name": "walk_hold",
           "label": "$option.AssistPickupMode.case.walk_hold",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "mode": "walk_hold"
               }
@@ -117,7 +117,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_Assist_PickupFilter": {
+        "ArrowPetit_Assist_PickupFilter": {
           "custom_action_param": {
             "walk_advance_s": "{walk_advance_s}",
             "walk_hold_s": "{walk_hold_s}"
@@ -135,7 +135,7 @@
           "name": "Yes",
           "label": "$option.common.on_recommended",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_pick": true
               }
@@ -146,7 +146,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_pick": false
               }
@@ -165,7 +165,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_harvest": true
               }
@@ -176,7 +176,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_harvest": false
               }
@@ -195,7 +195,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_snowball": true
               }
@@ -206,7 +206,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_snowball": false
               }
@@ -225,7 +225,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_open": true
               }
@@ -236,7 +236,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_PickupFilter": {
+            "ArrowPetit_Assist_PickupFilter": {
               "custom_action_param": {
                 "allow_open": false
               }
@@ -257,7 +257,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_Assist_PickupFilter": {
+        "ArrowPetit_Assist_PickupFilter": {
           "custom_action_param": {
             "blacklist": "{keywords}"
           }
@@ -276,7 +276,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_Assist_PickupFilter": {
+        "ArrowPetit_Assist_PickupFilter": {
           "custom_action_param": {
             "whitelist": "{keywords}"
           }
@@ -293,7 +293,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Dialogue": {
+            "ArrowPetit_Assist_Dialogue": {
               "custom_action_param": {
                 "value": true
               }
@@ -304,7 +304,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Dialogue": {
+            "ArrowPetit_Assist_Dialogue": {
               "custom_action_param": {
                 "value": false
               }
@@ -323,7 +323,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Pickup": {
+            "ArrowPetit_Assist_Pickup": {
               "custom_action_param": {
                 "value": true
               }
@@ -334,7 +334,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Pickup": {
+            "ArrowPetit_Assist_Pickup": {
               "custom_action_param": {
                 "value": false
               }
@@ -353,7 +353,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Fishing": {
+            "ArrowPetit_Assist_Fishing": {
               "custom_action_param": {
                 "value": true
               }
@@ -364,7 +364,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Fishing": {
+            "ArrowPetit_Assist_Fishing": {
               "custom_action_param": {
                 "value": false
               }
@@ -383,7 +383,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoEat": {
+            "ArrowPetit_Assist_AutoEat": {
               "custom_action_param": {
                 "value": true
               }
@@ -394,7 +394,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoEat": {
+            "ArrowPetit_Assist_AutoEat": {
               "custom_action_param": {
                 "value": false
               }
@@ -413,7 +413,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoJump": {
+            "ArrowPetit_Assist_AutoJump": {
               "custom_action_param": {
                 "value": true
               }
@@ -424,7 +424,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoJump": {
+            "ArrowPetit_Assist_AutoJump": {
               "custom_action_param": {
                 "value": false
               }
@@ -443,7 +443,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoSprint": {
+            "ArrowPetit_Assist_AutoSprint": {
               "custom_action_param": {
                 "value": true
               }
@@ -454,7 +454,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoSprint": {
+            "ArrowPetit_Assist_AutoSprint": {
               "custom_action_param": {
                 "value": false
               }
@@ -473,7 +473,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoWater": {
+            "ArrowPetit_Assist_AutoWater": {
               "custom_action_param": {
                 "value": true
               }
@@ -484,7 +484,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoWater": {
+            "ArrowPetit_Assist_AutoWater": {
               "custom_action_param": {
                 "value": false
               }
@@ -516,7 +516,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_Assist_AutoWaterConfig": {
+        "ArrowPetit_Assist_AutoWaterConfig": {
           "custom_action_param": {
             "walk_s": "{walk_s}",
             "water_s": "{water_s}"
@@ -534,7 +534,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoChop": {
+            "ArrowPetit_Assist_AutoChop": {
               "custom_action_param": {
                 "value": true
               }
@@ -545,7 +545,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoChop": {
+            "ArrowPetit_Assist_AutoChop": {
               "custom_action_param": {
                 "value": false
               }
@@ -593,7 +593,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_Assist_AutoChopConfig": {
+        "ArrowPetit_Assist_AutoChopConfig": {
           "custom_action_param": {
             "chop_hold_s": "{chop_hold_s}",
             "pickup_hold_s": "{pickup_hold_s}",
@@ -613,7 +613,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoCatch": {
+            "ArrowPetit_Assist_AutoCatch": {
               "custom_action_param": {
                 "value": true
               }
@@ -624,7 +624,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoCatch": {
+            "ArrowPetit_Assist_AutoCatch": {
               "custom_action_param": {
                 "value": false
               }
@@ -643,7 +643,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoBug": {
+            "ArrowPetit_Assist_AutoBug": {
               "custom_action_param": {
                 "value": true
               }
@@ -654,7 +654,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_AutoBug": {
+            "ArrowPetit_Assist_AutoBug": {
               "custom_action_param": {
                 "value": false
               }
@@ -673,7 +673,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_HarvestStats": {
+            "ArrowPetit_Assist_HarvestStats": {
               "custom_action_param": {
                 "value": true
               }
@@ -684,7 +684,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_HarvestStats": {
+            "ArrowPetit_Assist_HarvestStats": {
               "custom_action_param": {
                 "value": false
               }
@@ -703,7 +703,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Rhythm": {
+            "ArrowPetit_Assist_Rhythm": {
               "custom_action_param": {
                 "value": true
               }
@@ -714,7 +714,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Rhythm": {
+            "ArrowPetit_Assist_Rhythm": {
               "custom_action_param": {
                 "value": false
               }
@@ -733,7 +733,7 @@
           "name": "Yes",
           "label": "$option.common.on_recommended",
           "pipeline_override": {
-            "MaaPetit_Assist_Rhythm_Audio": {
+            "ArrowPetit_Assist_Rhythm_Audio": {
               "custom_action_param": {
                 "value": true
               }
@@ -744,7 +744,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Rhythm_Audio": {
+            "ArrowPetit_Assist_Rhythm_Audio": {
               "custom_action_param": {
                 "value": false
               }
@@ -763,7 +763,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Cooking": {
+            "ArrowPetit_Assist_Cooking": {
               "custom_action_param": {
                 "value": true
               }
@@ -774,7 +774,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Cooking": {
+            "ArrowPetit_Assist_Cooking": {
               "custom_action_param": {
                 "value": false
               }
@@ -793,7 +793,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Crafting": {
+            "ArrowPetit_Assist_Crafting": {
               "custom_action_param": {
                 "value": true
               }
@@ -804,7 +804,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Crafting": {
+            "ArrowPetit_Assist_Crafting": {
               "custom_action_param": {
                 "value": false
               }
@@ -823,7 +823,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_FertilizerReminder": {
+            "ArrowPetit_Assist_FertilizerReminder": {
               "custom_action_param": {
                 "value": true
               }
@@ -834,7 +834,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_FertilizerReminder": {
+            "ArrowPetit_Assist_FertilizerReminder": {
               "custom_action_param": {
                 "value": false
               }
@@ -853,7 +853,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Footprints": {
+            "ArrowPetit_Assist_Footprints": {
               "custom_action_param": {
                 "value": true
               }
@@ -864,7 +864,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Footprints": {
+            "ArrowPetit_Assist_Footprints": {
               "custom_action_param": {
                 "value": false
               }
@@ -883,7 +883,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_Assist_Encyclopedia": {
+            "ArrowPetit_Assist_Encyclopedia": {
               "custom_action_param": {
                 "value": true
               }
@@ -894,7 +894,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_Assist_Encyclopedia": {
+            "ArrowPetit_Assist_Encyclopedia": {
               "custom_action_param": {
                 "value": false
               }

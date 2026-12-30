@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 import pytest
 
-from maapetit.agent.navigation import (
+from arrowpetit.agent.navigation import (
     AxisIntersectionCalibrator,
     CoordinateMapper,
     ElevationProvider,
@@ -36,22 +36,22 @@ from maapetit.agent.navigation import (
     solve_intersection_cell,
     unregister_position_calibrator,
 )
-from maapetit.agent.navigation.game_cache import WorldGrid
-from maapetit.agent.navigation.map_player_locator import (
+from arrowpetit.agent.navigation.game_cache import WorldGrid
+from arrowpetit.agent.navigation.map_player_locator import (
     MapOrangeArrowInfo,
     MapPlayerDetection,
     MapPlayerLocateState,
     locate_map_player,
 )
-from maapetit.agent.navigation.minimap_bridge import _serialize_pose
-from maapetit.agent.navigation.pose_fusion import PoseEstimator2D, reprobe_player_on_map
-from maapetit.agent.navigation.terrain_cost import (
+from arrowpetit.agent.navigation.minimap_bridge import _serialize_pose
+from arrowpetit.agent.navigation.pose_fusion import PoseEstimator2D, reprobe_player_on_map
+from arrowpetit.agent.navigation.terrain_cost import (
     SEA_HEIGHT_M,
     TERRAIN_CLIFF_1,
     TERRAIN_FLAT,
     TERRAIN_WATER_DEEP,
 )
-from maapetit.agent.navigation.jump_edges import LEVEL_M
+from arrowpetit.agent.navigation.jump_edges import LEVEL_M
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,7 +75,7 @@ def test_runtime_option_pipeline_and_i18n_and_mode_resolution() -> None:
 
     pipeline = json.loads((ROOT / "resource" / "pipeline" / "runtime_options.json").read_text(encoding="utf-8"))
     node = pipeline[POSITION_CALIBRATION_NODE]
-    assert node["custom_action"] == "maapetit.feature_settings"
+    assert node["custom_action"] == "arrowpetit.feature_settings"
     assert node["custom_action_param"]["mode"] == "image_recognition"
 
     for locale in ("zh_cn.json", "en_us.json"):
@@ -84,7 +84,7 @@ def test_runtime_option_pipeline_and_i18n_and_mode_resolution() -> None:
             key = f"option.{POSITION_CALIBRATION_OPTION}.{suffix}"
             assert dic.get(key), f"missing {key} in {locale}"
 
-    # 优先级测试：explicit > context > mxu-MaaPetit.json > default
+    # 优先级测试：explicit > context > mxu-ArrowPetit.json > default
     class _FakeCtx:
         def __init__(self, mode: str) -> None:
             self._mode = mode
@@ -98,7 +98,7 @@ def test_runtime_option_pipeline_and_i18n_and_mode_resolution() -> None:
         fake_root = Path(tmp)
         assert resolve_position_calibration_mode(root=fake_root) == "image_recognition"
 
-        cfg_path = fake_root / "config" / "mxu-MaaPetit.json"
+        cfg_path = fake_root / "config" / "mxu-ArrowPetit.json"
         cfg_path.parent.mkdir(parents=True, exist_ok=True)
         cfg_path.write_text(
             json.dumps({
@@ -502,7 +502,7 @@ def test_query_player_position_routing_and_custom_registry() -> None:
         assert get_position_calibrator("custom_test_algo") is not None
         with tempfile.TemporaryDirectory() as tmp:
             fake_root = Path(tmp)
-            cfg_path = fake_root / "config" / "mxu-MaaPetit.json"
+            cfg_path = fake_root / "config" / "mxu-ArrowPetit.json"
             cfg_path.parent.mkdir(parents=True, exist_ok=True)
             cfg_path.write_text(
                 json.dumps({"globalOptionValues": {POSITION_CALIBRATION_OPTION: {"type": "select", "caseName": "custom_test_algo"}}}),
@@ -597,7 +597,7 @@ def test_foot_pos_pose_estimator_minimap_bridge_and_mcp_tools() -> None:
             yaw_deg=45.0, yaw_known=True, calibration_mode="axis_intersection",
             grid_cell=(106, 75), world_grid_xy=(426, 202),
         )
-        with mock.patch("maapetit.agent.navigation.positioning.query_player_position", return_value=dummy_pos) as qmock:
+        with mock.patch("arrowpetit.agent.navigation.positioning.query_player_position", return_value=dummy_pos) as qmock:
             got = svc.query_position(mock.Mock(), mode="axis_intersection")
             assert got is not None
             assert got.xyz == (6.0, 3.0, 0.8)
@@ -607,7 +607,7 @@ def test_foot_pos_pose_estimator_minimap_bridge_and_mcp_tools() -> None:
 
 
 def test_drag_content_normalizes_1080p_and_settings_nested_global_option() -> None:
-    from maapetit.agent.navigation.axis_intersection_calibrator import _drag_content
+    from arrowpetit.agent.navigation.axis_intersection_calibrator import _drag_content
 
     calls: list[tuple[int, int, int, int]] = []
 
@@ -627,7 +627,7 @@ def test_drag_content_normalizes_1080p_and_settings_nested_global_option() -> No
 
     with tempfile.TemporaryDirectory() as tmp:
         fake_root = Path(tmp)
-        cfg_path = fake_root / "config" / "mxu-MaaPetit.json"
+        cfg_path = fake_root / "config" / "mxu-ArrowPetit.json"
         cfg_path.parent.mkdir(parents=True, exist_ok=True)
         cfg_path.write_text(
             json.dumps({
@@ -660,7 +660,7 @@ def test_axis_intersection_returns_none_when_edge_not_reached() -> None:
     assert cal_short.calibrate(rt_v, coord_mapper=mapper, edge_pair="top_left", ensure_map_open=False, close_on_finish=False) is None
 
     # 2) 垂直轴触边但水平轴未触边：同样必须返回 None 交由上层回退。
-    from maapetit.agent.navigation.axis_intersection_calibrator import AxisSlideResult, ChunkFrameMeasurement
+    from arrowpetit.agent.navigation.axis_intersection_calibrator import AxisSlideResult, ChunkFrameMeasurement
     rt_h = _VirtualMapRuntime(
         world_img,
         player_world_px=(64.0 * cell_px, 48.0 * cell_px),
@@ -679,7 +679,7 @@ def test_axis_intersection_returns_none_when_edge_not_reached() -> None:
     )
     cal_h = AxisIntersectionCalibrator(settle_s=0.0, max_edge_steps=5)
     with mock.patch(
-        "maapetit.agent.navigation.axis_intersection_calibrator.slide_to_map_edge",
+        "arrowpetit.agent.navigation.axis_intersection_calibrator.slide_to_map_edge",
         side_effect=[v_ok, h_fail],
     ):
         assert cal_h.calibrate(rt_h, coord_mapper=mapper, edge_pair="top_left", ensure_map_open=False, close_on_finish=False) is None
@@ -687,10 +687,10 @@ def test_axis_intersection_returns_none_when_edge_not_reached() -> None:
 
 def test_reprobe_and_calibrators_propagate_task_stopped() -> None:
     from types import SimpleNamespace
-    from maapetit.agent.navigation.map_panorama import IslandPanoramaCache
-    from maapetit.agent.navigation.pose_fusion import reprobe_player_on_map
-    from maapetit.agent.navigation.positioning import ImageRecognitionCalibrator
-    from maapetit.agent.task_control import TaskStopped
+    from arrowpetit.agent.navigation.map_panorama import IslandPanoramaCache
+    from arrowpetit.agent.navigation.pose_fusion import reprobe_player_on_map
+    from arrowpetit.agent.navigation.positioning import ImageRecognitionCalibrator
+    from arrowpetit.agent.task_control import TaskStopped
 
     class _StopCalibrator:
         mode = "stop_probe_test"
@@ -712,8 +712,8 @@ def test_reprobe_and_calibrators_propagate_task_stopped() -> None:
 
     # 校验校准器 finally 中的 close_map_safe 若抛出 TaskStopped 也不会被吞掉。
     rt_close = SimpleNamespace(stopped=False, log=lambda *_a, **_kw: None)
-    with mock.patch("maapetit.agent.navigation.positioning.locate_player_on_map_closed_loop") as loc_m, \
-         mock.patch("maapetit.agent.navigation.positioning.close_map_safe", side_effect=TaskStopped("stop_on_close")):
+    with mock.patch("arrowpetit.agent.navigation.positioning.locate_player_on_map_closed_loop") as loc_m, \
+         mock.patch("arrowpetit.agent.navigation.positioning.close_map_safe", side_effect=TaskStopped("stop_on_close")):
         loc_m.return_value = SimpleNamespace(
             succeeded=False,
             final_state=SimpleNamespace(value="not_found"),
@@ -730,7 +730,7 @@ def test_reprobe_and_calibrators_propagate_task_stopped() -> None:
 
 
 def test_dump_debug_tiles_masks_uid(tmp_path: Path) -> None:
-    from maapetit.agent.action.island_map import _dump_debug_tiles
+    from arrowpetit.agent.action.island_map import _dump_debug_tiles
 
     full_frame = np.full((720, 1280, 3), (200, 210, 220), dtype=np.uint8)
     out_dir = _dump_debug_tiles(tmp_path / "debug_tiles", [full_frame])

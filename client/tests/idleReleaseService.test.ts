@@ -47,7 +47,7 @@ const ID = 'tab-1';
 const initialState = useAppStore.getState();
 
 const TEST_INTERFACE = {
-  name: 'MaaPetit',
+  name: 'ArrowPetit',
   version: '0.2.6',
   controller: [{ name: 'win32_ctrl', type: 'Win32' }],
   resource: [{ name: 'default_res', path: 'resource' }],

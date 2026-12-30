@@ -1,13 +1,13 @@
 # Developer Overview
 
-MaaPetit is a desktop assistant for Petit Planet with Windows x64 and experimental Linux x86_64 support. It uses Tauri 2 (Rust + React 19), MaaFramework 5.14.2, and an embedded Python 3.12.10 Agent. Every external dependency, native DLL, Python wheel, and OCR model is pinned by version and SHA-256 so local and CI builds produce identical runtime layouts.
+ArrowPetit is a desktop assistant for Petit Planet with Windows x64 and experimental Linux x86_64 support. It uses Tauri 2 (Rust + React 19), MaaFramework 5.14.2, and an embedded Python 3.12.10 Agent. Every external dependency, native DLL, Python wheel, and OCR model is pinned by version and SHA-256 so local and CI builds produce identical runtime layouts.
 
 ## Repository Layout
 
 ```text
-MaaPetit/
-├── src/maapetit/           # Python 3.12 package: agent/ (actions, vision, nav, ONNX), mcp/, paths.py
-├── ai/                     # Setup skill (skills/maapetit-setup/) & deprecated mcp_server.py shim
+ArrowPetit/
+├── src/arrowpetit/           # Python 3.12 package: agent/ (actions, vision, nav, ONNX), mcp/, paths.py
+├── ai/                     # Setup skill (skills/arrowpetit-setup/) & deprecated mcp_server.py shim
 ├── build/                  # runtime.lock.json, resource-models.lock.json, update-mirrors.json
 ├── client/
 │   ├── src/                # React 19 + TypeScript + Zustand UI and offline workbenches
@@ -43,11 +43,11 @@ MaaPetit/
 ## Reading Path
 
 1. [Architecture](architecture.md): Understand how the React frontend, Tauri Rust host, HDR WGC FP16 capture proxy, MaaFramework Tasker, Python Agent, local web server, and telemetry boundaries fit together.
-2. [Build & Packaging](build.md): Set up a Windows x64 build machine, run `scripts/build.ps1` actions, and hot-sync a compiled `MaaPetit.exe` locally.
+2. [Build & Packaging](build.md): Set up a Windows x64 build machine, run `scripts/build.ps1` actions, and hot-sync a compiled `ArrowPetit.exe` locally.
 3. [Custom Agent Guide](custom-agent.md): Add a new task, register `@agent_action` or `@agent_recognition` classes, handle `720p` coordinates and cooperative focus pauses, reuse `agent/navigation/`, and run CPU ONNX inference via `ort_ctypes`.
 4. [Game Audio Capture](game-audio.md): Let a task listen to the game with the shared `GameAudioCapture` (process or system loopback), read 20 ms blocks, and understand what their timestamps mean.
 5. [Cooking Framework](cooking-framework.md): The shared structure of the cooking features (account record, workbench, scanning and cooking on the Agent layered framework), what is implemented, and what is planned; read it before working on cooking code or on `agent/next/`.
-6. [Protocol Overview](../protocol/README.md): Look up exact keys in `interface.json`, `resource/pipeline/*.json`, and `src/maapetit/mcp/`.
+6. [Protocol Overview](../protocol/README.md): Look up exact keys in `interface.json`, `resource/pipeline/*.json`, and `src/arrowpetit/mcp/`.
 7. [Testing, CI & Release](testing-and-ci.md): Run `pytest` and `scripts/release.py check`, inspect GitHub Actions workflows, and review incremental patch generation and mirror speed-testing.
 8. [Contributing & PR Guide](contributing.md), [Permanent Non-Goals Statement](non-goals.md), and [Documentation Guidelines](documentation-guidelines.md): Check permanent project boundaries first, then follow branch scope rules, three-file client version sync, in-game verification requirements, and bilingual doc parity rules.
 9. Read [Notification Architecture](notification-architecture.md) before adding an event or channel. See [External Notification Delivery IPC v2](notification-delivery-ipc.md) for commands, segment results, and delivery history.

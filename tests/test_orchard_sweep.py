@@ -7,12 +7,12 @@ from unittest.mock import MagicMock
 import numpy as np
 import pytest
 
-import maapetit.agent.account_state as acct
-from maapetit.agent.action import tree_chopping_orchard as action
-from maapetit.agent.orchard import OrchardError, Point, Tree
-from maapetit.agent.orchard.map import OX, OY, RouteBlocked, Selection, cell, terrain
-from maapetit.agent.orchard.navigation import Route
-from maapetit.agent.task_control import FocusLost, TaskStopped
+import arrowpetit.agent.account_state as acct
+from arrowpetit.agent.action import tree_chopping_orchard as action
+from arrowpetit.agent.orchard import OrchardError, Point, Tree
+from arrowpetit.agent.orchard.map import OX, OY, RouteBlocked, Selection, cell, terrain
+from arrowpetit.agent.orchard.navigation import Route
+from arrowpetit.agent.task_control import FocusLost, TaskStopped
 from tests.test_orchard import config, fake_controller
 from tests.test_orchard_map import scene
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 import unittest
 
-from maapetit.agent.shop_title_vision import (
+from arrowpetit.agent.shop_title_vision import (
     find_title_center,
     recognize_shop_title,
     title_groups,

@@ -1,5 +1,5 @@
 [package]
-name = "maapetit-hdr"
+name = "arrowpetit-hdr"
 version.workspace = true
 edition = "2021"
 publish = false

@@ -98,7 +98,7 @@ import {
 function makeInterface(): ProjectInterface {
   return {
     interface_version: 2,
-    name: 'MaaPetit',
+    name: 'ArrowPetit',
     controller: [
       {
         name: 'petit_windows',
@@ -118,7 +118,7 @@ function makeInterface(): ProjectInterface {
           {
             name: 'ImageRecognition',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              ArrowPetit_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'image_recognition' },
               },
             },
@@ -126,7 +126,7 @@ function makeInterface(): ProjectInterface {
           {
             name: 'AxisIntersection',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              ArrowPetit_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'axis_intersection' },
               },
             },
@@ -134,7 +134,7 @@ function makeInterface(): ProjectInterface {
         ],
       },
     },
-    task: [{ name: 'minimap_goto', label: '小地图定点寻路测试', entry: 'MaaPetit_MinimapGoto' }],
+    task: [{ name: 'minimap_goto', label: '小地图定点寻路测试', entry: 'ArrowPetit_MinimapGoto' }],
   } as unknown as ProjectInterface;
 }
 
@@ -193,7 +193,7 @@ beforeEach(() => {
     maaInitialized: true,
     maaVersion: '5.0.0',
     language: 'zh-CN',
-    basePath: 'C:/MaaPetit',
+    basePath: 'C:/ArrowPetit',
     tcpCompatMode: false,
     hdrCaptureMode: 'off',
     hdrBrightness: 0,
@@ -265,7 +265,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
     expect(mocks.maa.startTasks).toHaveBeenCalledTimes(1);
     expect(mocks.maa.startTasks.mock.calls[0][0]).toBe(MINIMAP_NAV_INSTANCE_ID);
     expect(mocks.maa.startTasks.mock.calls[0][1][0]).toMatchObject({
-      entry: 'MaaPetit_MinimapGoto',
+      entry: 'ArrowPetit_MinimapGoto',
       task_name: 'minimap_goto',
       selected_task_id: MINIMAP_NAV_INSTANCE_ID,
     });
@@ -398,7 +398,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
   it('refuses to run without pausing Resident Assist when a non-assist backend flow is running alone', async () => {
     mocks.backendStates = {
       instances: {
-        'maapetit-star-visit': { isRunning: true },
+        'arrowpetit-star-visit': { isRunning: true },
       },
     };
 
@@ -510,7 +510,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
     expect(mocks.toastError).not.toHaveBeenCalled();
   });
 
-  it('aborts and releases reservation if a store instance or maapetitStarting becomes busy during reserveDailyWindow', async () => {
+  it('aborts and releases reservation if a store instance or arrowpetitStarting becomes busy during reserveDailyWindow', async () => {
     mocks.backendStates = {
       instances: {
         [EXPLORATION_INSTANCE_ID]: { isRunning: true },
@@ -543,7 +543,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
     expect(mocks.dailyReserved).toBe(false);
     expect(mocks.toastError).not.toHaveBeenCalled();
 
-    // Also test document.documentElement.dataset.maapetitStarting === 'yes'
+    // Also test document.documentElement.dataset.arrowpetitStarting === 'yes'
     vi.clearAllMocks();
     useAppStore.setState({
       instances: [
@@ -557,7 +557,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
       ],
     });
     vi.stubGlobal('document', {
-      documentElement: { dataset: { maapetitStarting: 'yes' } },
+      documentElement: { dataset: { arrowpetitStarting: 'yes' } },
     });
     mocks.reserveDailyWindow.mockImplementation(defaultReserveBehavior());
 

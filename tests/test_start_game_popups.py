@@ -7,13 +7,13 @@ from unittest.mock import Mock, patch
 import numpy as np
 import pytest
 
-from maapetit.agent import network_recovery as nr_mod
-from maapetit.agent import ui_overlays as ov_mod
-from maapetit.agent.action import start_game as sg_mod
-from maapetit.agent.daily.runtime import OCRHit
-from maapetit.agent.network_recovery import NetworkOk
-from maapetit.agent.ui_overlays import REWARD_BLANK_POINT
-from maapetit.agent.zh_text import zh_text_matches
+from arrowpetit.agent import network_recovery as nr_mod
+from arrowpetit.agent import ui_overlays as ov_mod
+from arrowpetit.agent.action import start_game as sg_mod
+from arrowpetit.agent.daily.runtime import OCRHit
+from arrowpetit.agent.network_recovery import NetworkOk
+from arrowpetit.agent.ui_overlays import REWARD_BLANK_POINT
+from arrowpetit.agent.zh_text import zh_text_matches
 
 
 def _box_inside(inner: tuple[int, int, int, int], outer: tuple[int, int, int, int]) -> bool:
@@ -133,7 +133,7 @@ def _run_start_game_action(rt: _StartGameStageRuntime, *, timeout: int = 40):
     ):
         ok = sg_mod.StartGameAction().run(
             fake_ctx,
-            SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param=f'{{"timeout": {timeout}}}'),
+            SimpleNamespace(node_name="ArrowPetit_StartGame", custom_action_param=f'{{"timeout": {timeout}}}'),
         )
     return ok, fake_tasker
 

@@ -51,7 +51,7 @@
           "name": "Pause",
           "label": "$option.FocusLostBehavior.case.Pause",
           "pipeline_override": {
-            "MaaPetit_FocusLost": {
+            "ArrowPetit_FocusLost": {
               "custom_action_param": {
                 "mode": "pause"
               }
@@ -62,7 +62,7 @@
           "name": "Return",
           "label": "$option.FocusLostBehavior.case.Return",
           "pipeline_override": {
-            "MaaPetit_FocusLost": {
+            "ArrowPetit_FocusLost": {
               "custom_action_param": {
                 "mode": "return"
               }
@@ -73,7 +73,7 @@
           "name": "Background",
           "label": "$option.FocusLostBehavior.case.Background",
           "pipeline_override": {
-            "MaaPetit_FocusLost": {
+            "ArrowPetit_FocusLost": {
               "custom_action_param": {
                 "mode": "background"
               }
@@ -141,7 +141,7 @@
           "name": "Windowed16x9",
           "label": "$option.GameDisplayProfile.case.Windowed16x9",
           "pipeline_override": {
-            "MaaPetit_DisplayProfile": {
+            "ArrowPetit_DisplayProfile": {
               "custom_action_param": {
                 "profile": "Windowed16x9"
               }
@@ -152,7 +152,7 @@
           "name": "Fullscreen16x10",
           "label": "$option.GameDisplayProfile.case.Fullscreen16x10",
           "pipeline_override": {
-            "MaaPetit_DisplayProfile": {
+            "ArrowPetit_DisplayProfile": {
               "custom_action_param": {
                 "profile": "Fullscreen16x10"
               }
@@ -163,7 +163,7 @@
           "name": "Ultrawide",
           "label": "$option.GameDisplayProfile.case.Ultrawide",
           "pipeline_override": {
-            "MaaPetit_DisplayProfile": {
+            "ArrowPetit_DisplayProfile": {
               "custom_action_param": {
                 "profile": "Ultrawide"
               }
@@ -182,7 +182,7 @@
           "name": "Instant",
           "label": "$option.MouseMotionSpeed.case.Instant",
           "pipeline_override": {
-            "MaaPetit_MouseMotion": {
+            "ArrowPetit_MouseMotion": {
               "custom_action_param": {
                 "speed": "instant"
               }
@@ -193,7 +193,7 @@
           "name": "Brisk",
           "label": "$option.MouseMotionSpeed.case.Brisk",
           "pipeline_override": {
-            "MaaPetit_MouseMotion": {
+            "ArrowPetit_MouseMotion": {
               "custom_action_param": {
                 "speed": "brisk"
               }
@@ -204,7 +204,7 @@
           "name": "Natural",
           "label": "$option.MouseMotionSpeed.case.Natural",
           "pipeline_override": {
-            "MaaPetit_MouseMotion": {
+            "ArrowPetit_MouseMotion": {
               "custom_action_param": {
                 "speed": "natural"
               }
@@ -215,7 +215,7 @@
           "name": "Relaxed",
           "label": "$option.MouseMotionSpeed.case.Relaxed",
           "pipeline_override": {
-            "MaaPetit_MouseMotion": {
+            "ArrowPetit_MouseMotion": {
               "custom_action_param": {
                 "speed": "relaxed"
               }
@@ -235,14 +235,14 @@
           "label": "$option.common.on",
           "option": ["DirectMLDevice"],
           "pipeline_override": {
-            "MaaPetit_DirectMLAcceleration": { "custom_action_param": { "enabled": true } }
+            "ArrowPetit_DirectMLAcceleration": { "custom_action_param": { "enabled": true } }
           }
         },
         {
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_DirectMLAcceleration": { "custom_action_param": { "enabled": false } }
+            "ArrowPetit_DirectMLAcceleration": { "custom_action_param": { "enabled": false } }
           }
         }
       ]
@@ -255,7 +255,7 @@
         { "name": "device", "default": "auto", "pipeline_type": "string" }
       ],
       "pipeline_override": {
-        "MaaPetit_DirectMLAcceleration": { "custom_action_param": { "device": "{device}" } }
+        "ArrowPetit_DirectMLAcceleration": { "custom_action_param": { "device": "{device}" } }
       }
     },
     "NetworkReconnect": {
@@ -271,7 +271,7 @@
             "NetworkReconnectLimits"
           ],
           "pipeline_override": {
-            "MaaPetit_NetworkReconnect": {
+            "ArrowPetit_NetworkReconnect": {
               "custom_action_param": {
                 "enabled": true
               }
@@ -282,7 +282,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NetworkReconnect": {
+            "ArrowPetit_NetworkReconnect": {
               "custom_action_param": {
                 "enabled": false
               }
@@ -318,7 +318,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NetworkReconnect": {
+        "ArrowPetit_NetworkReconnect": {
           "custom_action_param": {
             "max_retries": "{max_retries}",
             "max_wait_seconds": "{max_wait_seconds}"
@@ -336,7 +336,7 @@
           "name": "ImageRecognition",
           "label": "$option.PlayerPositionCalibration.case.ImageRecognition",
           "pipeline_override": {
-            "MaaPetit_PlayerPositionCalibration": {
+            "ArrowPetit_PlayerPositionCalibration": {
               "custom_action_param": {
                 "mode": "image_recognition"
               }
@@ -347,7 +347,7 @@
           "name": "AxisIntersection",
           "label": "$option.PlayerPositionCalibration.case.AxisIntersection",
           "pipeline_override": {
-            "MaaPetit_PlayerPositionCalibration": {
+            "ArrowPetit_PlayerPositionCalibration": {
               "custom_action_param": {
                 "mode": "axis_intersection"
               }

@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const css = read('../src/maapetit.css');
+const css = read('../src/arrowpetit.css');
 const button = read('../src/components/ui/Button.tsx');
 const toolbar = read('../src/components/toolbar/StartStopButton.tsx');
 const workspace = read('../src/components/shell/DesktopMainWorkspace.tsx');

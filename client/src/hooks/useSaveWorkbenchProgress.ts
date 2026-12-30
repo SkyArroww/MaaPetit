@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const WORKBENCH_PROGRESS_RELOAD_EVENT = 'maapetit-workbench-progress-reloaded';
+export const WORKBENCH_PROGRESS_RELOAD_EVENT = 'arrowpetit-workbench-progress-reloaded';
 
 export function dispatchWorkbenchProgressReload(key: string): void {
   if (

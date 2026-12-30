@@ -8,7 +8,7 @@ import {
 
 /** 存在这台设备上、几个账号共用的几组 */
 const SHARED_GROUPS = ['creature', 'crop', 'flower', 'furniture', 'clothing'] as const;
-const KEPT_KEY = 'maapetit-album-kept-v1';
+const KEPT_KEY = 'arrowpetit-album-kept-v1';
 
 /** 开始扫描时存着的，都是 JSON：物品表要到读完才加载，那时再解析 */
 export interface MarksAtStart {

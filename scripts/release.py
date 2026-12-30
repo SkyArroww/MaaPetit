@@ -40,7 +40,7 @@ SOURCE_FILES = ("interface.json", ".gitignore", ".gitattributes", ".node-version
                 "README.md", "README.en.md", "CHANGELOG.md",
                 "THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSE.md")
 RUNTIME_DIRS = ("ai", "resource", "tasks", "options")
-UPGRADE_STASH_PREFIX = ".maapetit-upgrade-old"
+UPGRADE_STASH_PREFIX = ".arrowpetit-upgrade-old"
 FORBIDDEN_MANAGED_DIRS = USER_DATA_DIRS | {"dist"}
 GENERATED_DIRS = {"node_modules", "target", "dist", "__pycache__", ".git", "schemas", ".cloudflare", ".wrangler"}
 GENERATED_SUFFIXES = {".pyc", ".pyo", ".pdb"}
@@ -182,7 +182,7 @@ def download(artifact: dict[str, str]) -> Path:
     for attempt in range(3):
         try:
             print(f"Downloading {artifact['name']}", flush=True)
-            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "MaaPetit-build"})
+            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "ArrowPetit-build"})
             with urllib.request.urlopen(request, timeout=180) as response, temporary.open("wb") as out:
                 shutil.copyfileobj(response, out)
             if sha256(temporary) != artifact["sha256"]:
@@ -268,7 +268,7 @@ def install_locked_wheels(site_packages: Path, python_version: str, platform_tag
         raise FileNotFoundError("uv is required to install locked Python wheels; install uv from https://docs.astral.sh/uv/")
     site_packages.mkdir(parents=True, exist_ok=True)
     py_major_minor = ".".join(python_version.split(".")[:2])
-    with tempfile.TemporaryDirectory(prefix="maapetit-uv-export-") as temp:
+    with tempfile.TemporaryDirectory(prefix="arrowpetit-uv-export-") as temp:
         exported = Path(temp) / "requirements.lock"
         subprocess.run(
             [
@@ -396,7 +396,7 @@ print('Runtime verified: native imports, OCR and pipeline resource loading.')
     env["MAAFW_BINARY_PATH"] = str(output / "maafw")
     env["PYTHONUTF8"] = "1"
     checks = [check,
-              "import maapetit.agent.main, maapetit.mcp; "
+              "import arrowpetit.agent.main, arrowpetit.mcp; "
               "print('Agent imports and action/recognition registrations verified.')"]
     # Resource/client and agent/server bindings require separate native library contexts.
     for code in checks:
@@ -522,7 +522,7 @@ def collect_dependency_licenses(output: Path):
 CLIENT_EMBEDDED_INPUTS = (
     "build/update-mirrors.json",
     "resource/data/diagnostic_images.json",
-    "src/maapetit/agent/no_catch_minutes.json",
+    "src/arrowpetit/agent/no_catch_minutes.json",
 )
 
 
@@ -573,7 +573,7 @@ def validate_client_cache(cache_dir: Path) -> tuple[Path, Path]:
     exe_path = cache_dir / "mxu.exe"
     licenses_dir = cache_dir / "licenses/dependencies"
     meta_path = cache_dir / "meta.json"
-    for required in (exe_path, cache_dir / "maapetitd.exe", licenses_dir / "index.json", meta_path):
+    for required in (exe_path, cache_dir / "arrowpetitd.exe", licenses_dir / "index.json", meta_path):
         if not required.is_file():
             raise ValueError(f"Client cache missing {required.name}: {required}")
     meta = read_json(meta_path)
@@ -591,7 +591,7 @@ def save_client_cache(cache_dir: Path, executable: Path, licenses_dir: Path) -> 
         shutil.rmtree(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(executable, cache_dir / "mxu.exe")
-    shutil.copy2(executable.with_name("maapetitd.exe"), cache_dir / "maapetitd.exe")
+    shutil.copy2(executable.with_name("arrowpetitd.exe"), cache_dir / "arrowpetitd.exe")
     shutil.copytree(licenses_dir, cache_dir / "licenses/dependencies")
     meta = {
         "client_version": expected_client_version(),
@@ -601,7 +601,7 @@ def save_client_cache(cache_dir: Path, executable: Path, licenses_dir: Path) -> 
 
 
 def find_makensis() -> Path | None:
-    candidates = [os.environ.get("MAAPETIT_MAKENSIS"), shutil.which("makensis.exe"), shutil.which("makensis")]
+    candidates = [os.environ.get("ARROWPETIT_MAKENSIS"), shutil.which("makensis.exe"), shutil.which("makensis")]
     if nsisdir := os.environ.get("NSISDIR"):
         candidates.append(str(Path(nsisdir) / "makensis.exe"))
     candidates.extend([r"C:\Program Files (x86)\NSIS\makensis.exe", r"C:\Program Files\NSIS\makensis.exe"])
@@ -648,7 +648,7 @@ def resolve_installer_project(stage_dir: Path, project: str | None = None) -> st
         ord(c) < 32 or ord(c) == 127 or c in {'"', "'", "`", "\\"} for c in candidate
     ):
         raise ValueError(f"Invalid installer project name: {candidate!r}")
-    return candidate.strip() if isinstance(candidate, str) and candidate.strip() else "MaaPetit"
+    return candidate.strip() if isinstance(candidate, str) and candidate.strip() else "ArrowPetit"
 
 
 class InstallerIncludes(NamedTuple):
@@ -719,16 +719,16 @@ def build_installer(stage_dir: Path, version: str, output_exe: Path, *,
                     makensis_path: Path | None = None, project: str | None = None) -> Path:
     compiler = makensis_path or find_makensis()
     if compiler is None:
-        raise FileNotFoundError("NSIS 3 makensis.exe not found; set MAAPETIT_MAKENSIS or use --installer skip")
+        raise FileNotFoundError("NSIS 3 makensis.exe not found; set ARROWPETIT_MAKENSIS or use --installer skip")
     if not re_version(version):
         raise ValueError("Invalid installer version")
     stage_dir = stage_dir.resolve()
-    if not (stage_dir / "MaaPetit.exe").is_file():
-        raise ValueError("Installer input must contain MaaPetit.exe at its root")
+    if not (stage_dir / "ArrowPetit.exe").is_file():
+        raise ValueError("Installer input must contain ArrowPetit.exe at its root")
     app_project = resolve_installer_project(stage_dir, project)
     output_exe = output_exe.resolve()
     output_exe.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="maapetit-installer-") as temp:
+    with tempfile.TemporaryDirectory(prefix="arrowpetit-installer-") as temp:
         includes = write_installer_includes(stage_dir, Path(temp))
         command = [str(compiler), "/INPUTCHARSET", "UTF8", f"/DAPP_VERSION={version}",
                    f"/DAPP_PROJECT={nsis_string(app_project)}",
@@ -739,7 +739,7 @@ def build_installer(stage_dir: Path, version: str, output_exe: Path, *,
                    f"/DRESTORE_MANAGED_ENTRIES={includes.restore}",
                    f"/DAPP_ICON={ROOT / 'client/src-tauri/icons/icon.ico'}",
                    f"/DAPP_SIZE_KIB={includes.size_kib}",
-                   str(ROOT / "build/installer/maapetit.nsi")]
+                   str(ROOT / "build/installer/arrowpetit.nsi")]
         subprocess.run(command, cwd=ROOT, check=True)
     if not output_exe.is_file() or not output_exe.stat().st_size:
         raise ValueError("NSIS did not produce an installer")
@@ -752,7 +752,7 @@ def re_version(version: str) -> bool:
 
 
 def installer_from_input(input_path: Path, output: Path | None = None) -> Path:
-    with tempfile.TemporaryDirectory(prefix="maapetit-installer-input-") as temp:
+    with tempfile.TemporaryDirectory(prefix="arrowpetit-installer-input-") as temp:
         if input_path.is_dir():
             stage = input_path.resolve()
         elif zipfile.is_zipfile(input_path):
@@ -763,15 +763,80 @@ def installer_from_input(input_path: Path, output: Path | None = None) -> Path:
                     if relative.is_absolute() or ".." in relative.parts or any(":" in p for p in relative.parts):
                         raise ValueError("Unsafe installer ZIP path")
                     archive.extract(entry, stage)
-            if not (stage / "MaaPetit.exe").is_file():
-                roots = [p.parent for p in stage.glob("*/MaaPetit.exe")]
+            if not (stage / "ArrowPetit.exe").is_file():
+                roots = [p.parent for p in stage.glob("*/ArrowPetit.exe")]
                 if len(roots) != 1:
-                    raise ValueError("ZIP must contain one MaaPetit runtime")
+                    raise ValueError("ZIP must contain one ArrowPetit runtime")
                 stage = roots[0]
         else:
             raise ValueError("Installer --input must be a portable ZIP or runtime directory")
         version = read_json(stage / "interface.json")["version"]
-        return build_installer(stage, version, output or ROOT / "artifacts" / f"MaaPetit-v{version}-win-x86_64-setup.exe")
+        return build_installer(stage, version, output or ROOT / "artifacts" / f"ArrowPetit-v{version}-win-x86_64-setup.exe")
+
+
+def _authenticode_sign_windows(
+    targets: list[Path],
+    *,
+    export_cer: Path | None = None,
+    cert_thumbprint: str | None = None,
+) -> str | None:
+    """Optionally sign Windows PE binaries with a self-signed ArrowPetit Authenticode certificate."""
+    if platform.system() != "Windows":
+        return cert_thumbprint
+    if os.environ.get("ARROWPETIT_SELF_SIGN_AUTHENTICODE", "").strip().lower() not in {"1", "true", "yes"}:
+        return cert_thumbprint
+    existing = [t for t in targets if t.is_file()]
+    if not existing:
+        return cert_thumbprint
+    shell = shutil.which("pwsh") or shutil.which("powershell")
+    if not shell:
+        raise RuntimeError("PowerShell is required for ARROWPETIT_SELF_SIGN_AUTHENTICODE")
+    ps_script = r"""
+$ErrorActionPreference = 'Stop'
+$thumb = $env:AP_SIGN_THUMB
+$cerOut = $env:AP_SIGN_CER
+$files = ($env:AP_SIGN_FILES -split "`n") | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
+if ($thumb) {
+    $cert = Get-Item -LiteralPath "Cert:\CurrentUser\My\$thumb"
+} else {
+    $cert = New-SelfSignedCertificate -Type CodeSigningCert `
+        -Subject 'CN=ArrowPetit, O=ArrowPetit' `
+        -FriendlyName 'ArrowPetit Code Signing' `
+        -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 `
+        -NotAfter (Get-Date).AddYears(5) `
+        -CertStoreLocation 'Cert:\CurrentUser\My'
+}
+if ($cerOut) {
+    $dir = Split-Path -Parent $cerOut
+    if ($dir) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    Export-Certificate -Cert $cert -FilePath $cerOut -Force | Out-Null
+}
+foreach ($f in $files) {
+    $sig = Set-AuthenticodeSignature -FilePath $f -Certificate $cert -HashAlgorithm SHA256
+    if ($null -eq $sig.SignerCertificate -or $sig.Status -in @('NotSigned', 'HashMismatch', 'NotSupportedFileFormat')) {
+        throw "Authenticode signing failed for ${f}: $($sig.Status) - $($sig.StatusMessage)"
+    }
+}
+Write-Output $cert.Thumbprint
+"""
+    env = os.environ.copy()
+    env["AP_SIGN_THUMB"] = cert_thumbprint or ""
+    env["AP_SIGN_CER"] = str(export_cer.resolve()) if export_cer else ""
+    env["AP_SIGN_FILES"] = "\n".join(str(t.resolve()) for t in existing)
+    proc = subprocess.run(
+        [shell, "-NoProfile", "-NonInteractive", "-Command", ps_script],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip()
+        raise RuntimeError(f"Authenticode signing failed (exit {proc.returncode}): {detail}")
+    thumb = proc.stdout.strip().splitlines()[-1].strip() if proc.stdout.strip() else cert_thumbprint
+    print(f"Authenticode-signed {len(existing)} Windows executable(s) with CN=ArrowPetit ({thumb}).", flush=True)
+    return thumb
 
 
 def package(executable: Path, *, client_cache: Path | None = None, save_cache: Path | None = None,
@@ -793,8 +858,8 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
     stage = ROOT / ".build/staging" / uuid.uuid4().hex
     try:
         stage = prepare(stage, verify=False)
-        shutil.copy2(executable, stage / "MaaPetit.exe")
-        shutil.copy2(executable.with_name("maapetitd.exe"), stage / "maapetitd.exe")
+        shutil.copy2(executable, stage / "ArrowPetit.exe")
+        shutil.copy2(executable.with_name("arrowpetitd.exe"), stage / "arrowpetitd.exe")
         if cached_licenses is not None:
             shutil.copytree(cached_licenses, stage / "licenses/dependencies", dirs_exist_ok=True)
             print(f"Reused verified prebuilt desktop client cache: {client_cache}", flush=True)
@@ -803,6 +868,11 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
             if save_cache is not None:
                 save_client_cache(save_cache, executable, stage / "licenses/dependencies")
                 print(f"Saved prebuilt desktop client cache: {save_cache}", flush=True)
+        out = ROOT / "artifacts"
+        sign_thumb = _authenticode_sign_windows(
+            [stage / "ArrowPetit.exe", stage / "arrowpetitd.exe"],
+            export_cer=out / "ArrowPetit-CodeSigning.cer",
+        )
         manifest_path, _ = gim.generate_and_sign(
             stage,
             platform="windows-x86_64",
@@ -817,20 +887,21 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
             manifest_path,
             (p.relative_to(stage_resolved).as_posix() for p in release_files),
         )
-        out = ROOT / "artifacts"
-        binary_zip = out / f"MaaPetit-v{version}-win-x86_64.zip"
-        source_zip = out / f"MaaPetit-v{version}-source.zip"
+        binary_zip = out / f"ArrowPetit-v{version}-win-x86_64.zip"
+        source_zip = out / f"ArrowPetit-v{version}-source.zip"
         write_zip(binary_zip, release_files, stage)
         write_zip(source_zip, files, ROOT)
         packages = [binary_zip, source_zip]
-        installer_exe = out / f"MaaPetit-v{version}-win-x86_64-setup.exe"
+        installer_exe = out / f"ArrowPetit-v{version}-win-x86_64-setup.exe"
         if compiler is not None:
-            packages.append(build_installer(stage, version, installer_exe, makensis_path=compiler))
+            built_installer = build_installer(stage, version, installer_exe, makensis_path=compiler)
+            _authenticode_sign_windows([built_installer], cert_thumbprint=sign_thumb)
+            packages.append(built_installer)
         else:
             print("Installer skipped (--installer skip or NSIS unavailable); portable and source archives are unchanged.", flush=True)
             # Do not accidentally upload a stale installer from a prior package run.
             installer_exe.unlink(missing_ok=True)
-        checksum_path = out / f"MaaPetit-v{version}-SHA256SUMS.txt"
+        checksum_path = out / f"ArrowPetit-v{version}-SHA256SUMS.txt"
         checksum_path.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in packages), encoding="utf-8")
         print(f"Release package: {binary_zip}\nCorresponding source: {source_zip}\nChecksums: {checksum_path}", flush=True)
     finally:

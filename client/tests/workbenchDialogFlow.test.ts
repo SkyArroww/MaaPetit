@@ -160,7 +160,7 @@ describe('quick assist workbench dialog stack', () => {
     const targetMark = buttons().find((entry) => entry.getAttribute('aria-pressed') !== null);
     expect(targetMark?.getAttribute('aria-pressed')).toBe('false');
     await click(targetMark!);
-    expect(JSON.parse(storage.get('maapetit-neighbor-met-v1') ?? '[]')).toContain(neighborFlow.target.id);
+    expect(JSON.parse(storage.get('arrowpetit-neighbor-met-v1') ?? '[]')).toContain(neighborFlow.target.id);
 
     await click(workbenchBackButton());
     expect(workbenchBackButton()).toBeDefined();
@@ -170,7 +170,7 @@ describe('quick assist workbench dialog stack', () => {
     const sourceMark = buttons().find((entry) => entry.getAttribute('aria-pressed') !== null);
     expect(sourceMark?.getAttribute('aria-pressed')).toBe('false');
     await click(sourceMark!);
-    const saved = JSON.parse(storage.get('maapetit-neighbor-met-v1') ?? '[]') as string[];
+    const saved = JSON.parse(storage.get('arrowpetit-neighbor-met-v1') ?? '[]') as string[];
     expect(saved).toEqual(expect.arrayContaining([neighborFlow.target.id, neighborFlow.source.id]));
     expect(launcher.isConnected).toBe(true);
   });

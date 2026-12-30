@@ -11,13 +11,13 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 
-from maapetit.agent.cuisine_catalog import Recipe, Slot
-from maapetit.agent.cuisine_record import mark_unlocked, read_record, record_path
-from maapetit.agent.next.l1 import Command, Observation, Sent, TextHit
-from maapetit.agent.game_view import panel_x
-from maapetit.agent.next.l2.cooking_cards import recipe_key
-from maapetit.agent.next.l2.cooking_catalog import DishAtlas, DishGuess
-from maapetit.agent.next.l2.cooking_free import (
+from arrowpetit.agent.cuisine_catalog import Recipe, Slot
+from arrowpetit.agent.cuisine_record import mark_unlocked, read_record, record_path
+from arrowpetit.agent.next.l1 import Command, Observation, Sent, TextHit
+from arrowpetit.agent.game_view import panel_x
+from arrowpetit.agent.next.l2.cooking_cards import recipe_key
+from arrowpetit.agent.next.l2.cooking_catalog import DishAtlas, DishGuess
+from arrowpetit.agent.next.l2.cooking_free import (
     REWARD_DISH_CENTER,
     TOOL_TOGGLE,
     FreeCookingVision,
@@ -26,8 +26,8 @@ from maapetit.agent.next.l2.cooking_free import (
     remove_point,
     tool_menu,
 )
-from maapetit.agent.next.l2.cooking_picker import ListCell, SlotIcon
-from maapetit.agent.next.l3 import (
+from arrowpetit.agent.next.l2.cooking_picker import ListCell, SlotIcon
+from arrowpetit.agent.next.l3 import (
     CookRun,
     FreeCookMacros,
     FreeCookResult,
@@ -40,10 +40,10 @@ from maapetit.agent.next.l3 import (
     SlotChoice,
     Stack,
 )
-from maapetit.agent.next.l4.cooking_auto_cook import PlanEntry, Recipes, Settings, parse_plan, run_plan
-from maapetit.agent.next.l4.cooking_free_cook import NO_PICTURES, NOT_EXPLORED, FreeCooker
-from maapetit.agent.next.l4.cooking_unlock import NOT_EXPLORABLE, NOT_LISTED, UnlockData, Unlocker, slot_ranks
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.next.l4.cooking_auto_cook import PlanEntry, Recipes, Settings, parse_plan, run_plan
+from arrowpetit.agent.next.l4.cooking_free_cook import NO_PICTURES, NOT_EXPLORED, FreeCooker
+from arrowpetit.agent.next.l4.cooking_unlock import NOT_EXPLORABLE, NOT_LISTED, UnlockData, Unlocker, slot_ranks
+from arrowpetit.agent.task_control import TaskStopped
 
 ROOT = Path(__file__).resolve().parents[1]
 RARITY = ("normal", "blue", "purple", "gold")
@@ -689,7 +689,7 @@ class UnlockDataTest(unittest.TestCase):
 
     def test_the_data_come_from_the_catalog(self):
         """Tool, slot quality, labels and candidates are the catalog's; nothing reads the recipe file again."""
-        from maapetit.agent.cuisine_catalog import parse_catalog
+        from arrowpetit.agent.cuisine_catalog import parse_catalog
 
         def material(mid, name):
             return {"id": mid, "name": name, "category": "x", "quality": 0, "sellPrices": [1], "cookingTags": []}
@@ -709,13 +709,13 @@ class UnlockDataTest(unittest.TestCase):
                          ("", "pot", [("鱼", ("鲑鱼",)), ("菇", ("香菇",))]))
         self.assertEqual([rival.name for rival in dish.rivals], ["鱼粥"])  # same tool, a higher tier
         self.assertIn("紫色", data.dish("鱼粥", lambda name: 0, 1)[1])
-        source = (ROOT / "src/maapetit/agent/next/l4/cooking_unlock.py").read_text(encoding="utf-8")
+        source = (ROOT / "src/arrowpetit/agent/next/l4/cooking_unlock.py").read_text(encoding="utf-8")
         self.assertNotIn("cuisine_recipes.json", source)
         self.assertNotIn("import json", source)
 
     def test_swapped_slot_dishes_accept_normal_melon_and_wheat_in_slot_three(self):
         """甜瓜珍色花茶与珍蔬麦饮第 2 格为紫色槽、第 3 格为普通槽，不能误要求紫色甜瓜/小麦。"""
-        from maapetit.agent.next.l3.cooking_free import Stack, plan_units
+        from arrowpetit.agent.next.l3.cooking_free import Stack, plan_units
 
         data = UnlockData.load()
         recipes = Recipes.load()
@@ -1030,7 +1030,7 @@ class UnlockInventoryTest(unittest.TestCase):
                       {"甲": [["香菇", "杏鲍菇"], ["鲑鱼"]], "乙": [["香菇", "苹果"], ["小麦"]]})
 
     def setUp(self):
-        from maapetit.agent.cuisine_record import replace_inventory
+        from arrowpetit.agent.cuisine_record import replace_inventory
 
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
@@ -1041,8 +1041,8 @@ class UnlockInventoryTest(unittest.TestCase):
         return read_record(self.KEY, self.root)["inventory"]["items"]
 
     def make_env(self, statuses, free_result, shown=("香菇", "小麦")):
-        from maapetit.agent.next.l3 import SlotShown
-        from maapetit.agent.next.l4.cooking_auto_cook import Account
+        from arrowpetit.agent.next.l3 import SlotShown
+        from arrowpetit.agent.next.l4.cooking_auto_cook import Account
 
         catalog = FakeCatalog({"甲", "乙"})
         stove = FakeStove(catalog, statuses)
@@ -1058,7 +1058,7 @@ class UnlockInventoryTest(unittest.TestCase):
         used = (Stack(0, 0, "香菇"), Stack(0, 0, "香菇"), Stack(0, 2, "鲑鱼"))
         unlocker, catalog, stove, account, recorded = self.make_env(
             {"甲": ["unlearned"]}, FreeCookResult("unlocked", used=used))
-        with patch("maapetit.agent.cuisine_record._root", lambda root=None: self.root):
+        with patch("arrowpetit.agent.cuisine_record._root", lambda root=None: self.root):
             run_plan(catalog, stove, lambda *args: None, Settings(0, "blue", True, False, None, True),
                      [PlanEntry("甲", 0, unlock=True)], self.RECIPES, unlocker=unlocker, account=account)
         self.assertEqual(recorded, ["甲"])
@@ -1072,12 +1072,12 @@ class UnlockInventoryTest(unittest.TestCase):
         unclear = FreeCookResult("unclear", "回到了烹饪界面，但没有看到解锁这道菜的提示", used)
         for final_status, expected_recorded, items in (("cookable", ["甲"], spent), ("unlearned", [], self.INITIAL)):
             with self.subTest(final_status=final_status):
-                from maapetit.agent.cuisine_record import replace_inventory
+                from arrowpetit.agent.cuisine_record import replace_inventory
 
                 replace_inventory(self.KEY, self.INITIAL, root=self.root)
                 unlocker, catalog, stove, account, recorded = self.make_env(
                     {"甲": ["unlearned", final_status]}, unclear)
-                with patch("maapetit.agent.cuisine_record._root", lambda root=None: self.root):
+                with patch("arrowpetit.agent.cuisine_record._root", lambda root=None: self.root):
                     run_plan(catalog, stove, lambda *args: None, Settings(0, "blue", True, False, None, True),
                              [PlanEntry("甲", 0, unlock=True)], self.RECIPES, unlocker=unlocker, account=account)
                 self.assertEqual(recorded, expected_recorded)
@@ -1103,7 +1103,7 @@ class UnlockInventoryTest(unittest.TestCase):
         for statuses, free_result in cases:
             with self.subTest(statuses=statuses, outcome=free_result.outcome):
                 unlocker, catalog, stove, account, _ = self.make_env(statuses, free_result)
-                with patch("maapetit.agent.cuisine_record._root", lambda root=None: self.root):
+                with patch("arrowpetit.agent.cuisine_record._root", lambda root=None: self.root):
                     run_plan(catalog, stove, lambda *args: None, Settings(0, "blue", True, False, None, True),
                              [PlanEntry("甲", 0, unlock=True)], self.RECIPES, unlocker=unlocker, account=account)
                 self.assertEqual(self.items(), self.INITIAL)
@@ -1113,7 +1113,7 @@ class UnlockInventoryTest(unittest.TestCase):
         unlocker, catalog, stove, account, _ = self.make_env(
             {"甲": ["unlearned"], "乙": ["cookable"]}, FreeCookResult("unlocked", used=used))
         plan = [PlanEntry("甲", 0, unlock=True), PlanEntry("乙", 5)]
-        with patch("maapetit.agent.cuisine_record._root", lambda root=None: self.root):
+        with patch("arrowpetit.agent.cuisine_record._root", lambda root=None: self.root):
             run_plan(catalog, stove, lambda *args: None, Settings(0, "blue", True, False, None, True),
                      plan, self.RECIPES, unlocker=unlocker, keep={"苹果": Reserve(total=5)}, account=account)
         # 香菇 started at 3, unlocking 甲 spent 1, so 乙 is capped at 2 portions to keep the 苹果 reserve safe.
@@ -1170,7 +1170,7 @@ class MarkUnlockedTest(unittest.TestCase):
             self.assertEqual(record["collected_recipes"]["items"], ["乙", "甲"])
 
     def test_a_free_cooking_dish_goes_only_into_a_kept_collection(self):
-        from maapetit.agent.cuisine_record import mark_collected
+        from arrowpetit.agent.cuisine_record import mark_collected
 
         with tempfile.TemporaryDirectory() as folder:
             root, key = Path(folder), "CN:123456789"

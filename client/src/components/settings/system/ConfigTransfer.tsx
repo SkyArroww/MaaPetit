@@ -104,7 +104,7 @@ export function ConfigTransfer() {
     const data = JSON.stringify(await snapshot(null), null, 2);
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-    link.download = 'MaaPetit.json';
+    link.download = 'ArrowPetit.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }

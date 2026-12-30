@@ -8,7 +8,7 @@ export interface ShoppingItem {
 }
 
 // Keep the old key so saved products become shopping list entries with quantity one.
-const STORAGE_KEY = 'maapetit.aggregator.favorites';
+const STORAGE_KEY = 'arrowpetit.aggregator.favorites';
 export const MAX_SHOPPING_ITEMS = 500;
 
 const truncateCodePoints = (value: string, max: number) => Array.from(value).slice(0, max).join('');

@@ -101,7 +101,7 @@ export function createLivingCatalog(id: LivingCatalogId, data: LivingCatalogData
     kindName: (kind) => data.kinds[kind]?.name ?? kind,
     sets,
     materialName: (material) => data.materials?.[material] ?? material,
-    progressKey: `maapetit-${id}-owned-v1`,
+    progressKey: `arrowpetit-${id}-owned-v1`,
   };
 }
 

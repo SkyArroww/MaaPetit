@@ -347,13 +347,13 @@ fn live_two_monitors() {
     }
 }
 
-/// Opt in with MAAPETIT_TEST_DRAG=1. Drag the unlocked test window onto
-/// the secondary display. With MAAPETIT_TEST_HOTPLUG=1, disable and restore
+/// Opt in with ARROWPETIT_TEST_DRAG=1. Drag the unlocked test window onto
+/// the secondary display. With ARROWPETIT_TEST_HOTPLUG=1, disable and restore
 /// that screen after release. This test never changes OS settings itself.
 #[test]
 #[ignore = "interactive drag on two extended displays"]
 fn desktop_drag_and_reconnect() {
-    if std::env::var_os("MAAPETIT_TEST_DRAG").is_none() {
+    if std::env::var_os("ARROWPETIT_TEST_DRAG").is_none() {
         return;
     }
     use super::super::{fishing::model::compute_fishing_anchor_position, work_area_for_point};
@@ -370,7 +370,7 @@ fn desktop_drag_and_reconnect() {
     let primary = work_area_for_point(0, 0);
     let mut point = ((primary.right - 760).max(0), 220);
     let mut host = Host::default();
-    let require_reconnect = std::env::var_os("MAAPETIT_TEST_HOTPLUG").is_some();
+    let require_reconnect = std::env::var_os("ARROWPETIT_TEST_HOTPLUG").is_some();
     let mut released = false;
     let mut detached = false;
     let mut done = false;
@@ -953,7 +953,7 @@ fn shimmer_stops_when_idle_full_compact_expanded_or_basic() {
 
 #[test]
 fn repositioning_clears_open_menu_selection_and_pending_actions() {
-    use maapetit_island::input::Action;
+    use arrowpetit_island::input::Action;
 
     let mut host = Host::default();
     let mut o = fixture("fish", "dark");

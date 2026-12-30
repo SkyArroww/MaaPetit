@@ -17,10 +17,10 @@ for p in (str(ROOT), str(ROOT / "agent")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from maapetit.agent.navigation.jump_edges import (  # noqa: E402
+from arrowpetit.agent.navigation.jump_edges import (  # noqa: E402
     JUMP_DOWN_MAX, JUMP_UP_MAX, WALK_STEP_TOL, HeightTerrain, build_grid_terrain, build_jump_edges,
 )
-from maapetit.agent.navigation.weighted_grid import (  # noqa: E402
+from arrowpetit.agent.navigation.weighted_grid import (  # noqa: E402
     TERRAIN_FLAT, WeightedTraversableGrid, weighted_astar_plan,
 )
 

@@ -1,11 +1,56 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 resolution-markers = [
     "sys_platform == 'darwin'",
     "platform_machine == 'aarch64' and sys_platform == 'linux'",
     "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
 ]
+
+[[package]]
+name = "arrowpetit"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "maaagentbinary" },
+    { name = "maafw" },
+    { name = "numpy" },
+    { name = "opencv-python" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "onnx" },
+    { name = "pillow" },
+    { name = "pytest" },
+    { name = "pytest-xdist" },
+    { name = "ty" },
+]
+models = [
+    { name = "onnx" },
+]
+release = [
+    { name = "pillow" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "maaagentbinary", specifier = "==1.0.1" },
+    { name = "maafw", specifier = "==5.14.2" },
+    { name = "numpy", specifier = "==1.26.4" },
+    { name = "opencv-python", specifier = "==4.10.0.84" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "onnx", specifier = ">=1.16.0,<2" },
+    { name = "pillow", specifier = ">=11.0.0" },
+    { name = "pytest", specifier = ">=8.0.0" },
+    { name = "pytest-xdist", specifier = ">=3.6.0" },
+    { name = "ty", specifier = ">=1.3.0" },
+]
+models = [{ name = "onnx", specifier = ">=1.16.0,<2" }]
+release = [{ name = "pillow", specifier = ">=11.0.0" }]
 
 [[package]]
 name = "colorama"
@@ -59,51 +104,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/1c/71/0b83a8c17a9f02b8fc476cbf8eca6c1690f563cd4c4b036f355700dff274/maafw-5.14.2-py3-none-win_amd64.whl", hash = "sha256:3688dcf544a59a8529ceaab60e2c0367974ae496fdaa7c4d620105a98f0edd44", size = 24897514, upload-time = "2026-09-29T06:21:40.579Z" },
     { url = "https://files.pythonhosted.org/packages/89/fc/c20f1aae5c629bdbfeafbe1c4f73f8c3e29a040ab37e02d1a89eb32f3478/maafw-5.14.2-py3-none-win_arm64.whl", hash = "sha256:c803cd89f25132c81891f1c254325ec5f71e0a5f23a1eb1301904444b355eb3b", size = 24048375, upload-time = "2026-09-29T06:21:43.15Z" },
 ]
-
-[[package]]
-name = "maapetit"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "maaagentbinary" },
-    { name = "maafw" },
-    { name = "numpy" },
-    { name = "opencv-python" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "onnx" },
-    { name = "pillow" },
-    { name = "pytest" },
-    { name = "pytest-xdist" },
-    { name = "ty" },
-]
-models = [
-    { name = "onnx" },
-]
-release = [
-    { name = "pillow" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "maaagentbinary", specifier = "==1.0.1" },
-    { name = "maafw", specifier = "==5.14.2" },
-    { name = "numpy", specifier = "==1.26.4" },
-    { name = "opencv-python", specifier = "==4.10.0.84" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "onnx", specifier = ">=1.16.0,<2" },
-    { name = "pillow", specifier = ">=11.0.0" },
-    { name = "pytest", specifier = ">=8.0.0" },
-    { name = "pytest-xdist", specifier = ">=3.6.0" },
-    { name = "ty", specifier = ">=1.3.0" },
-]
-models = [{ name = "onnx", specifier = ">=1.16.0,<2" }]
-release = [{ name = "pillow", specifier = ">=11.0.0" }]
 
 [[package]]
 name = "ml-dtypes"

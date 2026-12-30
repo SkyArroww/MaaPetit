@@ -1,5 +1,5 @@
 //! Rust subscriber for the isolated fishing replay. No Tauri window, JS or ledger writes.
-use maapetit_maa::{CoreEvent, EventBus, EventSink, HarvestSessionEvent, Replay};
+use arrowpetit_maa::{CoreEvent, EventBus, EventSink, HarvestSessionEvent, Replay};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 
@@ -183,7 +183,7 @@ impl Driver {
         }
     }
     fn refresh(&mut self, minimum: u64) -> Result<(), String> {
-        let doc = self.runtime.block_on(maapetit_account::get_fishing_stats_readonly(
+        let doc = self.runtime.block_on(arrowpetit_account::get_fishing_stats_readonly(
             "default".into(),
         ))
         .map_err(|_| "cannot read replay ledger")?;

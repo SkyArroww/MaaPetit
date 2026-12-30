@@ -1,0 +1,29 @@
+[package]
+name = "arrowpetit-app"
+version.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+arrowpetit-game-time.workspace = true
+arrowpetit-account.workspace = true
+arrowpetit-config.workspace = true
+arrowpetit-core.workspace = true
+arrowpetit-maa.workspace = true
+arrowpetit-platform.workspace = true
+arrowpetit-notification.workspace = true
+arrowpetit-storage.workspace = true
+chrono.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+futures-util.workspace = true
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+sys-locale = "0.3"
+tokio = { workspace = true, features = ["rt", "time", "macros", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tempfile = "3"
+axum.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

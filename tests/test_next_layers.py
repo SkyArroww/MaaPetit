@@ -1,4 +1,4 @@
-"""Import rules of the refactored edition (``maapetit.agent.next``), draft v1.2.
+"""Import rules of the refactored edition (``arrowpetit.agent.next``), draft v1.2.
 
 - Existing code never imports the new package; ``main`` imports only the wiring entries.
 - Inside the new package each layer imports only itself and the layer directly below;
@@ -22,23 +22,23 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT = ROOT / "src" / "maapetit" / "agent"
+AGENT = ROOT / "src" / "arrowpetit" / "agent"
 NEXT = AGENT / "next"
 LAYERS = ("l1", "l2", "l3", "l4")
-ADAPTER = "maapetit.agent.next.l1.runtime_adapter"
-RUNTIME = "maapetit.agent.daily.runtime"
+ADAPTER = "arrowpetit.agent.next.l1.runtime_adapter"
+RUNTIME = "arrowpetit.agent.daily.runtime"
 
 # The stable edition's cooking modules, which the refactored tasks replace (``recipe_hint`` and
 # ``recipe_survey`` stay for the hint overlay until that is retired). ``cooking_vision`` and
 # ``recipe_hint_window`` are not among them: shops, crafting and the resident assist use them too.
 OLD_COOKING = {
-    "maapetit.agent.action.recipe_explore",
-    "maapetit.agent.action.recipe_hint",
-    "maapetit.agent.recipe_history",
-    "maapetit.agent.recipe_inventory",
-    "maapetit.agent.recipe_result",
-    "maapetit.agent.recipe_survey",
-    "maapetit.agent.recipe_vision",
+    "arrowpetit.agent.action.recipe_explore",
+    "arrowpetit.agent.action.recipe_hint",
+    "arrowpetit.agent.recipe_history",
+    "arrowpetit.agent.recipe_inventory",
+    "arrowpetit.agent.recipe_result",
+    "arrowpetit.agent.recipe_survey",
+    "arrowpetit.agent.recipe_vision",
 }
 # Tests of the new package, which stay when the old cooking modules and their own tests go.
 NEW_TESTS = ("cooking_stove_screens.py", "test_cooking_stove_replay.py", "test_cooking_inventory_scan.py",
@@ -48,9 +48,9 @@ OLD_TESTS = {"tests.test_recipe_hint"}
 # Resources are loaded through ``l2.cooking_resources`` (once per process), not opened here.
 WIRING_ALLOWED = {
     "maa.custom_action",
-    "maapetit.agent.registration",
-    "maapetit.agent.client_config",
-    "maapetit.agent.ingredient_groups",  # a side service, handed to the task that uses it
+    "arrowpetit.agent.registration",
+    "arrowpetit.agent.client_config",
+    "arrowpetit.agent.ingredient_groups",  # a side service, handed to the task that uses it
 }
 STDLIB = {"__future__", "dataclasses", "pathlib", "typing", "collections.abc"}
 
@@ -102,13 +102,13 @@ def _module_file(module: str) -> Path | None:
 
 
 def _reached(start: list[Path]) -> dict[str, str]:
-    """Every ``maapetit`` module the files import, directly or through others, with who imports it."""
+    """Every ``arrowpetit`` module the files import, directly or through others, with who imports it."""
     seen: dict[str, str] = {}
     queue = list(start)
     while queue:
         path = queue.pop()
         for name in _targets(path):
-            if name in seen or not name.startswith("maapetit.") or not (target := _module_file(name)):
+            if name in seen or not name.startswith("arrowpetit.") or not (target := _module_file(name)):
                 continue
             seen[name] = str(path.relative_to(ROOT))
             queue.append(target)
@@ -117,7 +117,7 @@ def _reached(start: list[Path]) -> dict[str, str]:
 
 def _part(module: str) -> str | None:
     parts = module.split(".")
-    if parts[:3] == ["maapetit", "agent", "next"] and len(parts) > 3:
+    if parts[:3] == ["arrowpetit", "agent", "next"] and len(parts) > 3:
         return parts[3]
     return None
 
@@ -208,15 +208,15 @@ def _truth_tests(tree: ast.AST, commands: set[str]) -> list[int]:
 class NextLayerImportTest(unittest.TestCase):
     def test_existing_code_does_not_import_the_new_package(self):
         offenders = []
-        for path in (ROOT / "src" / "maapetit").rglob("*.py"):
+        for path in (ROOT / "src" / "arrowpetit").rglob("*.py"):
             if NEXT in path.parents or path == AGENT / "main.py":
                 continue
-            if any(name.startswith("maapetit.agent.next") for name in _imports(path)):
+            if any(name.startswith("arrowpetit.agent.next") for name in _imports(path)):
                 offenders.append(str(path.relative_to(ROOT)))
         self.assertEqual(offenders, [])
 
     def test_main_only_imports_the_wiring_entries(self):
-        imported = {name for name in _imports(AGENT / "main.py") if name.startswith("maapetit.agent.next")}
+        imported = {name for name in _imports(AGENT / "main.py") if name.startswith("arrowpetit.agent.next")}
         self.assertTrue(imported)
         self.assertTrue(all(_part(name) == "wiring" and name.count(".") == 4 for name in imported), imported)
 
@@ -235,7 +235,7 @@ class NextLayerImportTest(unittest.TestCase):
 
     def test_only_wiring_constructs_the_l1_adapter(self):
         problems = []
-        for path in (ROOT / "src" / "maapetit").rglob("*.py"):
+        for path in (ROOT / "src" / "arrowpetit").rglob("*.py"):
             if path == NEXT / "l1" / "runtime_adapter.py" or (NEXT in path.parents and _own(path) == "wiring"):
                 continue
             if ADAPTER in _targets(path):
@@ -243,19 +243,19 @@ class NextLayerImportTest(unittest.TestCase):
         self.assertEqual(problems, [])
 
     def test_the_l1_package_does_not_re_export_the_adapter(self):
-        import maapetit.agent.next.l1 as l1
+        import arrowpetit.agent.next.l1 as l1
 
         self.assertNotIn("RuntimeOps", getattr(l1, "__all__", ()))
         self.assertNotIn(ADAPTER, _targets(NEXT / "l1" / "__init__.py"))
 
     def test_no_layer_imports_an_old_action_module(self):
         problems = [f"{path.relative_to(ROOT)} imports {name}" for path in NEXT.rglob("*.py")
-                    for name in _imports(path) if name.startswith("maapetit.agent.action")]
+                    for name in _imports(path) if name.startswith("arrowpetit.agent.action")]
         self.assertEqual(problems, [])
 
     def test_the_old_cooking_modules_can_be_deleted_as_they_are(self):
         reached = _reached(sorted(NEXT.rglob("*.py")))
-        self.assertIn("maapetit.agent.cooking_vision", reached)  # the walk does follow imports
+        self.assertIn("arrowpetit.agent.cooking_vision", reached)  # the walk does follow imports
         self.assertEqual({name: by for name, by in reached.items() if name in OLD_COOKING}, {})
         # Nothing else in the program uses them either: only each other and the registration in main.
         old = {_module_file(name) for name in OLD_COOKING}
@@ -276,7 +276,7 @@ class NextLayerImportTest(unittest.TestCase):
         problems = []
         for path in (NEXT / "wiring").rglob("*.py"):
             for name in _imports(path):
-                if name.startswith("maapetit.agent.next") or name in WIRING_ALLOWED or name in STDLIB:
+                if name.startswith("arrowpetit.agent.next") or name in WIRING_ALLOWED or name in STDLIB:
                     continue
                 problems.append(f"{path.relative_to(ROOT)} imports {name}")
         self.assertEqual(problems, [])
@@ -353,8 +353,8 @@ class NextLayerImportTest(unittest.TestCase):
     def test_the_aimed_inputs_are_the_ones_l1_lets_aim(self):
         import inspect
 
-        from maapetit.agent.next.l1 import AIMED as L1_AIMED, BasicOps
-        from maapetit.agent.next.l1.runtime_adapter import RuntimeOps
+        from arrowpetit.agent.next.l1 import AIMED as L1_AIMED, BasicOps
+        from arrowpetit.agent.next.l1.runtime_adapter import RuntimeOps
 
         self.assertEqual(set(L1_AIMED), AIMED)
         for kind in (BasicOps, RuntimeOps):
@@ -366,8 +366,8 @@ class NextLayerImportTest(unittest.TestCase):
     def test_side_services_do_not_import_behaviour(self):
         for service in ("cuisine_record.py", "ingredient_groups.py"):
             for name in _imports(AGENT / service):
-                self.assertFalse(name.startswith("maapetit.agent.next"), name)
-                self.assertFalse(name.startswith("maapetit.agent.action"), name)
+                self.assertFalse(name.startswith("arrowpetit.agent.next"), name)
+                self.assertFalse(name.startswith("arrowpetit.agent.action"), name)
                 self.assertNotEqual(name, RUNTIME)
 
 

@@ -13,7 +13,7 @@ import { getFlowerDisplayName } from './flowerLabels';
 
 export type FlowerInventory = Record<string, number>;
 export const MAX_FLOWER_STOCK = 99;
-export const FLOWER_INVENTORY_KEY = 'maapetit-flower-inventory-v1';
+export const FLOWER_INVENTORY_KEY = 'arrowpetit-flower-inventory-v1';
 export const KNOWN_FLOWER_KEYS = new Set(FLOWER_FAMILIES.flatMap(({ id }) =>
   getFamilyColorTiers(id).map(({ color }) => flowerKey(id, color)),
 ));

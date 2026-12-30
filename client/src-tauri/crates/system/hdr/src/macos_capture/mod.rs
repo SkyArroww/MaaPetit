@@ -28,14 +28,14 @@ const FIRST_FRAME_TIMEOUT_MS: i32 = 1500;
 const STREAM_RETRY_COOLDOWN: Duration = Duration::from_secs(3);
 
 #[repr(C)]
-struct MaaPetitSCStream {
+struct ArrowPetitSCStream {
     _private: [u8; 0],
 }
 
 extern "C" {
-    fn maapetit_scstream_create(window_id: u32, target_short_side: i32) -> *mut MaaPetitSCStream;
-    fn maapetit_scstream_copy_latest(
-        stream: *mut MaaPetitSCStream,
+    fn arrowpetit_scstream_create(window_id: u32, target_short_side: i32) -> *mut ArrowPetitSCStream;
+    fn arrowpetit_scstream_copy_latest(
+        stream: *mut ArrowPetitSCStream,
         dst: *mut u8,
         dst_cap: usize,
         out_w: *mut i32,
@@ -43,11 +43,11 @@ extern "C" {
         out_needed: *mut usize,
         timeout_ms: i32,
     ) -> i32;
-    fn maapetit_scstream_destroy(stream: *mut MaaPetitSCStream);
+    fn arrowpetit_scstream_destroy(stream: *mut ArrowPetitSCStream);
 }
 
 struct ScStreamCapturer {
-    raw: NonNull<MaaPetitSCStream>,
+    raw: NonNull<ArrowPetitSCStream>,
     short_side: i32,
 }
 
@@ -55,7 +55,7 @@ unsafe impl Send for ScStreamCapturer {}
 
 impl ScStreamCapturer {
     fn new(window_id: u32, short_side: i32) -> Option<Self> {
-        let ptr = unsafe { maapetit_scstream_create(window_id, short_side) };
+        let ptr = unsafe { arrowpetit_scstream_create(window_id, short_side) };
         NonNull::new(ptr).map(|raw| Self { raw, short_side })
     }
 
@@ -64,7 +64,7 @@ impl ScStreamCapturer {
         let mut h: i32 = 0;
         let mut needed: usize = 0;
         let rc = unsafe {
-            maapetit_scstream_copy_latest(
+            arrowpetit_scstream_copy_latest(
                 self.raw.as_ptr(),
                 if bgr_buf.is_empty() {
                     std::ptr::null_mut()
@@ -85,7 +85,7 @@ impl ScStreamCapturer {
         if rc == 2 && needed > 0 {
             bgr_buf.resize(needed, 0);
             let rc2 = unsafe {
-                maapetit_scstream_copy_latest(
+                arrowpetit_scstream_copy_latest(
                     self.raw.as_ptr(),
                     bgr_buf.as_mut_ptr(),
                     bgr_buf.len(),
@@ -108,7 +108,7 @@ impl ScStreamCapturer {
 impl Drop for ScStreamCapturer {
     fn drop(&mut self) {
         unsafe {
-            maapetit_scstream_destroy(self.raw.as_ptr());
+            arrowpetit_scstream_destroy(self.raw.as_ptr());
         }
     }
 }

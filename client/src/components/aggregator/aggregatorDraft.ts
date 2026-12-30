@@ -2,7 +2,7 @@ import type { AggregatorChannel, AggregatorIdentity } from '@/market/contract';
 import { normalizeStarCode } from '@/services/aggregatorService';
 import { DEFAULT_VEGETABLE_CROPS, FEATURED_FLOWER_TYPES, type VegetableRowInput } from './aggregatorUtils';
 
-export const PUBLISH_DRAFT_STORAGE_KEY = 'maapetit.aggregator.publishDrafts.v1';
+export const PUBLISH_DRAFT_STORAGE_KEY = 'arrowpetit.aggregator.publishDrafts.v1';
 
 export type PublishDraft =
   | { channel: 'shop'; names: string; identity?: AggregatorIdentity }

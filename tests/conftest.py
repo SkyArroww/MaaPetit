@@ -21,7 +21,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
     from maa.agent.agent_server import AgentServer
 
-    # Keep the real decorators, handler constructors and MaaPetit registries.
+    # Keep the real decorators, handler constructors and ArrowPetit registries.
     # Only replace the two calls that initialize the native transport.
     # unittest.patch.stopall() in individual tests must not end this session scope.
     overrides = pytest.MonkeyPatch()
@@ -34,7 +34,7 @@ def pytest_configure(config: pytest.Config) -> None:
 @pytest.fixture(scope="session", autouse=True)
 def isolated_clock_root(tmp_path_factory):
     """Keep the developer's saved game server out of offline ledger fixtures."""
-    from maapetit.agent.daily import clock
+    from arrowpetit.agent.daily import clock
 
     root = tmp_path_factory.mktemp("game-clock")
     with pytest.MonkeyPatch.context() as patch:

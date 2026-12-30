@@ -1,0 +1,1 @@
+"""ArrowPetit custom recognition modules."""

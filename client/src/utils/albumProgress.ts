@@ -110,10 +110,10 @@ export interface DishProgressStorage {
  * 有这个键时，生物的收集记录是扫描背包新建的，只有当时背包里有的：没标的不等于没收集。料理的库存扫描会排除没标的鱼，
  * 所以这份记录不给它。万象收藏一次把水生和海岸都读全了，没标的才是没收集，这时去掉
  */
-const CREATURES_FROM_BAG_KEY = 'maapetit-creature-from-bag-v1';
+const CREATURES_FROM_BAG_KEY = 'arrowpetit-creature-from-bag-v1';
 
 /** 菜品收集组的键沿用旧的 localStorage 键名，但读写走 DishProgressStorage */
-const DISH_PROGRESS_KEY = 'maapetit-cuisine-owned-v1';
+const DISH_PROGRESS_KEY = 'arrowpetit-cuisine-owned-v1';
 let dishStorage: DishProgressStorage | null = null;
 
 export function setDishProgressStorage(storage: DishProgressStorage | null): void {
@@ -415,12 +415,12 @@ function resolveTab(
   };
 }
 
-export const progressKeyOf = (group: AlbumGroup) => `maapetit-${group}-owned-v1`;
+export const progressKeyOf = (group: AlbumGroup) => `arrowpetit-${group}-owned-v1`;
 
 const KNOWN_CREATURE_IDS = new Set(creatures.map((c) => c.id));
 
 export function readCreatureCounts() {
-  const owned = readKnownProgress('maapetit-creature-owned-v1', KNOWN_CREATURE_IDS);
+  const owned = readKnownProgress('arrowpetit-creature-owned-v1', KNOWN_CREATURE_IDS);
   const counts = {} as Record<CreatureTab, { owned: number; total: number }>;
   for (const tab of CREATURE_TABS) {
     const items = creatures.filter((c) => c.kind === CREATURE_KINDS[tab]);
@@ -592,7 +592,7 @@ export function collectedIngredients(): { items: string[]; categories: Collected
   const names = new Set<string>();
   const categories: CollectedCategory[] = [];
   const stored = (group: 'creature' | 'crop' | 'flower') => {
-    const raw = localStorage.getItem(`maapetit-${group}-owned-v1`);
+    const raw = localStorage.getItem(`arrowpetit-${group}-owned-v1`);
     if (raw === null) return null;
     const { ids, validStorage } = readStoredOwnedIds(group, raw);
     return validStorage ? ids : null;

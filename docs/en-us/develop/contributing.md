@@ -12,9 +12,9 @@ Before starting implementation, please coordinate briefly so multiple contributo
 
 ## Fork & Branch Workflow
 
-1. Fork `architect9331/MaaPetit` and create a focused topic branch off `main` (for example, `fix/fishing-bite-roi` or `docs/hdr-troubleshooting`).
+1. Fork `architect9331/ArrowPetit` and create a focused topic branch off `main` (for example, `fix/fishing-bite-roi` or `docs/hdr-troubleshooting`).
 2. Keep each pull request scoped to **one logical change**. Do not bundle unrelated formatting sweeps, dependency bumps, or opportunistic refactors into a feature or bug-fix PR.
-3. Never commit personal AI editor instructions or workspace scratch files (`AGENTS.override.md`, `AGENTS.local.md`, `CLAUDE*.md`, `GEMINI*.md`, `SKILL.md`, `.claude/`, `.cursor/`, `.codex/`, `.mcp.json`, `.build/`, `artifacts/`). `scripts/release.py` explicitly excludes local helper patterns; root `AGENTS.md` is the repository's shared public development guide, and `ai/` is reserved solely for MaaPetit's shipped user setup MCP server.
+3. Never commit personal AI editor instructions or workspace scratch files (`AGENTS.override.md`, `AGENTS.local.md`, `CLAUDE*.md`, `GEMINI*.md`, `SKILL.md`, `.claude/`, `.cursor/`, `.codex/`, `.mcp.json`, `.build/`, `artifacts/`). `scripts/release.py` explicitly excludes local helper patterns; root `AGENTS.md` is the repository's shared public development guide, and `ai/` is reserved solely for ArrowPetit's shipped user setup MCP server.
 
 ## Version, Lockfile & Localization Rules
 
@@ -59,7 +59,7 @@ In your PR description, state clearly:
 
 By submitting a pull request, you agree to license your code contributions under **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**, matching root `LICENSE`.
 
-- MaaPetit is free, open-source software; commercial reselling or paid bundling is strictly prohibited.
+- ArrowPetit is free, open-source software; commercial reselling or paid bundling is strictly prohibited.
 - Do not copy code or binary models from incompatible licenses. Third-party assets, templates, or models with permissive or LGPL terms must be documented in `THIRD_PARTY_NOTICES.md` and `licenses/`.
 - Redact player UIDs and personal account identifiers from all committed test fixtures and documentation screenshots.
 
@@ -67,4 +67,4 @@ By submitting a pull request, you agree to license your code contributions under
 
 - **Developer & contributor QQ group**: `1136899996` (architecture discussion, vision model coordination, and PR reviews).
 - **Player feedback QQ groups**: Group 1 `1131051992`, Group 2 `1139251633`, Group 3 `1129074063`, Group 4 `1140330401`, Group 5 `633120135`.
-- **Issue tracker**: [GitHub Issues](https://github.com/architect9331/MaaPetit/issues).
+- **Issue tracker**: [GitHub Issues](https://github.com/architect9331/ArrowPetit/issues).

@@ -19,7 +19,7 @@ import {
 } from '@/aggregator/aggregatorItemSubscriptions';
 import { marketItemName, resolvePrimaryChineseSearch } from '@/components/aggregator/aggregatorLocale';
 
-const subscriptionsKey = 'maapetit.aggregator.itemSubscriptions';
+const subscriptionsKey = 'arrowpetit.aggregator.itemSubscriptions';
 let values: Map<string, string>;
 
 beforeEach(() => {

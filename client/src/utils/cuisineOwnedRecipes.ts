@@ -2,15 +2,15 @@
  * 图鉴收集（已收集到图鉴的菜）。按账号存在料理记录的 `collected_recipes` 里，
  * 料理食谱工作台的勾选和「同步万象收藏」都读写这一份。
  *
- * 旧版本存在本机 localStorage 的 `maapetit-cuisine-owned-v1`（不分账号）。第一次打开时，
+ * 旧版本存在本机 localStorage 的 `arrowpetit-cuisine-owned-v1`（不分账号）。第一次打开时，
  * 如果当前账号的记录里还没有这个字段，就把本机的旧勾选迁移进去一次。
  */
 import type { CuisineRecord } from '@/services/cuisineRecordService';
 import { CUISINE_RECIPES, LEGACY_RECIPE_ID_MAP } from './cuisineRecipes';
 
-export const LEGACY_OWNED_STORAGE_KEY = 'maapetit-cuisine-owned-v1';
+export const LEGACY_OWNED_STORAGE_KEY = 'arrowpetit-cuisine-owned-v1';
 /** 本机旧勾选迁移进了哪个账号；迁移进 default 的，识别到游戏账号后再迁移一次 */
-export const OWNED_MIGRATED_STORAGE_KEY = 'maapetit-cuisine-owned-migrated-v1';
+export const OWNED_MIGRATED_STORAGE_KEY = 'arrowpetit-cuisine-owned-migrated-v1';
 
 const VALID_RECIPE_IDS: ReadonlySet<string> = new Set(CUISINE_RECIPES.map((recipe) => recipe.id));
 

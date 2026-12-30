@@ -10,15 +10,15 @@ from unittest.mock import patch
 
 import numpy as np
 
-from maapetit.agent import coastal_vision as cv_mod
-from maapetit.agent import cast_aim_entry as entry_mod
-from maapetit.agent import fishing_vision as fv_mod
-from maapetit.agent.cast_aim_defaults import (
+from arrowpetit.agent import coastal_vision as cv_mod
+from arrowpetit.agent import cast_aim_entry as entry_mod
+from arrowpetit.agent import fishing_vision as fv_mod
+from arrowpetit.agent.cast_aim_defaults import (
     DEFAULT_SPEED_SNAPSHOT,
     default_speed_ceilings,
     default_speed_floors,
 )
-from maapetit.agent.cast_aim_prediction import (
+from arrowpetit.agent.cast_aim_prediction import (
     INITIAL_DIRECT_SPEED_MAX_PX_S,
     INITIAL_SPEED_MAX_PX_S,
     MAX_LEAD_PX,
@@ -902,9 +902,9 @@ class MovingSpeedGateCoreTests(unittest.TestCase):
             patch.object(entry_mod, "_refresh_phase_from_scan", side_effect=refresh),
             patch.object(entry_mod, "_compute_steering_step", side_effect=steering),
             patch.object(entry_mod._CastAimReticleServo, "calibrate"),
-            patch("maapetit.agent.navigation.controller.relative_camera", return_value=True),
+            patch("arrowpetit.agent.navigation.controller.relative_camera", return_value=True),
             patch.object(fv_mod, "set_left_hold", return_value=True),
-            patch("maapetit.agent.task_control.task_time.monotonic", side_effect=lambda: clock[0]),
+            patch("arrowpetit.agent.task_control.task_time.monotonic", side_effect=lambda: clock[0]),
         ):
             result = entry_mod._aim_and_cast_reticle_v2_core(
                 runtime,  # type: ignore[arg-type]

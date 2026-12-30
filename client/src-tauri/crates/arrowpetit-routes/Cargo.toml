@@ -1,0 +1,9 @@
+[package]
+name = "arrowpetit-routes"
+version.workspace = true
+edition = "2021"
+publish = false
+
+[dependencies]
+arrowpetit-storage.workspace = true
+serde_json.workspace = true

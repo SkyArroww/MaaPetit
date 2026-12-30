@@ -60,7 +60,7 @@ export async function runWorkbenchTask({
     const state = useAppStore.getState();
     const busy = `请等待当前任务结束后再${label}。`;
     const starting =
-      typeof document !== 'undefined' && document.documentElement?.dataset?.maapetitStarting === 'yes';
+      typeof document !== 'undefined' && document.documentElement?.dataset?.arrowpetitStarting === 'yes';
     if (starting || dailyWindowReserved() || state.instances.some((instance) => instance.isRunning)) {
       throw new Error(busy);
     }

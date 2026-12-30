@@ -64,10 +64,10 @@ export function HotkeySection({ embedded = false }: { embedded?: boolean } = {})
 
   useEffect(() => {
     if (!recordingField) return;
-    document.documentElement.dataset.maapetitKeyCapture = 'active';
+    document.documentElement.dataset.arrowpetitKeyCapture = 'active';
 
     const finishRecording = () => {
-      document.documentElement.dataset.maapetitKeyCapture = String(Date.now() + 300);
+      document.documentElement.dataset.arrowpetitKeyCapture = String(Date.now() + 300);
       setRecordingField(null);
     };
 
@@ -135,7 +135,7 @@ export function HotkeySection({ embedded = false }: { embedded?: boolean } = {})
       window.removeEventListener('mousedown', onMouseDown, true);
       window.removeEventListener('auxclick', onAuxClick, true);
       window.removeEventListener('blur', onWindowBlur);
-      document.documentElement.dataset.maapetitKeyCapture = String(Date.now() + 300);
+      document.documentElement.dataset.arrowpetitKeyCapture = String(Date.now() + 300);
     };
   }, [recordingField, setHotkeys, mouseKeysSupported]);
 

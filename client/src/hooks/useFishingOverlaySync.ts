@@ -21,14 +21,14 @@ import i18n from '@/i18n';
 import { loggers } from '@/utils/logger';
 
 const FISHING_TASK_ENTRIES = new Set([
-  'MaaPetit_InlandLakeFishing',
-  'MaaPetit_CoastalFishing',
-  'MaaPetit_BazaarBridgeFishing',
-  'MaaPetit_SixFishing',
+  'ArrowPetit_InlandLakeFishing',
+  'ArrowPetit_CoastalFishing',
+  'ArrowPetit_BazaarBridgeFishing',
+  'ArrowPetit_SixFishing',
 ]);
 
 const BEACHCOMBING_TASK_ENTRIES = new Set([
-  'MaaPetit_Beachcombing',
+  'ArrowPetit_Beachcombing',
 ]);
 
 export type IslandActivityScene = 'fish' | 'beachcombing';
@@ -93,10 +93,10 @@ export function islandTask(state: FishingTaskState, mode: IslandSceneMode) {
     if (!task) continue;
     const entry = entries.get(task.taskName);
     const route = task.optionValues?.SixFishing_RouteOnly;
-    if ((entry === 'MaaPetit_SixFishing' || (!entry && task.taskName === 'six_fishing')) &&
+    if ((entry === 'ArrowPetit_SixFishing' || (!entry && task.taskName === 'six_fishing')) &&
         route?.type === 'switch' && route.value) continue;
     const scene: IslandScene | null = entry
-      ? FISHING_TASK_ENTRIES.has(entry) ? 'fish' : entry === 'MaaPetit_Beachcombing' ? 'shore' : null
+      ? FISHING_TASK_ENTRIES.has(entry) ? 'fish' : entry === 'ArrowPetit_Beachcombing' ? 'shore' : null
       : task.taskName === 'beachcombing' ? 'shore'
         : ['fishing_inland_lake', 'fishing_coastal', 'fishing_bazaar_bridge', 'six_fishing'].includes(task.taskName) ? 'fish' : null;
     if (scene && (mode === 'auto' || mode === scene)) {

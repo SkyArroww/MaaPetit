@@ -10,15 +10,15 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from maapetit.agent.cuisine_record import CuisineRecordError, apply_recipe_scan, read_record, record_path
-from maapetit.agent.next.l1 import STALE, BasicOps, Command, Observation, Sent
-from maapetit.agent.next.l2 import PENDING, CatalogCard, CatalogPage, CookingCatalogVision, DetectionFailed
-from maapetit.agent.next.l2.cooking_catalog import THUMB_BOTTOM, DishAtlas, DishGuess
-from maapetit.agent.next.l2.cooking_inventory import STALE_LOOKS
-from maapetit.agent.next.l2.cooking_resources import DISH_ATLAS
-from maapetit.agent.next.l2.cooking_catalog import card_tier, parse_count
-from maapetit.agent.next.l3 import MacroFailed, RecipeCatalogMacros, TabReading
-from maapetit.agent.next.l4.cooking_recipe_scan import load_categories, recipe_changes
+from arrowpetit.agent.cuisine_record import CuisineRecordError, apply_recipe_scan, read_record, record_path
+from arrowpetit.agent.next.l1 import STALE, BasicOps, Command, Observation, Sent
+from arrowpetit.agent.next.l2 import PENDING, CatalogCard, CatalogPage, CookingCatalogVision, DetectionFailed
+from arrowpetit.agent.next.l2.cooking_catalog import THUMB_BOTTOM, DishAtlas, DishGuess
+from arrowpetit.agent.next.l2.cooking_inventory import STALE_LOOKS
+from arrowpetit.agent.next.l2.cooking_resources import DISH_ATLAS
+from arrowpetit.agent.next.l2.cooking_catalog import card_tier, parse_count
+from arrowpetit.agent.next.l3 import MacroFailed, RecipeCatalogMacros, TabReading
+from arrowpetit.agent.next.l4.cooking_recipe_scan import load_categories, recipe_changes
 
 CENTER = (200, 200)
 KEY = "CN:12345"
@@ -468,7 +468,7 @@ class ReadTabTest(unittest.TestCase):
         self.assertFalse(reading.complete)
 
     def test_stop_propagates_and_is_not_read_as_a_failure(self):
-        from maapetit.agent.task_control import TaskStopped
+        from arrowpetit.agent.task_control import TaskStopped
         catalog = FakeCatalog(self.PAGES, (3, 44))
         catalog.stopped = True
         with self.assertRaises(TaskStopped):
@@ -523,7 +523,7 @@ class CatalogOps:
 
 
 class CatalogScrollTest(unittest.TestCase):
-    MODULE = "maapetit.agent.next.l2.cooking_catalog"
+    MODULE = "arrowpetit.agent.next.l2.cooking_catalog"
 
     @staticmethod
     def top_page(*, offset=0, icon=50):
@@ -733,7 +733,7 @@ class CatalogScrollTest(unittest.TestCase):
 
     def test_a_tab_left_of_the_open_one_is_clicked_where_the_row_closes_up(self):
         """Run of 2026-12-20 12:03: 宴客 open, 招牌 sits at 132, not at 282 (宴客's own label)."""
-        from maapetit.agent.next.l2.cooking_catalog import CATALOG_TABS
+        from arrowpetit.agent.next.l2.cooking_catalog import CATALOG_TABS
 
         vision = CookingCatalogVision(CatalogOps())  # type: ignore[arg-type]
         self.assertEqual([vision.tab_x(index, 0) for index in range(4)], [tab[2] for tab in CATALOG_TABS])

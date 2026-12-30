@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-const css = read('../src/maapetit.css');
+const css = read('../src/arrowpetit.css');
 const indexCss = read('../src/index.css');
 const shellContext = read('../src/components/shell/ShellContext.tsx');
 const sidebar = read('../src/components/shell/DesktopSidebar.tsx');

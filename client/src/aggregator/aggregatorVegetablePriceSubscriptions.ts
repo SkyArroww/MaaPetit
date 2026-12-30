@@ -21,7 +21,7 @@ export interface AggregatorVegetablePriceAlert {
   starCodes: string[];
 }
 
-const STORAGE_KEY = 'maapetit.aggregator.vegetablePriceSubscriptions';
+const STORAGE_KEY = 'arrowpetit.aggregator.vegetablePriceSubscriptions';
 export const AGGREGATOR_VEGETABLE_PRICE_SUBSCRIPTIONS_UPDATED = 'aggregator-vegetable-price-subscriptions-updated';
 export const MAX_PRICE_ALERTS_PER_MESSAGE = 5;
 export const MAX_STAR_CODES_PER_PRICE_ALERT = 3;

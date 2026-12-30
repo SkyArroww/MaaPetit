@@ -17,17 +17,17 @@ from unittest.mock import patch
 
 import numpy as np
 
-from maapetit.agent.next.l1 import Command, Observation, Sent
-from maapetit.agent.next.l1 import runtime_adapter
-from maapetit.agent.next.l1.runtime_adapter import RuntimeOps
-from maapetit.agent.next.l2 import CatalogCard, CatalogPage, CookingCatalogVision, CookingInventoryVision, DetectionFailed
-from maapetit.agent.next.l2 import cooking_resources
-from maapetit.agent.next.l3.checkpoint import Requirement, checkpoint
-from maapetit.agent.next.l3.cooking_stove import PREPARE_REQUIRES
-from maapetit.agent.next.wiring import (
+from arrowpetit.agent.next.l1 import Command, Observation, Sent
+from arrowpetit.agent.next.l1 import runtime_adapter
+from arrowpetit.agent.next.l1.runtime_adapter import RuntimeOps
+from arrowpetit.agent.next.l2 import CatalogCard, CatalogPage, CookingCatalogVision, CookingInventoryVision, DetectionFailed
+from arrowpetit.agent.next.l2 import cooking_resources
+from arrowpetit.agent.next.l3.checkpoint import Requirement, checkpoint
+from arrowpetit.agent.next.l3.cooking_stove import PREPARE_REQUIRES
+from arrowpetit.agent.next.wiring import (
     album_scan, bag_scan, cooking_auto_cook, cooking_inventory_scan, cooking_recipe_scan, cooking_value_cook,
 )
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.task_control import TaskStopped
 
 FRAME = np.zeros((720, 1280, 3), np.uint8)
 
@@ -101,7 +101,7 @@ def _adapters(root, seen=None, depth=0):
     for value in vars(root).values() if hasattr(root, "__dict__") else ():
         if isinstance(value, RecordingOps):
             found.append(value)
-        elif hasattr(value, "__dict__") and type(value).__module__.startswith("maapetit.agent.next"):
+        elif hasattr(value, "__dict__") and type(value).__module__.startswith("arrowpetit.agent.next"):
             found.extend(_adapters(value, seen, depth + 1))
     return found
 
@@ -119,8 +119,8 @@ class AssemblyTest(unittest.TestCase):
     def test_each_callback_builds_one_adapter_and_uses_nothing_while_assembling(self):
         for name, assemble in self.ENTRIES.items():
             with self.subTest(name), patch.object(runtime_adapter, "runtime_ops") as factory, \
-                    patch("maapetit.agent.cuisine_record.replace_inventory", side_effect=AssertionError), \
-                    patch("maapetit.agent.cuisine_record.apply_recipe_scan", side_effect=AssertionError):
+                    patch("arrowpetit.agent.cuisine_record.replace_inventory", side_effect=AssertionError), \
+                    patch("arrowpetit.agent.cuisine_record.apply_recipe_scan", side_effect=AssertionError):
                 ops = RecordingOps()
                 factory.return_value = ops
                 built = assemble(object())
@@ -138,8 +138,8 @@ class AssemblyTest(unittest.TestCase):
 
 class KitchenListLayoutTest(unittest.TestCase):
     def test_the_slot_lists_are_read_to_their_own_end(self):
-        from maapetit.agent.next.l2.cooking_inventory import EXPLORE_LIST, FREE_LIST, SLOT_LIST
-        from maapetit.agent.next.wiring import cooking
+        from arrowpetit.agent.next.l2.cooking_inventory import EXPLORE_LIST, FREE_LIST, SLOT_LIST
+        from arrowpetit.agent.next.wiring import cooking
 
         kitchen = cooking.kitchen(RecordingOps())  # type: ignore[arg-type]
         slots, free = kitchen.stove.slots, kitchen.free
@@ -158,10 +158,10 @@ class KitchenOnDemandTest(unittest.TestCase):
     def test_the_selected_dish_builds_neither_the_recipe_list_nor_the_slot_picker(self):
         from contextlib import contextmanager
 
-        from maapetit.agent.next.l2 import CookingStoveVision
-        from maapetit.agent.next.l3 import CookRun
-        from maapetit.agent.next.l4.cooking_auto_cook import auto_cook_task
-        from maapetit.agent.next.wiring import cooking
+        from arrowpetit.agent.next.l2 import CookingStoveVision
+        from arrowpetit.agent.next.l3 import CookRun
+        from arrowpetit.agent.next.l4.cooking_auto_cook import auto_cook_task
+        from arrowpetit.agent.next.wiring import cooking
 
         @contextmanager
         def overlay():
@@ -173,9 +173,9 @@ class KitchenOnDemandTest(unittest.TestCase):
         with contextlib.ExitStack() as stack:
             built = {name: stack.enter_context(patch.object(cooking, name)) for name in heavy}
             stoves = stack.enter_context(patch.object(cooking, "CookingStoveVision", wraps=CookingStoveVision))
-            stack.enter_context(patch("maapetit.agent.next.l4.cooking_auto_cook.run_single",
+            stack.enter_context(patch("arrowpetit.agent.next.l4.cooking_auto_cook.run_single",
                                       return_value=CookRun(rounds=2, stop_reason="ingredients_exhausted")))
-            stack.enter_context(patch("maapetit.agent.telemetry.record_task_metrics"))
+            stack.enter_context(patch("arrowpetit.agent.telemetry.record_task_metrics"))
             kitchen = cooking.kitchen(ops)  # type: ignore[arg-type]
             self.assertTrue(auto_cook_task(kitchen, {}))
             self.assertEqual({name: mock.call_count + mock.load.call_count for name, mock in built.items()},
@@ -335,9 +335,9 @@ class FallbackTest(unittest.TestCase):
         runtime.swipe = lambda *args, **kwargs: False  # refused midway: uncertain
         catalog = CookingCatalogVision(RuntimeOps(runtime))
         moves = iter([False, False, True])  # the drag: two looks; then the wheel
-        with patch("maapetit.agent.next.l1.runtime_adapter.native_input", side_effect=native), \
-                patch("maapetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=None), \
-                patch("maapetit.agent.next.l2.cooking_catalog.catalog_moved", side_effect=lambda *a: next(moves)):
+        with patch("arrowpetit.agent.next.l1.runtime_adapter.native_input", side_effect=native), \
+                patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=None), \
+                patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_moved", side_effect=lambda *a: next(moves)):
             self.assertIsNotNone(catalog.scroll(catalog.observe()))
         self.assertEqual(wheel, [-480])
 
@@ -345,9 +345,9 @@ class FallbackTest(unittest.TestCase):
         runtime = FakeRuntime()
         runtime.swipe = lambda *args, **kwargs: False
         catalog = CookingCatalogVision(RuntimeOps(runtime))
-        with patch("maapetit.agent.next.l1.runtime_adapter.native_input", return_value=False), \
-                patch("maapetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=(300, 360)), \
-                patch("maapetit.agent.next.l2.cooking_catalog.catalog_moved", return_value=False):
+        with patch("arrowpetit.agent.next.l1.runtime_adapter.native_input", return_value=False), \
+                patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=(300, 360)), \
+                patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_moved", return_value=False):
             with self.assertRaises(DetectionFailed):
                 catalog.scroll(catalog.observe())
 
@@ -357,9 +357,9 @@ class FallbackTest(unittest.TestCase):
                 runtime = FakeRuntime()
                 inventory = CookingInventoryVision(RuntimeOps(runtime), SimpleNamespace())  # type: ignore[arg-type]
                 labels = iter(header)
-                with patch("maapetit.agent.next.l1.runtime_adapter.native_input", return_value=False), \
+                with patch("arrowpetit.agent.next.l1.runtime_adapter.native_input", return_value=False), \
                         patch.object(CookingInventoryVision, "category", side_effect=lambda *a: next(labels)), \
-                        patch("maapetit.agent.next.l2.cooking_inventory.strip_position", return_value=(300, False)):
+                        patch("arrowpetit.agent.next.l2.cooking_inventory.strip_position", return_value=(300, False)):
                     inventory.select_category(0, "全部")
                 self.assertEqual([name for name, *_ in runtime.sent], ["click"] * clicks)
 
@@ -411,8 +411,8 @@ class StaleBasisTest(unittest.TestCase):
 
     def test_a_click_from_a_picture_another_component_sent_input_after_is_refused(self):
         seen = self.inventory.observe()  # A looks at the cooking screen
-        with patch("maapetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=(300, 360)), \
-                patch("maapetit.agent.next.l2.cooking_catalog.catalog_moved", return_value=True):
+        with patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_thumb", return_value=(300, 360)), \
+                patch("arrowpetit.agent.next.l2.cooking_catalog.catalog_moved", return_value=True):
             self.assertIsNotNone(self.catalog.scroll(self.catalog.observe()))  # B scrolls the recipe list
         received = list(self.runtime.sent)
         command = self.inventory.toggle_mode(seen)  # A clicks from its old picture
@@ -437,7 +437,7 @@ class StaleBasisTest(unittest.TestCase):
         self.assertTrue(self.inventory.toggle_mode(self.inventory.observe()).sent)  # makes ``old`` stale
         page = CatalogPage((CatalogCard((201, 300), 1, False),), 0, None)
         with patch.object(self.catalog, "page", return_value=page), \
-                patch("maapetit.agent.next.l2.cooking_catalog.card_selected", return_value=True):
+                patch("arrowpetit.agent.next.l2.cooking_catalog.card_selected", return_value=True):
             self.assertIsNotNone(self.catalog.select(old, self.CARD))
         self.assertEqual([name for name, *_ in self.runtime.sent], ["click", "click"])
         self.assertEqual(self.runtime.sent[-1], ("click", 201, 300))  # aimed from the fresh picture
@@ -455,8 +455,8 @@ class StaleBasisTest(unittest.TestCase):
             "drag": lambda: self.ops.drag((1, 2), (3, 4), duration_ms=10, basis=old),
             "move": lambda: self.ops.move(1, 2, basis=old),
         }
-        with patch("maapetit.agent.next.l1.runtime_adapter.native_input") as native, \
-                patch("maapetit.agent.game_view.click_panel") as panel:
+        with patch("arrowpetit.agent.next.l1.runtime_adapter.native_input") as native, \
+                patch("arrowpetit.agent.game_view.click_panel") as panel:
             for name, send in commands.items():
                 with self.subTest(name):
                     self.assertTrue(send().stale)

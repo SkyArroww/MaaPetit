@@ -8,11 +8,11 @@ import {
 } from '@/components/settings/system/BenchmarkSection';
 import { resolveSettingsTarget, settingsPages } from '@/components/settings/navigation';
 
-const STORAGE_KEY = 'maapetit.inference-benchmark.v1';
+const STORAGE_KEY = 'arrowpetit.inference-benchmark.v1';
 
 const report = {
   schema_version: 1,
-  tool: 'maapetit.benchmark',
+  tool: 'arrowpetit.benchmark',
   generated_at: '2026-12-23T19:00:00+08:00',
   environment: {
     app_version: '0.3.0-beta.4',

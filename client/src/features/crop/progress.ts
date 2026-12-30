@@ -1,8 +1,8 @@
 import { readKnownProgress } from '@/utils/handbook';
 import { CROP_CATALOG } from '@/utils/cropPlantingData';
 
-export const CROP_OWNED_KEY = 'maapetit-crop-owned-v1';
-export const CROP_META_KEY = 'maapetit-crop-meta-v1';
+export const CROP_OWNED_KEY = 'arrowpetit-crop-owned-v1';
+export const CROP_META_KEY = 'arrowpetit-crop-meta-v1';
 
 interface StoredCropMeta {
   plantingLevel: number;

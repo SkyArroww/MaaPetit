@@ -1,5 +1,5 @@
 [package]
-name = "maapetit-platform"
+name = "arrowpetit-platform"
 version.workspace = true
 edition = "2021"
 publish = false

@@ -108,7 +108,7 @@ import {
 function makeInterface(includeStarVisit = true): ProjectInterface {
   return {
     interface_version: 2,
-    name: 'MaaPetit',
+    name: 'ArrowPetit',
     controller: [
       {
         name: 'petit_windows',
@@ -135,21 +135,21 @@ function makeInterface(includeStarVisit = true): ProjectInterface {
             name: 'Windowed16x9',
             label: '16:9 窗口',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Windowed16x9' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Windowed16x9' } },
             },
           },
           {
             name: 'Fullscreen16x10',
             label: '16:10 全屏',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Fullscreen16x10' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Fullscreen16x10' } },
             },
           },
           {
             name: 'Ultrawide',
             label: '21:9 超宽屏',
             pipeline_override: {
-              MaaPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
+              ArrowPetit_DisplayProfile: { custom_action_param: { profile: 'Ultrawide' } },
             },
           },
         ],
@@ -159,7 +159,7 @@ function makeInterface(includeStarVisit = true): ProjectInterface {
         label: '星空码',
         inputs: [{ name: 'star_code', label: '星空码', password: true, default: '' }],
         pipeline_override: {
-          MaaPetit_StarVisit: {
+          ArrowPetit_StarVisit: {
             custom_action_param: {
               star_code: '{star_code}',
             },
@@ -172,7 +172,7 @@ function makeInterface(includeStarVisit = true): ProjectInterface {
           {
             name: 'star_visit',
             label: '星空码拜访',
-            entry: 'MaaPetit_StarVisit',
+            entry: 'ArrowPetit_StarVisit',
             controller: ['petit_windows'],
             option: ['StarVisit_Code'],
           },
@@ -238,7 +238,7 @@ beforeEach(() => {
   useAppStore.setState({
     backendOS: 'windows',
     maaInitialized: true,
-    basePath: 'C:/MaaPetit',
+    basePath: 'C:/ArrowPetit',
     projectInterface: makeInterface(true),
     entryToTaskName: { [STAR_VISIT_ENTRY]: '星空码拜访' },
     taskIdToName: {},
@@ -550,7 +550,7 @@ describe('startOneClickStarVisit orchestration', () => {
       const [, tasks, , , , envs] = mocks.maa.startTasks.mock.calls[0];
       const overrides = JSON.parse(tasks[0].pipeline_override) as Record<string, unknown>[];
       expect(overrides).toContainEqual({
-        MaaPetit_DisplayProfile: { custom_action_param: { profile: detectedProfile } },
+        ArrowPetit_DisplayProfile: { custom_action_param: { profile: detectedProfile } },
       });
       expect(tasks[0].pipeline_override).not.toContain('Windowed16x9');
       expect(tasks[0].pipeline_override).toContain('"star_code":"AB12CD34"');

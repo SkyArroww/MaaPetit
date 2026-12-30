@@ -303,9 +303,9 @@ pub(crate) fn build_export(events: Vec<Value>, gaps: u64) -> Result<String, Stri
             break;
         }
     }
-    let manifest = format!("MaaPetit debug island v1\nclient={}\nfiltered=true\nevents={}\ngaps={}\nincomplete={}\nincident=0: current selection or live buffer; 1+: saved incidents, newest first. Times are Unix milliseconds. Instance numbers are local aliases. Raw text and images excluded.\n",
+    let manifest = format!("ArrowPetit debug island v1\nclient={}\nfiltered=true\nevents={}\ngaps={}\nincomplete={}\nincident=0: current selection or live buffer; 1+: saved incidents, newest first. Times are Unix milliseconds. Instance numbers are local aliases. Raw text and images excluded.\n",
             env!("CARGO_PKG_VERSION"), report.count, gaps, report.incomplete);
-    let path = maapetit_core::export_island_report(&report.rows, &manifest)?;
+    let path = arrowpetit_core::export_island_report(&report.rows, &manifest)?;
     let _ = tauri_plugin_opener::reveal_item_in_dir(&path);
     Ok(path)
 }
@@ -317,7 +317,7 @@ mod tests {
     fn portable_events_exclude_user_content() {
         let mut report = Report::default();
         let e = json!({"cursor":1,"at":50,"instance":"private","source":"Maa","task_id":7,
-            "error":"private","message":"Tasker.Task.Failed","node":"MaaPetit_CoastalFishing",
+            "error":"private","message":"Tasker.Task.Failed","node":"ArrowPetit_CoastalFishing",
             "detail":"private","uid":234,"code":"private"});
         report.push(&e, 0);
         let row: Value = serde_json::from_slice(&report.rows).unwrap();

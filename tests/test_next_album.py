@@ -1,4 +1,4 @@
-"""The refactored 万象收藏 scan (``maapetit.next.album_scan``), from the parameters to the report.
+"""The refactored 万象收藏 scan (``arrowpetit.next.album_scan``), from the parameters to the report.
 
 A small stand-in for the game sits below L1: it draws the album's pages, answers clicks and drags,
 and "reads" text by finding which drawn name a picture shows. Real recordings and the real OCR
@@ -14,18 +14,18 @@ import cv2
 import numpy as np
 import pytest
 
-from maapetit.agent.game_view import GameViewport
-from maapetit.agent.img_types import OCRHit
-from maapetit.agent.navigation.models import GameWindowClosed
-from maapetit.agent.next.l1 import Observation
-from maapetit.agent.next.l1.runtime_adapter import RuntimeOps
-from maapetit.agent.next.l2 import album
-from maapetit.agent.next.l2 import ALBUM_SECTIONS, AlbumStrip, AlbumTitle, AlbumVision, DetectionFailed
-from maapetit.agent.next.l3 import AlbumMacros, load_pictures, pictures_for
-from maapetit.agent.next.l4 import album_scan, scan_report
-from maapetit.agent.next.l4.album_scan import ALL_TABS, AlbumPlan, AlbumReport, album_scan_task
-from maapetit.agent.stats_accounts import compute_uid_ocr_roi
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.game_view import GameViewport
+from arrowpetit.agent.img_types import OCRHit
+from arrowpetit.agent.navigation.models import GameWindowClosed
+from arrowpetit.agent.next.l1 import Observation
+from arrowpetit.agent.next.l1.runtime_adapter import RuntimeOps
+from arrowpetit.agent.next.l2 import album
+from arrowpetit.agent.next.l2 import ALBUM_SECTIONS, AlbumStrip, AlbumTitle, AlbumVision, DetectionFailed
+from arrowpetit.agent.next.l3 import AlbumMacros, load_pictures, pictures_for
+from arrowpetit.agent.next.l4 import album_scan, scan_report
+from arrowpetit.agent.next.l4.album_scan import ALL_TABS, AlbumPlan, AlbumReport, album_scan_task
+from arrowpetit.agent.stats_accounts import compute_uid_ocr_roi
+from arrowpetit.agent.task_control import TaskStopped
 
 SESSION = "0123456789abcdef" * 2
 PAPER, INK, GREY = (227, 242, 243), (50, 60, 70), (150, 150, 150)
@@ -399,7 +399,7 @@ def test_a_failed_scan_says_whose_album_it_was_too(report):
 
 @pytest.mark.parametrize("folder", ["accounts", "cuisine", "backpack", "wishlist", "fishing_stats", "harvest_stats"])
 def test_an_account_is_known_by_its_records_and_by_its_statistics(tmp_path, folder):
-    from maapetit.agent.cuisine_record import knows_other_accounts
+    from arrowpetit.agent.cuisine_record import knows_other_accounts
     assert not knows_other_accounts(ME, tmp_path)
     kept = tmp_path / "config" / folder / "CN"
     kept.mkdir(parents=True)
@@ -419,7 +419,7 @@ def test_an_account_is_known_by_its_records_and_by_its_statistics(tmp_path, fold
     ({"current_uid": None, "accounts": None}, False),
 ])
 def test_an_account_without_a_record_is_known_by_the_tasks_that_ran_for_it(tmp_path, state, others):
-    from maapetit.agent.cuisine_record import knows_other_accounts
+    from arrowpetit.agent.cuisine_record import knows_other_accounts
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "account_state.json").write_text(json.dumps(state), encoding="utf-8")
     assert knows_other_accounts(ME, tmp_path) is others

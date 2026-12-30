@@ -10,10 +10,10 @@ from unittest.mock import Mock, patch
 import cv2
 import numpy as np
 
-from maapetit.agent.daily import exploration as exp_mod
-from maapetit.agent.game_keys import GameKeys
-from maapetit.agent.game_view import GameViewport
-from maapetit.agent.navigation.beacon_nav import VK_LSHIFT, sprint_button_state
+from arrowpetit.agent.daily import exploration as exp_mod
+from arrowpetit.agent.game_keys import GameKeys
+from arrowpetit.agent.game_view import GameViewport
+from arrowpetit.agent.navigation.beacon_nav import VK_LSHIFT, sprint_button_state
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,8 +42,8 @@ class TestResidentAutoSprint(unittest.TestCase):
         self.assertEqual(
             {case["name"]: case["pipeline_override"] for case in option["cases"]},
             {
-                "Yes": {"MaaPetit_Assist_AutoSprint": {"custom_action_param": {"value": True}}},
-                "No": {"MaaPetit_Assist_AutoSprint": {"custom_action_param": {"value": False}}},
+                "Yes": {"ArrowPetit_Assist_AutoSprint": {"custom_action_param": {"value": True}}},
+                "No": {"ArrowPetit_Assist_AutoSprint": {"custom_action_param": {"value": False}}},
             },
         )
 
@@ -84,7 +84,7 @@ class TestResidentAutoSprint(unittest.TestCase):
                 exp.game_keys = GameKeys()
                 exp.frame_viewport = None
                 exp._detector = SimpleNamespace(ready=True, detect=lambda *a, **kw: object() if dialogue else None)
-                exp._feature_enabled = lambda name, _default: enabled and name == "MaaPetit_Assist_AutoSprint"
+                exp._feature_enabled = lambda name, _default: enabled and name == "ArrowPetit_Assist_AutoSprint"
                 exp._foreground_input = lambda: SimpleNamespace(
                     capture_requires_foreground=False, window_alive=lambda: True, minimized=lambda: False,
                     foreground=lambda: foreground, release=lambda: None,

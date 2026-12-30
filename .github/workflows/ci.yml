@@ -84,7 +84,7 @@ jobs:
               - 'build/resource-packs/living-icons.json'
               - 'resource/data/diagnostic_images.json'
               - 'resource/data/living_items.json'
-              - 'src/maapetit/agent/no_catch_minutes.json'
+              - 'src/arrowpetit/agent/no_catch_minutes.json'
               - 'client/src/data/aggregatorWikiIcons.json'
               - 'client/src/data/bagWikiIcons.json'
               - '.github/workflows/ci.yml'
@@ -98,7 +98,7 @@ jobs:
               - 'CHANGELOG.md'
               - 'LICENSE'
               - 'THIRD_PARTY_NOTICES.md'
-              - 'src/maapetit/mcp/**'
+              - 'src/arrowpetit/mcp/**'
               - 'tests/test_docs_and_mcp.py'
               - '.github/workflows/ci.yml'
             github_yaml:
@@ -164,7 +164,7 @@ jobs:
           $report = uv run --frozen ty check @options --exit-zero-on-warning --output-format concise
           $report
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          '### ty · Python conditions (advisory, [#358](https://github.com/architect9331/MaaPetit/issues/358))' >> $env:GITHUB_STEP_SUMMARY
+          '### ty · Python conditions (advisory, [#358](https://github.com/architect9331/ArrowPetit/issues/358))' >> $env:GITHUB_STEP_SUMMARY
           foreach ($rule in $rules) {
             $count = ($report | Select-String -SimpleMatch "warning[$rule]").Count
             "- **$rule** · $count" >> $env:GITHUB_STEP_SUMMARY

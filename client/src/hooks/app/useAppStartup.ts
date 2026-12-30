@@ -414,7 +414,7 @@ export function useAppStartup(
                     label: t('framework.downloadFullPackage', '下载完整包'),
                     onClick: () => {
                       void import('@tauri-apps/plugin-opener')
-                        .then(({ openUrl }) => openUrl('https://github.com/architect9331/MaaPetit/releases'))
+                        .then(({ openUrl }) => openUrl('https://github.com/architect9331/ArrowPetit/releases'))
                         .catch((error) => log.warn('打开下载页面失败:', error));
                     },
                   }

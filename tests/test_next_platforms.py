@@ -10,22 +10,22 @@ from unittest.mock import patch
 
 import numpy as np
 
-from maapetit.agent.daily.runtime import Runtime
-from maapetit.agent.game_keys import GameKeys
-from maapetit.agent.mac import pointer, window
-from maapetit.agent.mac.controller import MacController
-from maapetit.agent.mac.input import MacForegroundInput
-from maapetit.agent.navigation.controller import LinuxForegroundInput
-from maapetit.agent.next.l1 import runtime_adapter
-from maapetit.agent.next.l1.ops import Sent
-from maapetit.agent.next.l1.runtime_adapter import RuntimeOps
-from maapetit.agent.next.l2.cooking_catalog import CookingCatalogVision
-from maapetit.agent.next.l2.cooking_inventory import CookingInventoryVision, DetectionFailed
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.daily.runtime import Runtime
+from arrowpetit.agent.game_keys import GameKeys
+from arrowpetit.agent.mac import pointer, window
+from arrowpetit.agent.mac.controller import MacController
+from arrowpetit.agent.mac.input import MacForegroundInput
+from arrowpetit.agent.navigation.controller import LinuxForegroundInput
+from arrowpetit.agent.next.l1 import runtime_adapter
+from arrowpetit.agent.next.l1.ops import Sent
+from arrowpetit.agent.next.l1.runtime_adapter import RuntimeOps
+from arrowpetit.agent.next.l2.cooking_catalog import CookingCatalogVision
+from arrowpetit.agent.next.l2.cooking_inventory import CookingInventoryVision, DetectionFailed
+from arrowpetit.agent.task_control import TaskStopped
 
 FRAME = np.zeros((720, 1280, 3), np.uint8)
-CATALOG = "maapetit.agent.next.l2.cooking_catalog"
-INVENTORY = "maapetit.agent.next.l2.cooking_inventory"
+CATALOG = "arrowpetit.agent.next.l2.cooking_catalog"
+INVENTORY = "arrowpetit.agent.next.l2.cooking_inventory"
 
 
 class Job:

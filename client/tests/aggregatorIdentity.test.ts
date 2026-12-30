@@ -63,7 +63,7 @@ describe('aggregator multi-identity storage', () => {
       authorName: '旅人乙',
       authorUid: '987654321',
     });
-    expect(JSON.parse(storage.get('maapetit.aggregator.identity') ?? '{}')).toEqual({
+    expect(JSON.parse(storage.get('arrowpetit.aggregator.identity') ?? '{}')).toEqual({
       starCode: 'CD34EF56',
       authorName: '旅人乙',
       authorUid: '987654321',
@@ -124,7 +124,7 @@ describe('aggregator multi-identity storage', () => {
       }),
     ).toThrow();
 
-    storage.set('maapetit.aggregator.identities', '{corrupt');
+    storage.set('arrowpetit.aggregator.identities', '{corrupt');
     expect(getAggregatorIdentityStore()).toEqual({ profiles: [], defaultId: null });
   });
 

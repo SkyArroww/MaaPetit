@@ -12,17 +12,17 @@ for p in (str(ROOT), str(ROOT / "agent")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from maapetit.agent.navigation.island_cache import IslandCacheStore
-from maapetit.agent.navigation.map_objects import TreeObject
-from maapetit.agent.navigation.minimap_bridge import (
+from arrowpetit.agent.navigation.island_cache import IslandCacheStore
+from arrowpetit.agent.navigation.map_objects import TreeObject
+from arrowpetit.agent.navigation.minimap_bridge import (
     MINIMAP_SCHEMA_VERSION,
     MinimapStatePublisher,
     default_minimap_state_path,
     poll_overrides_if_changed,
 )
-from maapetit.agent.navigation.pose_fusion import PoseEstimate
-from maapetit.agent.navigation.minimap_bridge import _serialize_pose
-from maapetit.agent.navigation.weighted_grid import WeightedPath, WeightedWaypoint
+from arrowpetit.agent.navigation.pose_fusion import PoseEstimate
+from arrowpetit.agent.navigation.minimap_bridge import _serialize_pose
+from arrowpetit.agent.navigation.weighted_grid import WeightedPath, WeightedWaypoint
 
 
 class MinimapBridgeTests(unittest.TestCase):

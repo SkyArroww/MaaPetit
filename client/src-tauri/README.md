@@ -1,14 +1,14 @@
-# MaaPetit Rust workspace
+# ArrowPetit Rust workspace
 
-桌面入口 `mxu` 和无头入口 `maapetit-daemon` 负责组装服务。两者都可以启动
-`maapetit-web`，退出时先关闭监听，再清理自动化实例、鼠标守护和遥测。
+桌面入口 `mxu` 和无头入口 `arrowpetit-daemon` 负责组装服务。两者都可以启动
+`arrowpetit-web`，退出时先关闭监听，再清理自动化实例、鼠标守护和遥测。
 Tauri 的参数名与事件名由桌面入口维护，HTTP 和 WebSocket 的协议由 Web 层维护。
 
 参见[桌面和浏览器的业务能力与调用清单](HOST_API.md)。
 
 ## 代码位置
 
-下表省略了库名的 `maapetit-` 前缀。对外接口在各库的 `src/lib.rs` 中定义或显式导出。
+下表省略了库名的 `arrowpetit-` 前缀。对外接口在各库的 `src/lib.rs` 中定义或显式导出。
 
 | 库 | 职责 |
 | --- | --- |
@@ -42,8 +42,8 @@ Tauri 的参数名与事件名由桌面入口维护，HTTP 和 WebSocket 的协�
 在 `client/src-tauri` 运行。先单独检查所改库，避免其他成员启用的 Cargo 特性掩盖依赖遗漏。
 
 ```powershell
-cargo check --locked -p maapetit-aggregator --all-targets
-cargo test --locked -p maapetit-aggregator
+cargo check --locked -p arrowpetit-aggregator --all-targets
+cargo test --locked -p arrowpetit-aggregator
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```

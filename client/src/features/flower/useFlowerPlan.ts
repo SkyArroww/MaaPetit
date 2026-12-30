@@ -14,7 +14,7 @@ import {
 } from '@/utils/flowerPlan';
 import { getLayoutInputs, getRecipeSelection } from './layoutInputs';
 
-const MAX_COUNT_STORAGE_KEY = 'maapetit-flower-max-count-v1';
+const MAX_COUNT_STORAGE_KEY = 'arrowpetit-flower-max-count-v1';
 export const MIN_MAX_FLOWER_COUNT = 4;
 
 function parseMaxFlowerCount(raw: string, fallback: number) {

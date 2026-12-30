@@ -208,7 +208,7 @@ describe('workbench detail navigation', () => {
   it('offers to clear the stock only when it holds a flower the shop does not sell', async () => {
     let saved = JSON.stringify({ 'moon_rose:pink': 3 });
     vi.stubGlobal('localStorage', {
-      getItem: (key: string) => (key === 'maapetit-flower-inventory-v1' ? saved : null),
+      getItem: (key: string) => (key === 'arrowpetit-flower-inventory-v1' ? saved : null),
       setItem: () => {},
       removeItem: () => {},
     });
@@ -764,7 +764,7 @@ describe('crop workbench navigation', () => {
   });
 
   function failFirstCodexSave() {
-    const ownedKey = 'maapetit-crop-owned-v1';
+    const ownedKey = 'arrowpetit-crop-owned-v1';
     const storage = new Map([[ownedKey, '[30215]']]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => storage.get(key) ?? null,
@@ -966,7 +966,7 @@ describe('starsea creature references', () => {
   it('shows which creatures on an islet are caught, from the creature record', async () => {
     const islet = islets.find((entry) => entry.creatures.fish.length > 1)!;
     const [first] = islet.creatures.fish.map(String);
-    const stored = new Map([['maapetit-creature-owned-v1', JSON.stringify([first])]]);
+    const stored = new Map([['arrowpetit-creature-owned-v1', JSON.stringify([first])]]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => stored.get(key) ?? null,
       setItem: (key: string, value: string) => void stored.set(key, value),
@@ -984,14 +984,14 @@ describe('starsea creature references', () => {
     expect(gridCard && text(gridCard)).toContain(`生物收集 1 / ${uniqueCount}`);
 
     // The Starsea page only reads the creature record; it never writes it.
-    expect(stored.get('maapetit-creature-owned-v1')).toBe(JSON.stringify([first]));
+    expect(stored.get('arrowpetit-creature-owned-v1')).toBe(JSON.stringify([first]));
   });
 
   it('keeps the list\'s creatures column to the numbers, with the wording as its tooltip', async () => {
     const islet = islets.find((entry) => entry.creatures.fish.length > 1)!;
     const [first] = islet.creatures.fish.map(String);
     vi.stubGlobal('localStorage', {
-      getItem: (key: string) => (key === 'maapetit-creature-owned-v1' ? JSON.stringify([first]) : null),
+      getItem: (key: string) => (key === 'arrowpetit-creature-owned-v1' ? JSON.stringify([first]) : null),
       setItem: () => {},
       removeItem: () => {},
     });
@@ -1311,7 +1311,7 @@ describe('starsea creature progress', () => {
 });
 
 describe('starsea bountiful chests', () => {
-  const KEY = 'maapetit-starsea-chest-v1';
+  const KEY = 'arrowpetit-starsea-chest-v1';
   let values: Map<string, string>;
   beforeEach(() => {
     values = new Map();
@@ -1332,7 +1332,7 @@ describe('starsea bountiful chests', () => {
     await click(chestRow()!.elements('button')[0]);
     expect(chestRow()!.getAttribute('data-islet-chest')).toBe('opened');
     expect(JSON.parse(values.get(KEY)!)).toEqual(['heartsea']);
-    expect(JSON.parse(values.get('maapetit-starsea-visited-v1') ?? '[]')).toEqual([]);
+    expect(JSON.parse(values.get('arrowpetit-starsea-visited-v1') ?? '[]')).toEqual([]);
   });
 
   it('are not offered on islets without one', async () => {
@@ -1392,7 +1392,7 @@ describe('neighbor gift tags', () => {
 
 describe('crop codex clear', () => {
   it('asks before clearing every form of every crop, and cancel keeps the progress', async () => {
-    const values = new Map<string, string>([['maapetit-crop-owned-v1', JSON.stringify([CROP_CATALOG[0].fruits[0].id, CROP_CATALOG[1].fruits[0].id])]]);
+    const values = new Map<string, string>([['arrowpetit-crop-owned-v1', JSON.stringify([CROP_CATALOG[0].fruits[0].id, CROP_CATALOG[1].fruits[0].id])]]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => values.get(key) ?? null,
       setItem: (key: string, value: string) => values.set(key, value),

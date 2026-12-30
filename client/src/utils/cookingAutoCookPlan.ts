@@ -84,9 +84,9 @@ export interface SlotPick {
   maxStars?: AutoCookStars;
 }
 
-export const AUTO_COOK_PLAN_KEY = 'maapetit-cooking-autocook-plan-v1';
+export const AUTO_COOK_PLAN_KEY = 'arrowpetit-cooking-autocook-plan-v1';
 /** 工作台「自动探索」页签的方案（只放先探索的菜，0 份），和「自动做菜」分开保存 */
-export const AUTO_EXPLORE_PLAN_KEY = 'maapetit-cooking-explore-plan-v1';
+export const AUTO_EXPLORE_PLAN_KEY = 'arrowpetit-cooking-explore-plan-v1';
 export const AUTO_COOK_QUALITIES: readonly AutoCookQuality[] = ['white', 'blue', 'purple', 'gold'];
 export const AUTO_COOK_STARS: readonly AutoCookStars[] = [1, 2, 3];
 export const AUTO_COOK_MAX_DISHES = 30;

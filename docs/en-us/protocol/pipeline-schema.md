@@ -1,6 +1,6 @@
 # Pipeline & Model Spec
 
-MaaFramework loads everything under `resource/` as a single resource bundle (`default`). Unlike purely declarative MAA projects where every click is chained in JSON, MaaPetit uses compact JSON entry nodes to receive `pipeline_override` parameters and delegates 3D movement, vision loops, and cooperative pause guards to Python custom actions.
+MaaFramework loads everything under `resource/` as a single resource bundle (`default`). Unlike purely declarative MAA projects where every click is chained in JSON, ArrowPetit uses compact JSON entry nodes to receive `pipeline_override` parameters and delegates 3D movement, vision loops, and cooperative pause guards to Python custom actions.
 
 ## `resource/` Directory Layout
 
@@ -34,11 +34,11 @@ resource/
 
 `petit_windows` sets `"display_short_side": 720` in `interface.json`. All `roi` rectangles (`[x, y, width, height]`) and template crops inside `resource/pipeline/*.json` and `resource/image/` use `1280x720` coordinates assuming a `16:9` viewport.
 
-When `GameDisplayProfile` is switched to `Fullscreen16x10` (`MaaPetit_DisplayProfile`), `agent/game_view.py` validates the `16:10` aspect ratio and maps UI anchor coordinates inside Python vision modules before clicking. Incompatible aspect ratios trigger `GameFrameSizeError` in `ForegroundSession.validate_frame()` before any recovery click can fire.
+When `GameDisplayProfile` is switched to `Fullscreen16x10` (`ArrowPetit_DisplayProfile`), `agent/game_view.py` validates the `16:10` aspect ratio and maps UI anchor coordinates inside Python vision modules before clicking. Incompatible aspect ratios trigger `GameFrameSizeError` in `ForegroundSession.validate_frame()` before any recovery click can fire.
 
 ## Pipeline JSON Files & Node Patterns
 
-MaaFramework merges all five `resource/pipeline/*.json` files (62 nodes total) into one flat namespace prefixed with `MaaPetit_`:
+MaaFramework merges all five `resource/pipeline/*.json` files (62 nodes total) into one flat namespace prefixed with `ArrowPetit_`:
 
 ### 1. Custom Action Entry Nodes (`common.json`, `exploration.json`, `start_game.json`)
 
@@ -46,10 +46,10 @@ Each user-facing task points its `entry` at a `DirectHit` node that invokes a Py
 
 ```json
 {
-  "MaaPetit_CoastalFishing": {
+  "ArrowPetit_CoastalFishing": {
     "recognition": "DirectHit",
     "action": "Custom",
-    "custom_action": "maapetit.coastal_fishing",
+    "custom_action": "arrowpetit.coastal_fishing",
     "custom_action_param": {
       "max_catches": 0,
       "bite_timeout": 18.0,
@@ -68,63 +68,63 @@ When a user changes an option in the UI, the option's `pipeline_override` overwr
 
 ### 2. Settings Carrier Nodes (`runtime_options.json`, `exploration.json`)
 
-Global options that affect every task (such as `FocusLostBehavior`, `GameDisplayProfile`, `MouseMotionSpeed`, and the 11 Resident Assist toggles) target carrier nodes bound to `"custom_action": "maapetit.feature_settings"`:
+Global options that affect every task (such as `FocusLostBehavior`, `GameDisplayProfile`, `MouseMotionSpeed`, and the 11 Resident Assist toggles) target carrier nodes bound to `"custom_action": "arrowpetit.feature_settings"`:
 
-- `runtime_options.json`: `MaaPetit_FocusLost` (`mode: "pause"`), `MaaPetit_DisplayProfile` (`profile: "Windowed16x9"`), `MaaPetit_MouseMotion` (`speed: "instant"`).
-- `exploration.json`: `MaaPetit_Assist_Dialogue`, `MaaPetit_Assist_DialogueChoice`, `MaaPetit_Assist_Pickup`, `MaaPetit_Assist_PickupFilter`, `MaaPetit_Assist_Fishing`, `MaaPetit_Assist_AutoEat`, `MaaPetit_Assist_AutoJump`, `MaaPetit_Assist_AutoSprint`, `MaaPetit_Assist_AutoCatch`, `MaaPetit_Assist_AutoBug`, `MaaPetit_Assist_Rhythm`, `MaaPetit_Assist_Rhythm_Audio`, `MaaPetit_Assist_Cooking`, `MaaPetit_Assist_Crafting`, `MaaPetit_Assist_Footprints`, `MaaPetit_Assist_Encyclopedia`.
+- `runtime_options.json`: `ArrowPetit_FocusLost` (`mode: "pause"`), `ArrowPetit_DisplayProfile` (`profile: "Windowed16x9"`), `ArrowPetit_MouseMotion` (`speed: "instant"`).
+- `exploration.json`: `ArrowPetit_Assist_Dialogue`, `ArrowPetit_Assist_DialogueChoice`, `ArrowPetit_Assist_Pickup`, `ArrowPetit_Assist_PickupFilter`, `ArrowPetit_Assist_Fishing`, `ArrowPetit_Assist_AutoEat`, `ArrowPetit_Assist_AutoJump`, `ArrowPetit_Assist_AutoSprint`, `ArrowPetit_Assist_AutoCatch`, `ArrowPetit_Assist_AutoBug`, `ArrowPetit_Assist_Rhythm`, `ArrowPetit_Assist_Rhythm_Audio`, `ArrowPetit_Assist_Cooking`, `ArrowPetit_Assist_Crafting`, `ArrowPetit_Assist_Footprints`, `ArrowPetit_Assist_Encyclopedia`.
 
-These carrier nodes return `RunResult(success=True)` if executed directly; their primary role is holding overridden `custom_action_param` JSON so any active Python session can query `client_config.node_action_params(context, "MaaPetit_FocusLost")` via `context.get_node_data()`.
+These carrier nodes return `RunResult(success=True)` if executed directly; their primary role is holding overridden `custom_action_param` JSON so any active Python session can query `client_config.node_action_params(context, "ArrowPetit_FocusLost")` via `context.get_node_data()`.
 
 ### 3. Configurable Keybind Nodes (`game_keys.json`)
 
-`game_keys.json` defines seven key nodes (`MaaPetit_Key_Phone`, `MaaPetit_Key_Map`, `MaaPetit_Key_Backpack`, `MaaPetit_Key_Menu`, `MaaPetit_Key_Interact`, `MaaPetit_Key_Jump`, `MaaPetit_Key_Skip`), all wired to `PressConfiguredKeyAction` with `{ "action": "<slot>", "key": "<default>" }`. Python helpers read or invoke these nodes so user keybind overrides apply consistently across menus and exploration.
+`game_keys.json` defines seven key nodes (`ArrowPetit_Key_Phone`, `ArrowPetit_Key_Map`, `ArrowPetit_Key_Backpack`, `ArrowPetit_Key_Menu`, `ArrowPetit_Key_Interact`, `ArrowPetit_Key_Jump`, `ArrowPetit_Key_Skip`), all wired to `PressConfiguredKeyAction` with `{ "action": "<slot>", "key": "<default>" }`. Python helpers read or invoke these nodes so user keybind overrides apply consistently across menus and exploration.
 
 ### 4. Declarative OCR & Combinator Nodes (`common.json`, `start_game.json`)
 
-- `common.json` provides reusable OCR probes (`MaaPetit_Daily_OCR`, `MaaPetit_MainDetected`, `MaaPetit_RewardLayer`), an Escape helper (`MaaPetit_ReturnMain`, virtual key `27`), a template recognition prototype (`MaaPetit_UITemplate`), and `MaaPetit_Daily_Message` (`LogMessageAction`), which Python tasks call via `context.run_task("MaaPetit_Daily_Message", ...)` to push live `Node.Action.Starting` status lines to the client UI.
-- `start_game.json` uses MaaFramework v5 `And` (`all_of`, `box_index`) and `Or` (`any_of`) recognition combinators (`MaaPetit_StartGame_UpdateDialog`, `MaaPetit_StartGame_UpdateConfirm`, `MaaPetit_StartGame_UpdateNext`, `MaaPetit_StartGame_RestartConfirm`) to detect in-game resource update prompts, click confirm buttons, and wait for login or main-screen arrival.
+- `common.json` provides reusable OCR probes (`ArrowPetit_Daily_OCR`, `ArrowPetit_MainDetected`, `ArrowPetit_RewardLayer`), an Escape helper (`ArrowPetit_ReturnMain`, virtual key `27`), a template recognition prototype (`ArrowPetit_UITemplate`), and `ArrowPetit_Daily_Message` (`LogMessageAction`), which Python tasks call via `context.run_task("ArrowPetit_Daily_Message", ...)` to push live `Node.Action.Starting` status lines to the client UI.
+- `start_game.json` uses MaaFramework v5 `And` (`all_of`, `box_index`) and `Or` (`any_of`) recognition combinators (`ArrowPetit_StartGame_UpdateDialog`, `ArrowPetit_StartGame_UpdateConfirm`, `ArrowPetit_StartGame_UpdateNext`, `ArrowPetit_StartGame_RestartConfirm`) to detect in-game resource update prompts, click confirm buttons, and wait for login or main-screen arrival.
 
 ## Registered Custom Actions & Recognitions
 
 All Python extensions register through decorators in `agent/registration.py` (`@agent_action` and `@agent_recognition`) when `agent/main.py` imports the 12 modules under `agent/action/` and 1 module under `agent/recognition/`.
 
-Custom actions live in the `maapetit.*` namespace, beside a few PascalCase utility and placeholder actions; the table below lists them. There is one custom recognition, `maapetit.ui_template`.
+Custom actions live in the `arrowpetit.*` namespace, beside a few PascalCase utility and placeholder actions; the table below lists them. There is one custom recognition, `arrowpetit.ui_template`.
 
 ### Custom Actions (`@agent_action`)
 
 | Registration Name | Python Class | Source File | Flags / Telemetry | Responsibility |
 | --- | --- | --- | --- | --- |
-| `maapetit.start_game` | `StartGameAction` | `agent/action/start_game.py` | `stop_on_failure=True` | Launches official launcher/game, handles patches and login, aborts queue on failure |
-| `maapetit.close_game` | `CloseGameAction` | `agent/action/close_game.py` | Standard | Closes game window gracefully, with optional timeout force-kill |
-| `maapetit.claim_mail` | `ClaimMailAction` | `agent/action/claim_tasks.py` | Standard | Opens Mailbox, claims attachments, optionally deletes read mail |
-| `maapetit.claim_events` | `ClaimEventsAction` | `agent/action/claim_tasks.py` | Standard | Claims Event Center check-ins and available event tabs |
-| `maapetit.claim_footprints` | `ClaimFootprintsAction` | `agent/action/claim_tasks.py` | Standard | Claims Loomix Footprints daily tasks and milestone rewards |
-| `maapetit.claim_encyclopedia` | `ClaimEncyclopediaAction` | `agent/action/claim_tasks.py` | Standard | Claims new discovery rewards across Omnidex categories |
-| `maapetit.claim_bazaar_daily` | `ClaimBazaarDailyAction` | `agent/action/claim_tasks.py` | Standard | Travels to Galactic Bazaar and completes daily social claims |
-| `maapetit.auto_navigate` | `AutoNavigateAction` | `agent/action/claim_tasks.py` | Standard | 3D navigation to Galactic Bazaar (via Elsasani), Elsasani, or custom Neighbor |
-| `maapetit.redeem_codes` | `RedeemCodesAction` | `agent/action/claim_tasks.py` | Standard | Redeems built-in launch codes and user-supplied gift codes |
-| `maapetit.coastal_fishing` | `CoastalFishingAction` | `agent/action/coastal_fishing.py` | Standard | Coastal patrol sprint, coastline segmentation, smooth 180-deg turn, `M`-map return to sea, and fishing (supports `patrol_only: true` via `MaaPetit_CoastalPatrolTest`) |
-| `maapetit.bazaar_bridge_fishing` | `BazaarBridgeFishingAction` | `agent/action/bazaar_bridge_fishing.py` | Standard | Galactic Bazaar H-bridge patrol fishing with player-competition avoidance |
-| `maapetit.next.cooking_inventory_scan` | `CookingInventoryScanAction` | `agent/next/wiring/cooking_inventory_scan.py` | Standard | Refactored experimental task: opens All in Free Cook, reads each ingredient's type, stars and count page by page, and saves them to the account's cooking record; selects a stack it does not recognize to read its name and takes it out of the tray again, without using ingredients or cooking |
-| `maapetit.next.cooking_recipe_scan` | `CookingRecipeScanAction` | `agent/next/wiring/cooking_recipe_scan.py` | Standard | Refactored experimental task: opens the four recipe tabs, names dishes from their card pictures (checking one card first), reads proficiency, and saves them to the account's cooking record without cooking |
-| `maapetit.next.auto_cook` | `AutoCookNextAction` | `agent/next/wiring/cooking_auto_cook.py` | Standard | Auto-Cooking (`MaaPetit_AutoCook`): cooks the selected dish or a recipe list in turn, splits the portions into rounds or stops after a number of rounds, can put chosen ingredients into slots, and checks the quality range before cooking |
-| `maapetit.next.value_cook` | `ValueCookNextAction` | `agent/next/wiring/cooking_value_cook.py` | Standard | Best-Value Cooking (`MaaPetit_ValueCook`): reads the ingredients the selected Perfect dish can use, cooks the combinations whose sale price gains the most from rounding first, and moves on when an ingredient runs out; can also only write the plan |
-| `maapetit.next.album_scan` | `AlbumScanAction` | `agent/next/wiring/album_scan.py` | Standard | Used by **Sync Album** in the client: from the Omnidex home page, pages through the creature, plant, dish, furniture and outfit tabs, reads the names of collected items, and writes them to `cache/album-sync.json`; it only looks and scrolls |
-| `maapetit.next.bag_scan` | `BagScanAction` | `agent/next/wiring/bag_scan.py` | Standard | Used by **Scan Backpack** in the client: opens the backpack, pages through the chosen tabs (`tabs`: `consumables`, `planting`, `creatures`, `clothing`, `furniture`, `others`), names items by the icons of the optional icon pack or those the client downloaded and by the pictures earlier scans kept, furniture and clothing also by their order, selects the ones left to read their names in the details, reads the number in the corner and a creature's stars, and writes them to `cache/bag-scan.json`; it only looks, scrolls, and selects items |
-| `maapetit.exploration` | `ExplorationAction` | `agent/action/exploration.py` | Standard | Resident Assist background loop driving all 11 exploration helpers |
-| `maapetit.feature_settings` | `FeatureSettingsAction` | `agent/action/daily_config.py` | Telemetry-silent | No-op carrier action storing `pipeline_override` settings on `MaaPetit_FocusLost`, `MaaPetit_DisplayProfile`, `MaaPetit_MouseMotion`, and `MaaPetit_Assist_*` |
-| `maapetit.daily_module` | `DailyModuleAction` | `agent/action/daily_tasks.py` | Standard | Dispatches single `[daily]` placeholder modules (`crop_market`, `galactic_bazaar`) |
-| `maapetit.shop_item_scan` | `ShopItemScanAction` | `agent/action/shop_item_scan.py` | Standard | Runs the Glenn's Goods item-scan key pipeline, including title/item OCR and aggregator publishing |
-| `maapetit.game_key` | `GameKeyAction` | `agent/action/game_key.py` | Telemetry-silent | Resolves and sends configured logical game key actions |
-| `PressConfiguredKeyAction` | `PressConfiguredKeyAction` | `agent/action/game_key.py` | Telemetry-silent | Sends the key configured on `MaaPetit_Key_*` nodes in `game_keys.json` |
-| `LogMessageAction` | `LogMessageAction` | `agent/action/daily_config.py` | Telemetry-silent | Writes `message` to `message_log` via `MaaPetit_Daily_Message` |
-| `DailyRoutineAction` | `DailyRoutineAction` | `agent/action/daily_tasks.py` | `stop_on_failure=True` | Orchestrator for the `[daily]` development placeholder (`MaaPetit_DailyRoutine`) |
+| `arrowpetit.start_game` | `StartGameAction` | `agent/action/start_game.py` | `stop_on_failure=True` | Launches official launcher/game, handles patches and login, aborts queue on failure |
+| `arrowpetit.close_game` | `CloseGameAction` | `agent/action/close_game.py` | Standard | Closes game window gracefully, with optional timeout force-kill |
+| `arrowpetit.claim_mail` | `ClaimMailAction` | `agent/action/claim_tasks.py` | Standard | Opens Mailbox, claims attachments, optionally deletes read mail |
+| `arrowpetit.claim_events` | `ClaimEventsAction` | `agent/action/claim_tasks.py` | Standard | Claims Event Center check-ins and available event tabs |
+| `arrowpetit.claim_footprints` | `ClaimFootprintsAction` | `agent/action/claim_tasks.py` | Standard | Claims Loomix Footprints daily tasks and milestone rewards |
+| `arrowpetit.claim_encyclopedia` | `ClaimEncyclopediaAction` | `agent/action/claim_tasks.py` | Standard | Claims new discovery rewards across Omnidex categories |
+| `arrowpetit.claim_bazaar_daily` | `ClaimBazaarDailyAction` | `agent/action/claim_tasks.py` | Standard | Travels to Galactic Bazaar and completes daily social claims |
+| `arrowpetit.auto_navigate` | `AutoNavigateAction` | `agent/action/claim_tasks.py` | Standard | 3D navigation to Galactic Bazaar (via Elsasani), Elsasani, or custom Neighbor |
+| `arrowpetit.redeem_codes` | `RedeemCodesAction` | `agent/action/claim_tasks.py` | Standard | Redeems built-in launch codes and user-supplied gift codes |
+| `arrowpetit.coastal_fishing` | `CoastalFishingAction` | `agent/action/coastal_fishing.py` | Standard | Coastal patrol sprint, coastline segmentation, smooth 180-deg turn, `M`-map return to sea, and fishing (supports `patrol_only: true` via `ArrowPetit_CoastalPatrolTest`) |
+| `arrowpetit.bazaar_bridge_fishing` | `BazaarBridgeFishingAction` | `agent/action/bazaar_bridge_fishing.py` | Standard | Galactic Bazaar H-bridge patrol fishing with player-competition avoidance |
+| `arrowpetit.next.cooking_inventory_scan` | `CookingInventoryScanAction` | `agent/next/wiring/cooking_inventory_scan.py` | Standard | Refactored experimental task: opens All in Free Cook, reads each ingredient's type, stars and count page by page, and saves them to the account's cooking record; selects a stack it does not recognize to read its name and takes it out of the tray again, without using ingredients or cooking |
+| `arrowpetit.next.cooking_recipe_scan` | `CookingRecipeScanAction` | `agent/next/wiring/cooking_recipe_scan.py` | Standard | Refactored experimental task: opens the four recipe tabs, names dishes from their card pictures (checking one card first), reads proficiency, and saves them to the account's cooking record without cooking |
+| `arrowpetit.next.auto_cook` | `AutoCookNextAction` | `agent/next/wiring/cooking_auto_cook.py` | Standard | Auto-Cooking (`ArrowPetit_AutoCook`): cooks the selected dish or a recipe list in turn, splits the portions into rounds or stops after a number of rounds, can put chosen ingredients into slots, and checks the quality range before cooking |
+| `arrowpetit.next.value_cook` | `ValueCookNextAction` | `agent/next/wiring/cooking_value_cook.py` | Standard | Best-Value Cooking (`ArrowPetit_ValueCook`): reads the ingredients the selected Perfect dish can use, cooks the combinations whose sale price gains the most from rounding first, and moves on when an ingredient runs out; can also only write the plan |
+| `arrowpetit.next.album_scan` | `AlbumScanAction` | `agent/next/wiring/album_scan.py` | Standard | Used by **Sync Album** in the client: from the Omnidex home page, pages through the creature, plant, dish, furniture and outfit tabs, reads the names of collected items, and writes them to `cache/album-sync.json`; it only looks and scrolls |
+| `arrowpetit.next.bag_scan` | `BagScanAction` | `agent/next/wiring/bag_scan.py` | Standard | Used by **Scan Backpack** in the client: opens the backpack, pages through the chosen tabs (`tabs`: `consumables`, `planting`, `creatures`, `clothing`, `furniture`, `others`), names items by the icons of the optional icon pack or those the client downloaded and by the pictures earlier scans kept, furniture and clothing also by their order, selects the ones left to read their names in the details, reads the number in the corner and a creature's stars, and writes them to `cache/bag-scan.json`; it only looks, scrolls, and selects items |
+| `arrowpetit.exploration` | `ExplorationAction` | `agent/action/exploration.py` | Standard | Resident Assist background loop driving all 11 exploration helpers |
+| `arrowpetit.feature_settings` | `FeatureSettingsAction` | `agent/action/daily_config.py` | Telemetry-silent | No-op carrier action storing `pipeline_override` settings on `ArrowPetit_FocusLost`, `ArrowPetit_DisplayProfile`, `ArrowPetit_MouseMotion`, and `ArrowPetit_Assist_*` |
+| `arrowpetit.daily_module` | `DailyModuleAction` | `agent/action/daily_tasks.py` | Standard | Dispatches single `[daily]` placeholder modules (`crop_market`, `galactic_bazaar`) |
+| `arrowpetit.shop_item_scan` | `ShopItemScanAction` | `agent/action/shop_item_scan.py` | Standard | Runs the Glenn's Goods item-scan key pipeline, including title/item OCR and aggregator publishing |
+| `arrowpetit.game_key` | `GameKeyAction` | `agent/action/game_key.py` | Telemetry-silent | Resolves and sends configured logical game key actions |
+| `PressConfiguredKeyAction` | `PressConfiguredKeyAction` | `agent/action/game_key.py` | Telemetry-silent | Sends the key configured on `ArrowPetit_Key_*` nodes in `game_keys.json` |
+| `LogMessageAction` | `LogMessageAction` | `agent/action/daily_config.py` | Telemetry-silent | Writes `message` to `message_log` via `ArrowPetit_Daily_Message` |
+| `DailyRoutineAction` | `DailyRoutineAction` | `agent/action/daily_tasks.py` | `stop_on_failure=True` | Orchestrator for the `[daily]` development placeholder (`ArrowPetit_DailyRoutine`) |
 | `InspectUIAction` | `InspectUIAction` | `agent/action/daily_tasks.py` | Telemetry-silent | Captures tagged UI frames and OCR dumps for `inspect_daily_ui` (`developer` group) |
 
 > [!NOTE]
-> `agent/registration.py` also lists `"maapetit.daily_config"` in `_TELEMETRY_SILENT_ACTIONS` alongside `LogMessageAction`, `InspectUIAction`, `PressConfiguredKeyAction`, `maapetit.feature_settings`, and `maapetit.game_key` as reserved silent names. `maapetit.shop_item_scan` is a user-facing task and is not telemetry-silent.
+> `agent/registration.py` also lists `"arrowpetit.daily_config"` in `_TELEMETRY_SILENT_ACTIONS` alongside `LogMessageAction`, `InspectUIAction`, `PressConfiguredKeyAction`, `arrowpetit.feature_settings`, and `arrowpetit.game_key` as reserved silent names. `arrowpetit.shop_item_scan` is a user-facing task and is not telemetry-silent.
 
-### Custom Recognition (`maapetit.ui_template`)
+### Custom Recognition (`arrowpetit.ui_template`)
 
 `UITemplateRecognition` (`agent/recognition/ui_template.py`) performs brightness-thresholded or HSV color-filtered template matching via `cv2.matchTemplate(..., cv2.TM_CCORR_NORMED)` against assets inside `resource/image/`.
 

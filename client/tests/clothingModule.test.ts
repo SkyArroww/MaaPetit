@@ -35,7 +35,7 @@ vi.mock('@/services/hostClient', async (original) => ({
 
 import { ClothingWorkbenchModal } from '@/components/ClothingWorkbenchModal';
 
-const FURNITURE_KEY = 'maapetit-furniture-owned-v1';
+const FURNITURE_KEY = 'arrowpetit-furniture-owned-v1';
 
 let dom: ReturnType<typeof makeWorkbenchDom>;
 let root: Root;

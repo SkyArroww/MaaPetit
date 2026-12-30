@@ -57,7 +57,7 @@ const view = (sections: BackpackSections, ingredients: CuisineInventory | null =
 const NO_INGREDIENTS: ScannedIngredients = { items: {}, unresolved: [], gone: [], doubtful: [], full: false };
 const CLOTHING = { cells: 1, unknown: 0, items: [{ name: '小星苗玩偶鞋1', count: 1 }] };
 
-const owned = (group: string): string[] => JSON.parse(localStorage.getItem(`maapetit-${group}-owned-v1`) ?? '[]');
+const owned = (group: string): string[] => JSON.parse(localStorage.getItem(`arrowpetit-${group}-owned-v1`) ?? '[]');
 
 beforeEach(async () => {
   vi.clearAllMocks();
@@ -236,7 +236,7 @@ describe('what is in the backpack', () => {
   it('is added to the marks there are, once, and only what the handbook has', () => {
     const reloads = vi.fn();
     window.addEventListener(WORKBENCH_PROGRESS_RELOAD_EVENT, reloads);
-    localStorage.setItem('maapetit-furniture-owned-v1', JSON.stringify([stool]));
+    localStorage.setItem('arrowpetit-furniture-owned-v1', JSON.stringify([stool]));
     expect(markCollected('furniture', [chair, stool, 'no such chair'])).toBe(1);
     expect(owned('furniture')).toEqual([stool, chair]);
     expect(markCollected('furniture', [chair])).toBe(0);
@@ -277,14 +277,14 @@ describe('what is in the backpack', () => {
   });
 
   it('is no such list either when the saved one could not be read', () => {
-    localStorage.setItem('maapetit-creature-owned-v1', '{bad');
+    localStorage.setItem('arrowpetit-creature-owned-v1', '{bad');
     markCollected('creature', [String(koi.id)]);
     expect(collectedIngredients()).toEqual({ items: [], categories: [] });
   });
 
   it('is added to a list the player has started, which goes on counting', () => {
     const sunfish = getMaterialByName('太阳鱼')!;
-    localStorage.setItem('maapetit-creature-owned-v1', JSON.stringify([String(sunfish.id)]));
+    localStorage.setItem('arrowpetit-creature-owned-v1', JSON.stringify([String(sunfish.id)]));
     markCollected('creature', [String(koi.id)]);
     expect(collectedIngredients()).toEqual({ items: [koi, sunfish].map(({ id }) => String(id)).sort(), categories: ['aquatic', 'coastal'] });
   });
@@ -342,7 +342,7 @@ describe('running a scan', () => {
     toggleBagSection('clothing');
     await startBagScan();
     const run = mocks.runWorkbenchTask.mock.calls[0][0] as Run;
-    expect(run.entry).toBe('MaaPetit_BagScanNext');
+    expect(run.entry).toBe('ArrowPetit_BagScanNext');
     expect(run.params.tabs).toEqual(['clothing', 'furniture']);
     expect(run.params.session).toMatch(/^[a-f0-9]{32}$/);
     expect(mocks.apiGet).toHaveBeenCalledWith(`/bag-scan?session=${run.params.session}`);

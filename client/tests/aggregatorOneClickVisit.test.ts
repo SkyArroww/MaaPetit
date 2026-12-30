@@ -96,10 +96,10 @@ vi.mock('../src/components/aggregator/aggregatorUtils', async importOriginal => 
 function makeInterface(): ProjectInterface {
   return {
     interface_version: 2,
-    name: 'MaaPetit',
+    name: 'ArrowPetit',
     controller: [{ name: 'petit_windows', label: 'Windows', type: 'Win32' }],
     resource: [{ name: 'default', label: 'Default', path: ['./resource'] }],
-    task: [{ name: 'star_visit', label: '星空码拜访', entry: 'MaaPetit_StarVisit', controller: ['petit_windows'] }],
+    task: [{ name: 'star_visit', label: '星空码拜访', entry: 'ArrowPetit_StarVisit', controller: ['petit_windows'] }],
   } as unknown as ProjectInterface;
 }
 

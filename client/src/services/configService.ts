@@ -491,7 +491,7 @@ export async function backupConfigBeforeUpdate(
 
 /** The host applies the portable subset, then broadcasts the new snapshot revision. */
 export async function importConfiguration(config: unknown): Promise<void> {
-  if (!isValidMxuConfig(config)) throw new Error('Invalid MaaPetit configuration');
+  if (!isValidMxuConfig(config)) throw new Error('Invalid ArrowPetit configuration');
   await importHostConfig({ revision, config });
 }
 

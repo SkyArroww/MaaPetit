@@ -7,7 +7,7 @@ import { flushFileLogs } from '@/utils/logger';
 
 export type BadPathType = 'root' | 'temp' | 'patch' | 'incomplete';
 
-const RELEASES_URL = 'https://github.com/architect9331/MaaPetit/releases';
+const RELEASES_URL = 'https://github.com/architect9331/ArrowPetit/releases';
 
 interface BadPathModalProps {
   show: boolean;
@@ -105,7 +105,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
               {t('badPath.packageGuideTitle', '请认准正确的文件名：')}
             </p>
             <p className="text-text-secondary">
-              {t('badPath.packageFullLine', '✅ 完整包：MaaPetit-vX.X.X-win-x86_64.zip（首次或重装请下这个）')}
+              {t('badPath.packageFullLine', '✅ 完整包：ArrowPetit-vX.X.X-win-x86_64.zip（首次或重装请下这个）')}
             </p>
             <p className="text-text-muted">
               {t('badPath.packagePatchLine', '❌ 增量包：*-from-v*.patch.zip（仅供软件内自动更新，无需手动下载）')}
@@ -115,7 +115,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
           <p className="text-xs leading-5 text-text-muted">
             {t(
               'badPath.hint',
-              '小提示：建议解压到一个专门的文件夹，比如「D:\\MaaPetit」，别放桌面或者下载文件夹，那样更方便管理。',
+              '小提示：建议解压到一个专门的文件夹，比如「D:\\ArrowPetit」，别放桌面或者下载文件夹，那样更方便管理。',
             )}
           </p>
         ) : null}

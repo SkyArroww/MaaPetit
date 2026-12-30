@@ -1,12 +1,12 @@
-"""Offline tests for the audio-side rhythm detector (``maapetit.agent.rhythm_audio``)."""
+"""Offline tests for the audio-side rhythm detector (``arrowpetit.agent.rhythm_audio``)."""
 from __future__ import annotations
 
 import unittest
 
 import numpy as np
 
-from maapetit.agent import rhythm_audio as ra
-from maapetit.agent.rhythm_dsp import fir_filter, ncc
+from arrowpetit.agent import rhythm_audio as ra
+from arrowpetit.agent.rhythm_dsp import fir_filter, ncc
 
 TEMPLATE_DIR = ra.DEFAULT_TEMPLATE_DIR
 

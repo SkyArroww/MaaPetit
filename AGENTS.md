@@ -1,13 +1,13 @@
 # AGENTS.md
 
-MaaPetit 仓库的公开开发参考（面向协作者与 Coding Agent）。
+ArrowPetit 仓库的公开开发参考（面向协作者与 Coding Agent）。
 
 ## 目录结构
 
-- `src/maapetit/`：Python 3.12 包（`paths.py`、`mcp/` 及 `agent/` 视觉、动作、常驻辅助、寻路、ONNX 推理）。
-- `src/maapetit/agent/next/`：智能体的分层框架（组装入口、L4 功能、L3 宏、L2 识别、L1 基本操作），和 `agent/action/` 里的旧写法并存；目前重构版的料理扫描、自动做菜和自动探索在上面实现，各层职责见包的 `src/maapetit/agent/next/__init__.py`。
+- `src/arrowpetit/`：Python 3.12 包（`paths.py`、`mcp/` 及 `agent/` 视觉、动作、常驻辅助、寻路、ONNX 推理）。
+- `src/arrowpetit/agent/next/`：智能体的分层框架（组装入口、L4 功能、L3 宏、L2 识别、L1 基本操作），和 `agent/action/` 里的旧写法并存；目前重构版的料理扫描、自动做菜和自动探索在上面实现，各层职责见包的 `src/arrowpetit/agent/next/__init__.py`。
 - `client/src/`：React 19 + TypeScript + Vite + Zustand 前端（桌面与局域网 Web 共用）。
-- `client/src-tauri/`：Rust Tauri 2 Workspace（`src/` 桌面壳 `mxu` -> `MaaPetit.exe`、`crates/maapetit-core/` 核心命令/HDR 色调映射/鼠标守护/Axum Web 服务、`crates/maapetit-daemon/` 无头守护进程）。
+- `client/src-tauri/`：Rust Tauri 2 Workspace（`src/` 桌面壳 `mxu` -> `ArrowPetit.exe`、`crates/arrowpetit-core/` 核心命令/HDR 色调映射/鼠标守护/Axum Web 服务、`crates/arrowpetit-daemon/` 无头守护进程）。
 - `interface.json`、`tasks/`、`options/`、`resource/`：MaaFramework ProjectInterface v2 清单、Pipeline、模板/模型与 `resource/i18n/` 双语字典。
 - `ai/`：随发行包分发给用户的公开 MCP 工具与引导技能。
 - `docs/`：`zh-cn/` 与 `en-us/` 1:1 镜像文档、`images/` 共享截图与 `nav.json`。
@@ -28,7 +28,7 @@ uv run --frozen ty check
 uv run --frozen ty check --warn redundant-condition-strict --warn truthiness-test-of-none-union --exit-zero-on-warning --output-format concise
 uv run --frozen pytest -v
 
-# 文档 / MCP 改动（docs/、README*、ai/、src/maapetit/mcp/）
+# 文档 / MCP 改动（docs/、README*、ai/、src/arrowpetit/mcp/）
 uv run --frozen pytest tests/test_docs_and_mcp.py -v
 
 # 前端改动（client/src/）
@@ -45,9 +45,9 @@ cargo test --manifest-path client/src-tauri/Cargo.toml --workspace --locked
 ## 项目硬约束
 
 - **版本号与锁文件**：日常 PR 不修改 `interface.json` 版本号，也不修改三处需保持同步的客户端版本号（`client/package.json`、`client/src-tauri/Cargo.toml`、`client/src-tauri/tauri.conf.json`）。更新 Python 依赖须同步 `uv.lock`，且不向 `[project].dependencies` 引入 `onnxruntime`、`torch` 等重型推理包（推理经 `ort_ctypes.py` 复用 `maafw/onnxruntime_maa.dll`）；更新 `resource/model/ocr/` 须同步 `build/resource-models.lock.json` 与 `THIRD_PARTY_NOTICES.md`。
-- **配置兼容**：不要重命名 `tasks/*.json`、`options/*.json` 中已发布的 `name` 键名，避免破坏用户本地 `config/mxu-MaaPetit.json`。
+- **配置兼容**：不要重命名 `tasks/*.json`、`options/*.json` 中已发布的 `name` 键名，避免破坏用户本地 `config/mxu-ArrowPetit.json`。
 - **前端界面验收**：改动涉及 `client/src/` 前端代码时，提交 PR 必须附上打包构建后的实际界面截图（含受影响页面的亮/暗主题或关键交互状态）。
-- **Agent 运行边界**：新增 `@agent_action` / `@agent_recognition` 模块必须在 `src/maapetit/agent/main.py` 显式导入；禁止长阻塞 `time.sleep` 或吞掉 `TaskStopped`；键鼠操作统一经 `Runtime`（配合 `mouse_guard`），按键用逻辑名，坐标兼容 16:9 与 16:10。所有需要体力恢复或进食的任务必须复用 `maapetit.agent.stamina.StaminaService`，禁止在任务内自行实现进食逻辑。
+- **Agent 运行边界**：新增 `@agent_action` / `@agent_recognition` 模块必须在 `src/arrowpetit/agent/main.py` 显式导入；禁止长阻塞 `time.sleep` 或吞掉 `TaskStopped`；键鼠操作统一经 `Runtime`（配合 `mouse_guard`），按键用逻辑名，坐标兼容 16:9 与 16:10。所有需要体力恢复或进食的任务必须复用 `arrowpetit.agent.stamina.StaminaService`，禁止在任务内自行实现进食逻辑。
 - **分层框架（`agent/next/`）**：改这里的代码时，画面识别放 L2，多步操作放 L3，流程和策略放 L4，只有 L1 接触 `Runtime`；每层只导入本层和下一层，旧代码不导入这个包（`main.py` 只导入 `next/wiring`），由 `tests/test_next_layers.py` 检查。步骤多的新任务可以参考这套写法，不强制。
 - **双语与文档镜像**：修改 `$` 文案须同步 `resource/i18n/zh_cn.json` 与 `en_us.json`；`docs/zh-cn/` 与 `docs/en-us/` 保持 1:1 路径镜像并维护 `docs/nav.json`，文档正文禁用原始 HTML 标签。
 - **更新日志**：用户可见改动或需署名的内部重构在 `changelog.d/<slug>.<feat|opt|fix|refactor|docs>.md` 新增独立碎片（单级 `- ` 列表，无标题），不要直接修改 `CHANGELOG.md`。

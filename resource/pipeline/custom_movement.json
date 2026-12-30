@@ -1,7 +1,7 @@
 {
-  "MaaPetit_CustomMovement": {
+  "ArrowPetit_CustomMovement": {
     "recognition": "DirectHit",
     "action": "Custom",
-    "custom_action": "maapetit.custom_movement"
+    "custom_action": "arrowpetit.custom_movement"
   }
 }

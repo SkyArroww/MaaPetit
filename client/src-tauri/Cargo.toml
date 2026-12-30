@@ -1,48 +1,48 @@
 [workspace]
 members = [
     ".",
-    "crates/maapetit-app",
-    "crates/maapetit-assets",
-    "crates/maapetit-account",
-    "crates/maapetit-aggregator",
-    "crates/maapetit-config",
-    "crates/maapetit-core",
-    "crates/maapetit-daemon",
-    "crates/maapetit-game-time",
-    "crates/maapetit-island",
-    "crates/maapetit-maa",
-    "crates/maapetit-notification",
+    "crates/arrowpetit-app",
+    "crates/arrowpetit-assets",
+    "crates/arrowpetit-account",
+    "crates/arrowpetit-aggregator",
+    "crates/arrowpetit-config",
+    "crates/arrowpetit-core",
+    "crates/arrowpetit-daemon",
+    "crates/arrowpetit-game-time",
+    "crates/arrowpetit-island",
+    "crates/arrowpetit-maa",
+    "crates/arrowpetit-notification",
     # Leaf adapters for OS facilities and native SDKs. They do not depend on host policy.
     "crates/system/credentials",
     "crates/system/hdr",
     "crates/system/platform",
     "crates/system/storage",
-    "crates/maapetit-routes",
-    "crates/maapetit-telemetry",
-    "crates/maapetit-update",
-    "crates/maapetit-web",
+    "crates/arrowpetit-routes",
+    "crates/arrowpetit-telemetry",
+    "crates/arrowpetit-update",
+    "crates/arrowpetit-web",
 ]
 resolver = "2"
 
 [workspace.dependencies]
-maapetit-app = { path = "crates/maapetit-app" }
-maapetit-assets = { path = "crates/maapetit-assets" }
-maapetit-account = { path = "crates/maapetit-account" }
-maapetit-aggregator = { path = "crates/maapetit-aggregator" }
-maapetit-config = { path = "crates/maapetit-config" }
-maapetit-core = { path = "crates/maapetit-core" }
-maapetit-credentials = { path = "crates/system/credentials" }
-maapetit-hdr = { path = "crates/system/hdr" }
-maapetit-game-time = { path = "crates/maapetit-game-time" }
-maapetit-island = { path = "crates/maapetit-island" }
-maapetit-maa = { path = "crates/maapetit-maa" }
-maapetit-notification = { path = "crates/maapetit-notification" }
-maapetit-platform = { path = "crates/system/platform" }
-maapetit-routes = { path = "crates/maapetit-routes" }
-maapetit-storage = { path = "crates/system/storage" }
-maapetit-telemetry = { path = "crates/maapetit-telemetry" }
-maapetit-update = { path = "crates/maapetit-update" }
-maapetit-web = { path = "crates/maapetit-web" }
+arrowpetit-app = { path = "crates/arrowpetit-app" }
+arrowpetit-assets = { path = "crates/arrowpetit-assets" }
+arrowpetit-account = { path = "crates/arrowpetit-account" }
+arrowpetit-aggregator = { path = "crates/arrowpetit-aggregator" }
+arrowpetit-config = { path = "crates/arrowpetit-config" }
+arrowpetit-core = { path = "crates/arrowpetit-core" }
+arrowpetit-credentials = { path = "crates/system/credentials" }
+arrowpetit-hdr = { path = "crates/system/hdr" }
+arrowpetit-game-time = { path = "crates/arrowpetit-game-time" }
+arrowpetit-island = { path = "crates/arrowpetit-island" }
+arrowpetit-maa = { path = "crates/arrowpetit-maa" }
+arrowpetit-notification = { path = "crates/arrowpetit-notification" }
+arrowpetit-platform = { path = "crates/system/platform" }
+arrowpetit-routes = { path = "crates/arrowpetit-routes" }
+arrowpetit-storage = { path = "crates/system/storage" }
+arrowpetit-telemetry = { path = "crates/arrowpetit-telemetry" }
+arrowpetit-update = { path = "crates/arrowpetit-update" }
+arrowpetit-web = { path = "crates/arrowpetit-web" }
 
 axum = "0.7"
 base64 = "0.22"
@@ -70,13 +70,13 @@ winsafe = "0.0.28"
 zip = "7.2.0"
 
 [workspace.package]
-version = "2.7.1-maapetit.36"
+version = "2.7.1-arrowpetit.36"
 
 [package]
 name = "mxu"
 version.workspace = true
-description = "MaaPetit desktop client for Petit Planet automation, based on MXU"
-authors = ["MaaPetit contributors"]
+description = "ArrowPetit desktop client for Petit Planet automation, based on MXU"
+authors = ["ArrowPetit contributors"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -90,7 +90,7 @@ name = "mxu_lib"
 crate-type = ["rlib"]
 
 [features]
-island-replay = ["maapetit-island/island-replay", "maapetit-maa/island-replay"]
+island-replay = ["arrowpetit-island/island-replay", "arrowpetit-maa/island-replay"]
 
 [[example]]
 name = "island_baseline"
@@ -101,29 +101,29 @@ tauri-build = { version = "2", features = ["codegen"] }
 
 [dependencies]
 chrono.workspace = true
-maapetit-assets.workspace = true
-maapetit-app.workspace = true
-maapetit-account.workspace = true
-maapetit-config.workspace = true
-maapetit-game-time.workspace = true
-maapetit-maa.workspace = true
-maapetit-notification.workspace = true
-maapetit-platform.workspace = true
-maapetit-routes.workspace = true
-maapetit-storage.workspace = true
-maapetit-telemetry.workspace = true
-maapetit-update.workspace = true
-maapetit-web.workspace = true
+arrowpetit-assets.workspace = true
+arrowpetit-app.workspace = true
+arrowpetit-account.workspace = true
+arrowpetit-config.workspace = true
+arrowpetit-game-time.workspace = true
+arrowpetit-maa.workspace = true
+arrowpetit-notification.workspace = true
+arrowpetit-platform.workspace = true
+arrowpetit-routes.workspace = true
+arrowpetit-storage.workspace = true
+arrowpetit-telemetry.workspace = true
+arrowpetit-update.workspace = true
+arrowpetit-web.workspace = true
 base64.workspace = true
 qrcode.workspace = true
-maapetit-aggregator.workspace = true
-maapetit-core.workspace = true
+arrowpetit-aggregator.workspace = true
+arrowpetit-core.workspace = true
 # 2.11.4+ requires tauri-runtime-wry with the undecorated resize GDI leak fixed.
 tauri = { version = "2.11.4", features = ["image-png", "image-ico", "tray-icon", "macos-private-api"] }
 tauri-plugin-opener = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-dialog = "2"
-# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.maapetit.desktop\.cookies
+# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.arrowpetit.desktop\.cookies
 # 执行磁盘读写而在受限环境（如 Win11 26H2 管理员保护/目录权限异常）下触发 os error 5 启动崩溃；
 # 客户端前端仅用该插件请求无状态的更新与远端资源接口，不依赖持久化 Cookie。
 tauri-plugin-http = { version = "2", default-features = false, features = [
@@ -162,7 +162,7 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging"] }
 wayland-protocols-plasma = { version = "0.3.12", features = ["client"] }
 
 [target.'cfg(windows)'.dependencies]
-maapetit-island.workspace = true
+arrowpetit-island.workspace = true
 windows-version = "0.1.7"
 windows = { workspace = true, features = ["UI_Notifications", "Data_Xml_Dom", "Win32_System_WinRT", "Win32_System_Threading", "Win32_Foundation",
     "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_UI_HiDpi",

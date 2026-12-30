@@ -9,9 +9,9 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from maapetit.agent.daily import exploration as exp_mod
-from maapetit.agent.daily import flower_assist as fa_mod
-from maapetit.agent.daily.flower_assist import (
+from arrowpetit.agent.daily import exploration as exp_mod
+from arrowpetit.agent.daily import flower_assist as fa_mod
+from arrowpetit.agent.daily.flower_assist import (
     AutoChopConfig,
     AutoChopController,
     AutoWaterConfig,
@@ -20,9 +20,9 @@ from maapetit.agent.daily.flower_assist import (
     WalkHoldConfig,
     WalkHoldPickupController,
 )
-from maapetit.agent.stamina.vision import FoodStatus
-from maapetit.agent.game_keys import Binding, GameKeys
-from maapetit.agent.navigation.models import NavigationError
+from arrowpetit.agent.stamina.vision import FoodStatus
+from arrowpetit.agent.game_keys import Binding, GameKeys
+from arrowpetit.agent.navigation.models import NavigationError
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -97,7 +97,7 @@ class TestFlowerAssistSchema(unittest.TestCase):
         self.assertIn("walk_hold", pickup_cases)
         self.assertEqual(
             pickup_cases["walk_hold"],
-            {"MaaPetit_Assist_PickupFilter": {"custom_action_param": {"mode": "walk_hold"}}},
+            {"ArrowPetit_Assist_PickupFilter": {"custom_action_param": {"mode": "walk_hold"}}},
         )
 
         for key in ("AssistWalkHoldTiming", "AssistAutoWaterTiming", "AssistAutoChopTiming"):
@@ -105,8 +105,8 @@ class TestFlowerAssistSchema(unittest.TestCase):
             self.assertIn(key, cfg["option"])
 
         for switch_key, node_name in (
-            ("AssistAutoWater", "MaaPetit_Assist_AutoWater"),
-            ("AssistAutoChop", "MaaPetit_Assist_AutoChop"),
+            ("AssistAutoWater", "ArrowPetit_Assist_AutoWater"),
+            ("AssistAutoChop", "ArrowPetit_Assist_AutoChop"),
         ):
             opt = cfg["option"][switch_key]
             self.assertEqual(opt["default_case"], "No")
@@ -119,10 +119,10 @@ class TestFlowerAssistSchema(unittest.TestCase):
             )
 
         pipeline = json.loads((ROOT / "resource/pipeline/exploration.json").read_text(encoding="utf-8"))
-        self.assertEqual(pipeline["MaaPetit_Assist_AutoWater"]["custom_action_param"], {"value": False})
-        self.assertEqual(pipeline["MaaPetit_Assist_AutoChop"]["custom_action_param"], {"value": False})
-        self.assertIn("walk_s", pipeline["MaaPetit_Assist_AutoWaterConfig"]["custom_action_param"])
-        self.assertIn("chop_hold_s", pipeline["MaaPetit_Assist_AutoChopConfig"]["custom_action_param"])
+        self.assertEqual(pipeline["ArrowPetit_Assist_AutoWater"]["custom_action_param"], {"value": False})
+        self.assertEqual(pipeline["ArrowPetit_Assist_AutoChop"]["custom_action_param"], {"value": False})
+        self.assertIn("walk_s", pipeline["ArrowPetit_Assist_AutoWaterConfig"]["custom_action_param"])
+        self.assertIn("chop_hold_s", pipeline["ArrowPetit_Assist_AutoChopConfig"]["custom_action_param"])
 
         for locale in ("zh_cn", "en_us", "vi_vn"):
             i18n = json.loads((ROOT / f"resource/i18n/{locale}.json").read_text(encoding="utf-8"))
@@ -374,7 +374,7 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
     def test_walk_hold_sweeps_pauses_w_picks_dense_flowers_and_resumes_w(self) -> None:
         fg = [True]
         exp, adapter, nparams = self._build_exploration(
-            enabled_nodes={"MaaPetit_Assist_Pickup"},
+            enabled_nodes={"ArrowPetit_Assist_Pickup"},
             pickup_mode="walk_hold",
             fg_state=fg,
         )
@@ -430,7 +430,7 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
     def test_auto_water_yields_to_auto_eat_even_when_tool_hides_tab_and_resumes(self) -> None:
         fg = [True]
         exp, adapter, nparams = self._build_exploration(
-            enabled_nodes={"MaaPetit_Assist_AutoWater", "MaaPetit_Assist_AutoEat"},
+            enabled_nodes={"ArrowPetit_Assist_AutoWater", "ArrowPetit_Assist_AutoEat"},
             fg_state=fg,
         )
         now = [20.0]
@@ -489,12 +489,12 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             patch.object(exp_mod, "wall_time", clock),
             patch.object(exp_mod, "node_action_params", side_effect=lambda _ctx, name: nparams.get(name, {})),
             patch.object(fa_mod, "is_any_key_down", return_value=False),
-            patch("maapetit.agent.stamina.FoodVision", _FakeFoodVision),
-            patch("maapetit.agent.stamina.engine.is_food_bag", return_value=False),
-            patch("maapetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
-            patch("maapetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
-            patch("maapetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
-            patch("maapetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
+            patch("arrowpetit.agent.stamina.FoodVision", _FakeFoodVision),
+            patch("arrowpetit.agent.stamina.engine.is_food_bag", return_value=False),
+            patch("arrowpetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
+            patch("arrowpetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
+            patch("arrowpetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
+            patch("arrowpetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
         ):
             self.assertTrue(exp.run_assist())
 
@@ -518,10 +518,10 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
     def test_auto_chop_yields_to_auto_eat_compensates_chop_and_completes_row_step(self) -> None:
         fg = [True]
         exp, adapter, nparams = self._build_exploration(
-            enabled_nodes={"MaaPetit_Assist_AutoChop", "MaaPetit_Assist_AutoEat"},
+            enabled_nodes={"ArrowPetit_Assist_AutoChop", "ArrowPetit_Assist_AutoEat"},
             fg_state=fg,
             node_params={
-                "MaaPetit_Assist_AutoChopConfig": {
+                "ArrowPetit_Assist_AutoChopConfig": {
                     "chop_hold_s": "1.0",
                     "pickup_hold_s": "0.3",
                     "step_d_s": "0.4",
@@ -588,12 +588,12 @@ class TestFlowerAssistLoopIntegration(unittest.TestCase):
             patch.object(exp_mod, "wall_time", clock),
             patch.object(exp_mod, "node_action_params", side_effect=lambda _ctx, name: nparams.get(name, {})),
             patch.object(fa_mod, "is_any_key_down", return_value=False),
-            patch("maapetit.agent.stamina.FoodVision", _FakeFoodVision),
-            patch("maapetit.agent.stamina.engine.is_food_bag", return_value=False),
-            patch("maapetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
-            patch("maapetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
-            patch("maapetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
-            patch("maapetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
+            patch("arrowpetit.agent.stamina.FoodVision", _FakeFoodVision),
+            patch("arrowpetit.agent.stamina.engine.is_food_bag", return_value=False),
+            patch("arrowpetit.agent.stamina.engine.resolve_resident_prompt", return_value=False),
+            patch("arrowpetit.agent.fishing_vision.is_map_overlay_frame", return_value=False),
+            patch("arrowpetit.agent.fishing_vision.detect_incoming_call_popup", return_value=None),
+            patch("arrowpetit.agent.fishing_vision.detect_friend_summary_popup", return_value=None),
         ):
             self.assertTrue(exp.run_assist())
 

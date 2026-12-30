@@ -1,6 +1,6 @@
 # Agent 扩展开发
 
-MaaPetit 的自动化任务由「JSON 入口声明 + Python 自定义动作/识别器」共同构成。JSON 清单负责把任务和可调选项暴露给客户端界面与 MCP 工具，Python Agent 负责画面识别、3D 移动、输入控制与异常恢复。
+ArrowPetit 的自动化任务由「JSON 入口声明 + Python 自定义动作/识别器」共同构成。JSON 清单负责把任务和可调选项暴露给客户端界面与 MCP 工具，Python Agent 负责画面识别、3D 移动、输入控制与异常恢复。
 
 本文以新增一个名为 `claim_demo` 的独立任务为例，说明从编写 Python 代码到接入界面的完整步骤与运行期约束。
 
@@ -10,9 +10,9 @@ MaaPetit 的自动化任务由「JSON 入口声明 + Python 自定义动作/识�
 
 步骤多、要反复看画面核对的任务，可以改用分层写法，见下文「步骤多的任务：参考分层框架」。
 
-在 `action/` 下新建模块（或并入职责相近的现有模块，例如领奖类逻辑统一放在 `action/claim_tasks.py`），继承 `CustomAction` 并使用 `maapetit.agent.registration` 提供的 `@agent_action` 装饰器注册名称。
+在 `action/` 下新建模块（或并入职责相近的现有模块，例如领奖类逻辑统一放在 `action/claim_tasks.py`），继承 `CustomAction` 并使用 `arrowpetit.agent.registration` 提供的 `@agent_action` 装饰器注册名称。
 
-自定义动作统一使用 `maapetit.<snake_case>` 命名空间：
+自定义动作统一使用 `arrowpetit.<snake_case>` 命名空间：
 
 ```python
 from __future__ import annotations
@@ -20,10 +20,10 @@ from __future__ import annotations
 import time as wall_time
 from maa.custom_action import CustomAction
 
-from maapetit.agent.client_config import parse_custom_param
-from maapetit.agent.daily.runtime import Runtime
-from maapetit.agent.registration import agent_action
-from maapetit.agent.task_control import TaskStopped
+from arrowpetit.agent.client_config import parse_custom_param
+from arrowpetit.agent.daily.runtime import Runtime
+from arrowpetit.agent.registration import agent_action
+from arrowpetit.agent.task_control import TaskStopped
 
 
 def _sleep_stoppable(runtime: Runtime, seconds: float) -> None:
@@ -37,7 +37,7 @@ def _sleep_stoppable(runtime: Runtime, seconds: float) -> None:
         wall_time.sleep(min(0.05, remaining))
 
 
-@agent_action("maapetit.claim_demo")
+@agent_action("arrowpetit.claim_demo")
 class ClaimDemoAction(CustomAction):
     def run(self, context, argv) -> bool:
         runtime = Runtime(context)
@@ -59,24 +59,24 @@ class ClaimDemoAction(CustomAction):
 ```
 
 > [!IMPORTANT]
-> 仅当该动作是后续所有任务的前置硬依赖（如 `maapetit.start_game`）时，才在装饰器上设置 `@agent_action("...", stop_on_failure=True)`。普通业务任务保持默认的 `stop_on_failure=False`，单项失败后装饰器会自动保存失败现场截图并放行队列中的下一个任务。
+> 仅当该动作是后续所有任务的前置硬依赖（如 `arrowpetit.start_game`）时，才在装饰器上设置 `@agent_action("...", stop_on_failure=True)`。普通业务任务保持默认的 `stop_on_failure=False`，单项失败后装饰器会自动保存失败现场截图并放行队列中的下一个任务。
 
 ### 第二步：（按需）编写或复用识别器
 
 绝大多数界面判定可直接复用以下两种现成能力，无需新建识别器：
 
 1. **内置 OCR**：在 Pipeline 节点中声明 `"recognition": "OCR"`、`"expected"` 正则与 `"roi"`，或在 Python 动作中直接调用 `runtime.ocr(frame=frame)`。
-2. **亮色/色彩过滤模板匹配（`maapetit.ui_template`）**：适合背景半透明变化但图标高亮或具备固定 HSV 色调的游戏 HUD 元素，支持 `gray_limit`、`color` 与 Alpha `mask` 参数，详见 [Pipeline 与模型约定](../protocol/pipeline-schema.md)。
+2. **亮色/色彩过滤模板匹配（`arrowpetit.ui_template`）**：适合背景半透明变化但图标高亮或具备固定 HSV 色调的游戏 HUD 元素，支持 `gray_limit`、`color` 与 Alpha `mask` 参数，详见 [Pipeline 与模型约定](../protocol/pipeline-schema.md)。
 
-当现有识别方式确实无法表达目标特征时，可在 `recognition/` 下新建类，继承 `CustomRecognition` 并使用 `@agent_recognition("maapetit.<name>")` 装饰：
+当现有识别方式确实无法表达目标特征时，可在 `recognition/` 下新建类，继承 `CustomRecognition` 并使用 `@agent_recognition("arrowpetit.<name>")` 装饰：
 
 ```python
 from maa.custom_recognition import CustomRecognition
-from maapetit.agent.client_config import parse_custom_param
-from maapetit.agent.registration import agent_recognition
+from arrowpetit.agent.client_config import parse_custom_param
+from arrowpetit.agent.registration import agent_recognition
 
 
-@agent_recognition("maapetit.demo_badge")
+@agent_recognition("arrowpetit.demo_badge")
 class DemoBadgeRecognition(CustomRecognition):
     def analyze(self, context, argv):
         del context
@@ -95,8 +95,8 @@ class DemoBadgeRecognition(CustomRecognition):
 `@agent_action` 与 `@agent_recognition` 只有在模块被 Python 解释器导入时才会写入注册表并挂载到 `AgentServer`。新建独立文件后，必须在 `main.py` 顶部的导入区显式加入：
 
 ```python
-import maapetit.agent.action.claim_demo
-import maapetit.agent.recognition.demo_badge
+import arrowpetit.agent.action.claim_demo
+import arrowpetit.agent.recognition.demo_badge
 ```
 
 如果漏掉这一步，客户端执行任务时 MaaFramework 会报告找不到对应的 `custom_action` 或 `custom_recognition`，且 `scripts/build.ps1 -Action Runtime` 阶段可能无法提前发现未引用的孤立文件。
@@ -106,10 +106,10 @@ import maapetit.agent.recognition.demo_badge
 在 `resource/pipeline/common.json` 中添加任务入口节点，填入默认参数与毫秒级 `timeout`：
 
 ```json
-"MaaPetit_ClaimDemo": {
+"ArrowPetit_ClaimDemo": {
   "recognition": "DirectHit",
   "action": "Custom",
-  "custom_action": "maapetit.claim_demo",
+  "custom_action": "arrowpetit.claim_demo",
   "custom_action_param": {
     "max_retries": 3
   },
@@ -134,7 +134,7 @@ import maapetit.agent.recognition.demo_badge
           "name": "3",
           "label": "$option.Demo_MaxRetries.case.3",
           "pipeline_override": {
-            "MaaPetit_ClaimDemo": {
+            "ArrowPetit_ClaimDemo": {
               "custom_action_param": { "max_retries": 3 }
             }
           }
@@ -143,7 +143,7 @@ import maapetit.agent.recognition.demo_badge
           "name": "5",
           "label": "$option.Demo_MaxRetries.case.5",
           "pipeline_override": {
-            "MaaPetit_ClaimDemo": {
+            "ArrowPetit_ClaimDemo": {
               "custom_action_param": { "max_retries": 5 }
             }
           }
@@ -158,7 +158,7 @@ import maapetit.agent.recognition.demo_badge
       "description": "$task.claim_demo.description",
       "group": ["routine"],
       "default_check": false,
-      "entry": "MaaPetit_ClaimDemo",
+      "entry": "ArrowPetit_ClaimDemo",
       "controller": ["petit_windows"],
       "option": ["Demo_MaxRetries"]
     }
@@ -171,7 +171,7 @@ import maapetit.agent.recognition.demo_badge
 
 ## 步骤多的任务：参考分层框架
 
-`src/maapetit/agent/next/` 是智能体的分层框架，重构版的料理扫描、自动做菜和自动探索在上面实现。它把「看画面」「操作」「决定做什么」分开，游戏改了界面只用改识别，流程可以脱离游戏测试。这套写法不强制，简单的任务照上面的步骤写在 `action/` 里就行。
+`src/arrowpetit/agent/next/` 是智能体的分层框架，重构版的料理扫描、自动做菜和自动探索在上面实现。它把「看画面」「操作」「决定做什么」分开，游戏改了界面只用改识别，流程可以脱离游戏测试。这套写法不强制，简单的任务照上面的步骤写在 `action/` 里就行。
 
 | 层 | 放什么 | 例子（扫描料理库存） |
 | --- | --- | --- |

@@ -9,11 +9,11 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from maapetit.agent.daily.runtime import FULL_ROI, OCRHit
-from maapetit.agent.fishing_shared import _perform_fishing_eat
-from maapetit.agent import fishing_shared as fs_mod
-from maapetit.agent.stamina.recovery import RecoveryGuard
-from maapetit.agent.fishing_vision import (
+from arrowpetit.agent.daily.runtime import FULL_ROI, OCRHit
+from arrowpetit.agent.fishing_shared import _perform_fishing_eat
+from arrowpetit.agent import fishing_shared as fs_mod
+from arrowpetit.agent.stamina.recovery import RecoveryGuard
+from arrowpetit.agent.fishing_vision import (
     BLOCKING_MODAL_ROI,
     BLOCKING_PROMPT_ROI,
     BLOCKING_DISMISS_POINT,
@@ -25,8 +25,8 @@ from maapetit.agent.fishing_vision import (
     recover_pre_eat_daily_card,
     run_reel_loop,
 )
-from maapetit.agent.stamina.engine import dismiss_overeat_confirm, perform_safe_eat
-from maapetit.agent.stamina.vision import (
+from arrowpetit.agent.stamina.engine import dismiss_overeat_confirm, perform_safe_eat
+from arrowpetit.agent.stamina.vision import (
     FOOD_SLOT_ROI,
     FOOD_Z_ROI,
     FoodStatus,
@@ -42,13 +42,13 @@ from maapetit.agent.stamina.vision import (
     is_miracle_food_confirm_texts,
     is_overeat_confirm_texts,
 )
-from maapetit.agent.daily.exploration import (
+from arrowpetit.agent.daily.exploration import (
     DEFAULT_DIALOGUE_CHOICE_BLACKLIST,
     match_dialogue_choice_blacklist,
 )
-from maapetit.agent.game_view import GameViewport, hud_roi, hud_x, panel_roi, panel_x
-from maapetit.agent.ui_overlays import dismiss_line_loss_reward, recover_unknown_fishing_overlay
-from maapetit.agent.vision import anisotropic_scale
+from arrowpetit.agent.game_view import GameViewport, hud_roi, hud_x, panel_roi, panel_x
+from arrowpetit.agent.ui_overlays import dismiss_line_loss_reward, recover_unknown_fishing_overlay
+from arrowpetit.agent.vision import anisotropic_scale
 
 from tests._fishing_fakes import FakeFoodVision, FakeRuntime
 
@@ -930,7 +930,7 @@ class TestDailyCardDuringFishingEat(unittest.TestCase):
         idle = {"hungry", "full", "fed"}
         vision = _FakeFishingVision(equipped_frames=idle, tab_visible_frames=idle)
         with (
-            patch("maapetit.agent.stamina.engine.task_time", SimpleNamespace(monotonic=lambda: runtime.now)),
+            patch("arrowpetit.agent.stamina.engine.task_time", SimpleNamespace(monotonic=lambda: runtime.now)),
         ):
             result = _perform_fishing_eat(runtime, food, _labeled_frame("hungry"), vision, None)
         return result, runtime, scans
@@ -1311,7 +1311,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
         popup = self._make_friend_summary_frame()
         rt = _FakeRuntime([popup], {})
         with patch.object(rt, "ocr", return_value=[_FakeOCRHit("好友互动总结")]), patch(
-            "maapetit.agent.ui_overlays.time.monotonic", return_value=100.0
+            "arrowpetit.agent.ui_overlays.time.monotonic", return_value=100.0
         ) as clock, patch.object(rt, "diagnostic") as save:
             for _ in range(2):
                 self.assertFalse(dismiss_fishing_blocking_popup(rt, popup)[0])
@@ -1326,7 +1326,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
         import json
         from pathlib import Path
         import tempfile
-        from maapetit.agent import diagnostics
+        from arrowpetit.agent import diagnostics
 
         popup = self._make_friend_summary_frame()
         original = popup.copy()
@@ -1698,7 +1698,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
     def test_coastal_reel_dismiss_popup_callback_handles_tuple_and_bool(self) -> None:
         from collections import Counter
         from unittest.mock import patch
-        from maapetit.agent.action import coastal_fishing as cf_mod
+        from arrowpetit.agent.action import coastal_fishing as cf_mod
 
         fake_frame = np.zeros((720, 1280, 3), dtype=np.uint8)
         observed: list[bool] = []
@@ -1748,7 +1748,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
                 toast_detected=False,
             )
 
-        from maapetit.agent import fishing_vision as fv_mod
+        from arrowpetit.agent import fishing_vision as fv_mod
 
         action = cf_mod.CoastalFishingAction()
         with (
@@ -1776,7 +1776,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
         self.assertEqual(observed, [True, False, False])
 
     def test_monthly_card_classifier_handles_renewal_hint_and_blank_claim_variants(self) -> None:
-        from maapetit.agent.fishing_vision import BLOCKING_MODAL_ROI, BLOCKING_PROMPT_ROI
+        from arrowpetit.agent.fishing_vision import BLOCKING_MODAL_ROI, BLOCKING_PROMPT_ROI
 
         # Prompt ROI and Modal ROI must overlap vertically (no y=560..620 blind gap).
         self.assertGreaterEqual(BLOCKING_MODAL_ROI[1] + BLOCKING_MODAL_ROI[3], BLOCKING_PROMPT_ROI[1])
@@ -1844,7 +1844,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
         self.assertEqual(calls, [(160, 540, False), (160, 540, True), (160, 540, False)])
 
     def test_dismiss_blocking_popup_rejects_recharge_body_even_when_prompt_matches(self) -> None:
-        from maapetit.agent import fishing_vision as fv_mod
+        from arrowpetit.agent import fishing_vision as fv_mod
 
         calls: list[tuple[int, int]] = []
         rt = SimpleNamespace(
@@ -1868,7 +1868,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
     def test_bite_wait_dismisses_monthly_card_when_both_idle_and_active_rod_hud_occluded(self) -> None:
         from collections import Counter
         from unittest.mock import patch
-        from maapetit.agent.action import coastal_fishing as cf_mod
+        from arrowpetit.agent.action import coastal_fishing as cf_mod
 
         fake_frame = np.zeros((720, 1280, 3), dtype=np.uint8)
         clock = {"t": 0.0}
@@ -1920,7 +1920,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
             self.assertEqual(frame, "occluded_2")
             return (True, "bite")
 
-        from maapetit.agent import fishing_vision as fv_mod
+        from arrowpetit.agent import fishing_vision as fv_mod
 
         action = cf_mod.CoastalFishingAction()
         with (
@@ -2033,7 +2033,7 @@ class TestMonthlyCardAndBlockingPopupRecovery(unittest.TestCase):
 
     def test_reel_loop_backs_off_and_resumes_hold_on_unmatched_social_popup_cue(self) -> None:
         from unittest.mock import patch
-        from maapetit.agent import fishing_vision as fv_mod
+        from arrowpetit.agent import fishing_vision as fv_mod
 
         clock = [0.0]
         dismiss_times: list[float] = []

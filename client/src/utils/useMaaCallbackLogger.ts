@@ -240,7 +240,7 @@ export function useMaaCallbackLogger() {
 
           // 回调所属实例可能与用户当前查看的页签不同。
           const state = useAppStore.getState();
-          const explorationEvent = details.entry === 'MaaPetit_Exploration' ||
+          const explorationEvent = details.entry === 'ArrowPetit_Exploration' ||
             (details.task_id !== undefined && state.maaTaskIdMapping[EXPLORATION_INSTANCE_ID]?.[details.task_id]);
           const owner = message.startsWith('Tasker.Task.')
             ? taskCallbackOwner(state.maaTaskIdMapping, details.task_id, sourceInstanceId)

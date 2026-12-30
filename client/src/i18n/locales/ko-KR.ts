@@ -435,7 +435,7 @@ export default {
     "sharedCreatures": "공통 {{count}}종",
     "cookingLevel": "요리 레벨 {{level}}",
     "stamina": "스태미나 +{{value}}",
-    "recipeSource": "MaaPetit 레시피 기록",
+    "recipeSource": "ArrowPetit 레시피 기록",
     "unlocked": "도감에 수집됨",
     "markUnlocked": "도감 수집으로 표시",
     "ingredients": "재료와 조합",
@@ -1137,12 +1137,12 @@ export default {
     hotkeysConflict: '작업 시작, 작업 중지, 상시 어시스트 전환에 서로 다른 단축키를 지정하세요.',
     hotkeysGlobal: '전역 단축키',
     hotkeysGlobalHint:
-      '기본값은 꺼짐입니다. 일반적으로 MaaPetit 창이 활성화된 경우에만 키보드 단축키가 작동합니다. 이 옵션을 켜면 게임 중이거나 MaaPetit이 최소화된 상태에서도 작업을 시작하거나 중지하고 상시 어시스트를 켜고 끌 수 있습니다. Windows에서 마우스 단축키를 사용하려면 이 옵션을 켜세요.',
+      '기본값은 꺼짐입니다. 일반적으로 ArrowPetit 창이 활성화된 경우에만 키보드 단축키가 작동합니다. 이 옵션을 켜면 게임 중이거나 ArrowPetit이 최소화된 상태에서도 작업을 시작하거나 중지하고 상시 어시스트를 켜고 끌 수 있습니다. Windows에서 마우스 단축키를 사용하려면 이 옵션을 켜세요.',
     hotkeysMouseKeysUnsupported: '이 환경에서는 키보드 키와 조합만 지원합니다. 마우스 사이드 버튼과 가운데 버튼은 Windows 전용입니다',
     hotkeysWaylandWarning: '현재 Wayland 세션입니다. 전역 단축키는 X11 키 그랩을 사용하므로 사용 중으로 표시되어도 실제로 동작하지 않을 수 있습니다. 앱 내 버튼이나 트레이 메뉴를 사용하세요.',
     hotkeysGlobalOnlyStart: '키가 중복되면 목록에서 가장 위에 있는 동작만 실행됩니다',
     hotkeysGlobalConflict:
-      '{{combo}} 키는 이미 사용 중이어서 백그라운드에서 작동하지 않습니다. 다른 등록된 단축키는 계속 작동합니다. 키를 변경하거나 해당 키를 사용하는 프로그램(다른 MaaPetit 포함)을 종료한 뒤 전역 단축키를 껐다가 다시 켜세요.',
+      '{{combo}} 키는 이미 사용 중이어서 백그라운드에서 작동하지 않습니다. 다른 등록된 단축키는 계속 작동합니다. 키를 변경하거나 해당 키를 사용하는 프로그램(다른 ArrowPetit 포함)을 종료한 뒤 전역 단축키를 껐다가 다시 켜세요.',
     hotkeysGlobalRegisterFailed: '{{combo}} 키를 전역 단축키로 등록하지 못했습니다. 다른 등록된 단축키는 계속 작동합니다. {{error}}',
     minimizeToTray: '닫을 때 트레이로 최소화',
     minimizeToTrayHint: '닫기 버튼을 클릭하면 종료하지 않고 시스템 트레이에 숨깁니다',
@@ -1641,8 +1641,8 @@ export default {
     playcover: 'PlayCover (macOS)',
     macos: 'macOS 창',
     macosPermissionsRequired:
-      '화면 기록 및 손쉬운 사용 권한이 필요합니다. 권한 요청을 눌러 설정을 열고 허용한 후 MaaPetit을 다시 시작하세요.',
-    macosPermissionsHint: '권한 요청을 눌러 두 권한을 요청하세요. 시스템 설정에서 MaaPetit을 허용하고 필요한 경우 앱을 다시 시작하세요.',
+      '화면 기록 및 손쉬운 사용 권한이 필요합니다. 권한 요청을 눌러 설정을 열고 허용한 후 ArrowPetit을 다시 시작하세요.',
+    macosPermissionsHint: '권한 요청을 눌러 두 권한을 요청하세요. 시스템 설정에서 ArrowPetit을 허용하고 필요한 경우 앱을 다시 시작하세요.',
     macosScreenCapture: '화면 기록',
     macosAccessibility: '손쉬운 사용',
     macosGrantPermissions: '권한 요청',
@@ -1740,7 +1740,7 @@ export default {
     collapse: '상단 패널 접기',
     scrollToLogs: '로그 보기',
     freeOpenSourceNotice:
-      '[무료 오픈소스 안내] MaaPetit은 100% 무료 오픈소스 도구이며 공식적으로 판매하지 않습니다. 유료로 구매하셨다면 즉시 환불을 신청하고 판매자를 신고하세요! 공식 저장소: https://github.com/architect9331/MaaPetit · 공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '[무료 오픈소스 안내] ArrowPetit은 100% 무료 오픈소스 도구이며 공식적으로 판매하지 않습니다. 유료로 구매하셨다면 즉시 환불을 신청하고 판매자를 신고하세요! 공식 저장소: https://github.com/architect9331/ArrowPetit · 공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     // 로그 메시지
     messages: {
       // 연결 메시지
@@ -1813,7 +1813,7 @@ export default {
     supportProjectHint: 'GitHub에서 {{projectName}}에 Star 남기기',
     freeNoticeTitle: '무료 오픈소스 및 되팔이 주의 안내',
     freeNoticeBody:
-      'MaaPetit은 100% 무료 오픈소스 도구이며, 개발자는 어떤 플랫폼에서도 유료로 판매하거나 유료 인증키를 발급하지 않습니다. 비용을 지불하고 구매하셨다면 즉시 환불을 신청하고 판매자를 신고해 주세요!',
+      'ArrowPetit은 100% 무료 오픈소스 도구이며, 개발자는 어떤 플랫폼에서도 유료로 판매하거나 유료 인증키를 발급하지 않습니다. 비용을 지불하고 구매하셨다면 즉시 환불을 신청하고 판매자를 신고해 주세요!',
     freeNoticeChannels: '공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135 · 공식 저장소:',
     freeNoticeMirrorNote:
       '참고: MirrorChyan은 선택 사항인 제3자 고속 다운로드 미러일 뿐이며, 소프트웨어 본체는 완전히 무료입니다.',
@@ -2125,9 +2125,9 @@ export default {
     originForbidden: '이 호스트 또는 출처는 허용되지 않습니다. 주소나 ‘LAN 접근 허용’ 설정을 확인하세요.',
     allowLanAccessHint: '암호화되지 않은 HTTP입니다. 신뢰할 수 있는 네트워크에서만 사용하세요.',
     lanWarningTitle: 'HTTP를 통한 LAN 접속을 허용할까요?',
-    lanWarning: '같은 네트워크의 다른 사람이 페어링 코드, 세션, 게임 화면을 가로채거나 MaaPetit을 제어할 수 있습니다. 신뢰할 수 있는 홈 네트워크에서만 켜고 인터넷에 공개하지 마세요.',
+    lanWarning: '같은 네트워크의 다른 사람이 페어링 코드, 세션, 게임 화면을 가로채거나 ArrowPetit을 제어할 수 있습니다. 신뢰할 수 있는 홈 네트워크에서만 켜고 인터넷에 공개하지 마세요.',
     enableLanHttp: 'LAN HTTP 켜기',
-    localSettings: 'MaaPetit이 실행 중인 컴퓨터에서 수신 설정을 변경하세요.',
+    localSettings: 'ArrowPetit이 실행 중인 컴퓨터에서 수신 설정을 변경하세요.',
     restartMessage: '다시 시작하면 적용됩니다',
     restartHintShort: '포트 변경 또는 켜기/끄기 후 재시작이 필요합니다',
     restartLater: '나중에',
@@ -2151,7 +2151,7 @@ export default {
     qrCameraHint: '기본 카메라 또는 기본 브라우저로 스캔하세요. 인앱 브라우저에서 연 뒤 외부 브라우저로 전환하면 코드가 사라집니다.',
     qrError: 'QR 코드를 생성할 수 없습니다',
     inviteDetected: '페어링 초대가 감지되었습니다',
-    inviteHint: '다음 주소의 MaaPetit Web 서비스에 연결할지 확인하세요:',
+    inviteHint: '다음 주소의 ArrowPetit Web 서비스에 연결할지 확인하세요:',
     enterManually: '직접 입력으로 전환',
     copyLink: '페어링 링크 복사',
     copyLinkHint: '일회용 페어링 코드가 포함된 링크입니다. 신뢰하는 기기에서만 사용하고 공유하지 마세요.',
@@ -2167,7 +2167,7 @@ export default {
     connectionAddress: '연결 주소',
     localOnlyTag: '로컬 전용',
     showQrButton: 'QR 코드 표시',
-    localOnlyPairingHint: '휴대폰으로 QR 코드를 스캔해 페어링하려면 "LAN 접근 허용"을 켜고 MaaPetit을 재시작하세요.',
+    localOnlyPairingHint: '휴대폰으로 QR 코드를 스캔해 페어링하려면 "LAN 접근 허용"을 켜고 ArrowPetit을 재시작하세요.',
     lanNoNicHint: '사용 가능한 LAN 네트워크를 찾지 못했습니다. 로컬 링크를 사용하거나 네트워크 연결을 확인하세요.',
     lanUnsupportedNicHint: '선택한 네트워크 주소는 LAN 페어링을 지원하지 않습니다. 다른 네트워크를 선택하거나 코드를 사용하세요.',
     pairStatusError: '서버 또는 세션 상태를 불러올 수 없어 QR 코드와 페어링 링크 기능을 일시 중지했습니다.',
@@ -2313,7 +2313,7 @@ export default {
     githubToken: 'GitHub Token(선택)',
     githubTokenPlaceholder: 'ghp_... 또는 github_pat_...',
     githubTokenHint:
-      'GitHub Token은 GitHub 업데이트 API 요청에만 사용되며 운영체제 자격 증명 저장소(Windows 자격 증명 관리자 / macOS 키체인 / Linux Secret Service)에서 안전하게 관리됩니다. MaaPetit 설정 파일, 백업, 내보내기에는 전체 Token 또는 CDK를 저장하지 않습니다.',
+      'GitHub Token은 GitHub 업데이트 API 요청에만 사용되며 운영체제 자격 증명 저장소(Windows 자격 증명 관리자 / macOS 키체인 / Linux Secret Service)에서 안전하게 관리됩니다. ArrowPetit 설정 파일, 백업, 내보내기에는 전체 Token 또는 CDK를 저장하지 않습니다.',
     githubTokenSaved: '저장된 Token(끝자리 {{last4}})',
     cdkSaved: 'CDK 저장됨(끝자리 {{last4}})',
     credentialConfigured: '설정됨',
@@ -2342,7 +2342,7 @@ export default {
       '[Personal access tokens]를 클릭한 다음 [세분화된 토큰]을 클릭합니다.',
     githubTokenGuideFineStep4: '[새 토큰 생성]을 클릭합니다.',
     githubTokenGuideFineStep5:
-      '[토큰 이름]에 원하는 이름(예: MaaPetit-Update)을 입력합니다. [만료일]은 90일 또는 1년을 권장합니다. [리포지토리 액세스]에서 [공용 리포지토리](읽기 전용)를 선택합니다.',
+      '[토큰 이름]에 원하는 이름(예: ArrowPetit-Update)을 입력합니다. [만료일]은 90일 또는 1년을 권장합니다. [리포지토리 액세스]에서 [공용 리포지토리](읽기 전용)를 선택합니다.',
     githubTokenGuideFineStep6:
       '[권한]에서는 아무것도 선택하지 않아도 됩니다. 공용 리포지토리의 릴리스 정보 읽기는 공개 읽기 전용 범위에 포함되므로 추가 권한이 필요하지 않습니다. 마지막으로 [토큰 생성]을 클릭하고 github_pat_로 시작하는 문자열을 복사합니다. 이 값은 한 번만 표시되므로 즉시 복사해야 합니다.',
     githubTokenGuideOpenLink: 'GitHub 토큰 생성 페이지 열기 (이름 미리 입력됨)',
@@ -2350,7 +2350,7 @@ export default {
     githubTokenGuideClassicStep1:
       '[Developer settings] → [Personal access tokens] → [토큰(클래식)] → [새 토큰 생성(클래식)] 순서로 클릭합니다.',
     githubTokenGuideClassicStep2:
-      '[참고]에 MaaPetit-Update를 입력합니다. [만료일]은 90일을 권장합니다.',
+      '[참고]에 ArrowPetit-Update를 입력합니다. [만료일]은 90일을 권장합니다.',
     githubTokenGuideClassicStep3:
       '[범위]는 아무것도 선택하지 마세요. 범위가 없는 토큰은 공개 정보만 읽을 수 있으며 이 앱에는 그것으로 충분합니다. repo는 절대 선택하지 마세요. 모든 비공개 리포지토리에 대한 읽기 및 쓰기 권한이 부여됩니다.',
     githubTokenGuideNotesTitle: '알아두실 점',
@@ -2626,7 +2626,7 @@ export default {
     linuxIncompleteDescription:
       '프로그램 디렉터리에서 MaaFramework 라이브러리(maafw/libMaaFramework.so)를 찾지 못했습니다. Linux 전체 배포 패키지를 다시 압축 해제하거나 Linux용 MaaFramework 라이브러리를 maafw 디렉터리에 배치한 뒤 다시 시도해 주세요.',
     packageGuideTitle: '올바른 파일 이름을 확인하세요:',
-    packageFullLine: '✅ 전체 패키지: MaaPetit-vX.X.X-win-x86_64.zip',
+    packageFullLine: '✅ 전체 패키지: ArrowPetit-vX.X.X-win-x86_64.zip',
     packagePatchLine: '❌ 증분 패치: *-from-v*.patch.zip (앱 내 자동 업데이트 전용)',
     patchOverlayToast:
       '폴더에 증분 패치 파일(changes.json)이 남아 있습니다. 파일 불일치를 방지하려면 앱 내 자동 업데이트나 전체 패키지로 덮어쓰세요.',
@@ -2917,15 +2917,15 @@ export default {
     stepPrepare: '게임 준비',
     freeNoticeTitle: '무료 오픈소스 및 되팔이 주의 안내',
     freeNoticeBody:
-      'MaaPetit은 100% 무료 오픈소스 도구이며, 개발자는 어떤 플랫폼에서도 유료로 판매하거나 유료 인증키를 발급하지 않습니다. 비용을 지불하고 구매하셨다면 즉시 환불을 신청하고 판매자를 신고해 주세요!',
+      'ArrowPetit은 100% 무료 오픈소스 도구이며, 개발자는 어떤 플랫폼에서도 유료로 판매하거나 유료 인증키를 발급하지 않습니다. 비용을 지불하고 구매하셨다면 즉시 환불을 신청하고 판매자를 신고해 주세요!',
     freeNoticeChannels:
-      '공식 저장소: https://github.com/architect9331/MaaPetit · 공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '공식 저장소: https://github.com/architect9331/ArrowPetit · 공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     freeNoticeMirrorNote:
       '참고: MirrorChyan은 선택 사항인 제3자 고속 다운로드 미러일 뿐이며, 소프트웨어 본체는 완전히 무료입니다.',
-    disclaimerBody: 'MaaPetit은 비공식 오픈소스 도구로 게임 개발사와 무관합니다. 게임 파일을 수정하거나 메모리를 읽고 쓰지 않고 화면 캡처와 키보드·마우스 입력 시뮬레이션만으로 Petit Planet을 조작하지만, 서드파티 도구는 여전히 게임 약관에 위배될 수 있습니다. ',
+    disclaimerBody: 'ArrowPetit은 비공식 오픈소스 도구로 게임 개발사와 무관합니다. 게임 파일을 수정하거나 메모리를 읽고 쓰지 않고 화면 캡처와 키보드·마우스 입력 시뮬레이션만으로 Petit Planet을 조작하지만, 서드파티 도구는 여전히 게임 약관에 위배될 수 있습니다. ',
     disclaimerRisk: '사용에 따른 책임은 사용자 본인에게 있습니다.',
     acceptNotice: '본 소프트웨어가 완전 무료 오픈소스임과 위 내용을 이해했으며 계속 사용합니다',
-    goalsPrompt: 'MaaPetit으로 처리할 항목을 선택하세요. 이후에도 작업 목록에서 언제든 추가, 삭제 또는 조정할 수 있습니다.',
+    goalsPrompt: 'ArrowPetit으로 처리할 항목을 선택하세요. 이후에도 작업 목록에서 언제든 추가, 삭제 또는 조정할 수 있습니다.',
     groupDailyTitle: '일일 루틴 올인원 (T0 + T1)',
     groupDailyDetail: '매일 06:00 초기화: 월정액, 이벤트 출석, 무료 룰렛 티켓, 농장 허수아비, 스타 오더, 오늘의 채소 시장, 은하 바자회, 플래닛그램, 우편함 및 루미 발자취 보상',
     groupMarketTitle: '오늘의 채소 시장 단독 시세 확인',
@@ -2933,14 +2933,14 @@ export default {
     preparePrompt: '시작하기 전에 다음 사항을 확인하세요:',
     prepareItem1: '게임 화면을 16:9 비율(1920×1080 또는 1280×720 창 모드/테두리 없는 창 권장)로 유지하고 HDR 및 필터 오버레이를 끄세요.',
     prepareItem2: '작업 설정에서 \'휴대폰 / 지도 / 가방 / 상호작용\' 단축키가 게임 내 설정과 일치하는지 확인하세요.',
-    prepareItem3: '화면 캡처와 키보드·마우스 입력이 정상 작동하도록 MaaPetit을 관리자 권한으로 실행하세요.',
+    prepareItem3: '화면 캡처와 키보드·마우스 입력이 정상 작동하도록 ArrowPetit을 관리자 권한으로 실행하세요.',
     prepareItem4: 'Petit Planet은 매일 06:00에 일일 콘텐츠가 초기화되며, 오늘의 채소 시장은 매일 12:00 / 20:00에 시세가 갱신됩니다.',
     prev: '이전',
     next: '다음',
     start: '시작하기',
     stepSelectTasks: '일일 작업 선택',
     stepConnectWindow: '창 감지 및 연결',
-    welcomeTitle: 'MaaPetit에 오신 것을 환영합니다',
+    welcomeTitle: 'ArrowPetit에 오신 것을 환영합니다',
     welcomeSubtitle: '데스크톱 자동화 및 재배 플래너. {{count}}단계만 마치면 바로 시작할 수 있습니다.',
     githubRepo: '공식 GitHub 저장소',
     qqGroup: '공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
@@ -3015,13 +3015,13 @@ export default {
   // AI 도우미 설정
   aiAssistantSection: {
     title: 'AI 도우미',
-    description: '사용 중인 Codex 또는 Claude Code가 MCP를 통해 작업, 옵션 및 매뉴얼을 읽어 설정을 도와줍니다. MaaPetit은 어떠한 모델도 호출하지 않으며 데이터를 업로드하지 않습니다.',
+    description: '사용 중인 Codex 또는 Claude Code가 MCP를 통해 작업, 옵션 및 매뉴얼을 읽어 설정을 도와줍니다. ArrowPetit은 어떠한 모델도 호출하지 않으며 데이터를 업로드하지 않습니다.',
     allowWrite: 'AI의 설정 수정 허용',
-    allowWriteHint: '활성화하면 작업 선택 및 옵션을 수정할 수 있는 명령을 생성합니다. 쓰기 전 자동 백업되며 MaaPetit이 종료된 상태에서만 쓰기가 가능합니다. AI는 작업을 시작하거나 게임을 조작할 수 없습니다.',
+    allowWriteHint: '활성화하면 작업 선택 및 옵션을 수정할 수 있는 명령을 생성합니다. 쓰기 전 자동 백업되며 ArrowPetit이 종료된 상태에서만 쓰기가 가능합니다. AI는 작업을 시작하거나 게임을 조작할 수 없습니다.',
     codexTitle: 'Codex (~/.codex/config.toml)',
     skillTitle: 'Skill: ~/.claude/skills 또는 ~/.codex/skills에 복사',
     promptTitle: '다음과 같이 요청해 보세요',
-    promptSample: 'maapetit을 사용해 Petit Planet 일일 루틴과 상시 자동 대화를 켠 상태로 MaaPetit 초기 설정을 도와줘.',
+    promptSample: 'arrowpetit을 사용해 Petit Planet 일일 루틴과 상시 자동 대화를 켠 상태로 ArrowPetit 초기 설정을 도와줘.',
     copy: '복사',
     copied: '복사됨',
     copyAria: '{{title}} 복사',
@@ -4175,7 +4175,7 @@ export default {
     errorExportInsideGameDir: '게임 및 스크린샷 폴더 외부의 내보내기 위치를 선택하세요.',
     desktopOnlyTitle: '데스크톱 앱 전용 기능',
     desktopOnlyDesc:
-      '로컬 앨범 내보내기는 로컬 게임 폴더에 직접 접근해야 하므로 데스크톱 MaaPetit 앱에서 사용해 주세요.',
+      '로컬 앨범 내보내기는 로컬 게임 폴더에 직접 접근해야 하므로 데스크톱 ArrowPetit 앱에서 사용해 주세요.',
   },
 
   minimap: {
@@ -5430,8 +5430,8 @@ export default {
     },
     "autoPlay": {
       "title": "리코더 자동 연주",
-      "hint": "위 타일 순서를 MaaPetit의 게임 내 조작으로 보냅니다. 먼저 게임에서 리코더 연주 화면을 열고 창을 맨 앞에 두세요.",
-      "desktopOnly": "자동 연주는 MaaPetit 데스크톱 앱에서만 사용할 수 있으며 게임 창 연결이 필요합니다.",
+      "hint": "위 타일 순서를 ArrowPetit의 게임 내 조작으로 보냅니다. 먼저 게임에서 리코더 연주 화면을 열고 창을 맨 앞에 두세요.",
+      "desktopOnly": "자동 연주는 ArrowPetit 데스크톱 앱에서만 사용할 수 있으며 게임 창 연결이 필요합니다.",
       "start": "게임 내 자동 연주",
       "stop": "자동 연주 중지",
       "starting": "게임 창을 준비하는 중…",
@@ -5447,7 +5447,7 @@ export default {
       "noPlan": "먼저 멜로디를 인식하거나 아래의 저장된 음악 템플릿을 사용하면 여기서 자동 연주할 수 있습니다.",
       "tip": "먼저 게임에서 리코더 연주 화면을 열어 주세요. 약 1.8초 준비 후 연주가 시작됩니다. 연주 중에는 창을 전환하지 마세요. 게임 창에서 벗어나면 중지되고 키가 풀립니다.",
       "titleDynamic": "{{instrument}} 자동 연주",
-      "hintDynamic": "감지한 타일 순서를 MaaPetit의 게임 내 조작으로 보내 {{instrument}} 자동 연주를 실행합니다. 먼저 게임에서 해당 악기의 연주 화면을 열고 창을 맨 앞에 두세요.",
+      "hintDynamic": "감지한 타일 순서를 ArrowPetit의 게임 내 조작으로 보내 {{instrument}} 자동 연주를 실행합니다. 먼저 게임에서 해당 악기의 연주 화면을 열고 창을 맨 앞에 두세요.",
       "doneDynamic": "{{instrument}} 자동 연주 완료",
       "instrumentLabel": "연주 악기",
       "instrumentNames": {

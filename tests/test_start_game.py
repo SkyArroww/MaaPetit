@@ -9,7 +9,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from maapetit.agent import start_game
+from arrowpetit.agent import start_game
 
 HYP = r"Software\miHoYo\HYP"
 
@@ -252,8 +252,8 @@ def _patch_prepare_game_env(monkeypatch, *, clock, setup_cost, game_windows, act
     import maa.library as maa_library
     import maa.resource as maa_resource
     import maa.tasker as maa_tasker
-    import maapetit.agent.client_config as client_config
-    import maapetit.agent.registration as registration
+    import arrowpetit.agent.client_config as client_config
+    import arrowpetit.agent.registration as registration
 
     posted_tasks = []
     action_iter = iter(actions)
@@ -302,7 +302,7 @@ def _patch_prepare_game_env(monkeypatch, *, clock, setup_cost, game_windows, act
     def fake_local_registration(_resource):
         act = next(action_iter)
         current_action["value"] = act
-        yield {"maapetit.start_game": act}
+        yield {"arrowpetit.start_game": act}
 
     monkeypatch.setattr(sys, "platform", "win32")
     monkeypatch.setattr(start_game, "_configure_maafw_dir", lambda: None)
@@ -348,8 +348,8 @@ def test_prepare_game_allows_minimum_timeout_30_after_setup_overhead(monkeypatch
     start_game.prepare_game(30, record)
     assert len(posted) == 1
     entry, override = posted[0]
-    assert entry == "MaaPetit_StartGame"
-    param = override["MaaPetit_StartGame"]["custom_action_param"]
+    assert entry == "ArrowPetit_StartGame"
+    param = override["ArrowPetit_StartGame"]["custom_action_param"]
     assert param == {"timeout": 28, "bootstrap": True, "allow_restart": True}
     assert record["success"] is True
     assert record["stage"] == "ready"
@@ -377,7 +377,7 @@ def test_prepare_game_uses_sub_30s_remaining_budget_instead_of_aborting(
     record = {"remaining_seconds": remaining_seconds}
     start_game.prepare_game(900, record)
     assert len(posted) == 1
-    param = posted[0][1]["MaaPetit_StartGame"]["custom_action_param"]
+    param = posted[0][1]["ArrowPetit_StartGame"]["custom_action_param"]
     assert param["timeout"] == expected_timeout
     assert param["bootstrap"] is True
     assert record["success"] is True
@@ -430,9 +430,9 @@ def test_prepare_game_reconnects_after_hot_update_restart_with_under_30s_left(mo
     record = {}
     start_game.prepare_game(30, record)
     assert len(posted) == 2
-    assert posted[0][1]["MaaPetit_StartGame"]["custom_action_param"]["timeout"] == 29
+    assert posted[0][1]["ArrowPetit_StartGame"]["custom_action_param"]["timeout"] == 29
     # 30 - 1 (setup1) - 18 (action1) - 0.5 (2 sleeps waiting restart) - 1 (setup2) = 9.5 -> 9
-    assert posted[1][1]["MaaPetit_StartGame"]["custom_action_param"]["timeout"] == 9
+    assert posted[1][1]["ArrowPetit_StartGame"]["custom_action_param"]["timeout"] == 9
     assert record["success"] is True
     assert record["restarts"] == 1
     assert record["game_hwnd"] == 2002
@@ -449,8 +449,8 @@ def test_prepare_game_reconnects_after_hot_update_restart_with_under_30s_left(mo
 def test_start_game_action_bootstrap_allows_sub_30s_timeout_while_standalone_clamps_30(
     monkeypatch, param_json, expected_timeout
 ):
-    from maapetit.agent.action import start_game as sg_action
-    from maapetit.agent.network_recovery import NetworkOk
+    from arrowpetit.agent.action import start_game as sg_action
+    from arrowpetit.agent.network_recovery import NetworkOk
 
     clock = {"t": 100.0}
     logs = []
@@ -474,7 +474,7 @@ def test_start_game_action_bootstrap_allows_sub_30s_timeout_while_standalone_cla
     monkeypatch.setattr(sg_action.wall_time, "monotonic", lambda: clock["t"])
 
     action = sg_action.StartGameAction()
-    argv = SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param=param_json)
+    argv = SimpleNamespace(node_name="ArrowPetit_StartGame", custom_action_param=param_json)
     ok = action.run(fake_ctx, argv)
 
     assert ok is False
@@ -657,7 +657,7 @@ def test_launch_game_direct_petitplanet_exe_never_relaunches_when_running(monkey
 
 
 def test_launch_game_macos_existing_launcher_window_does_not_reinvoke_host(monkeypatch):
-    from maapetit.agent.mac import host as mac_host
+    from arrowpetit.agent.mac import host as mac_host
 
     clock = {"t": 0.0}
     _patch_launch_game_env(monkeypatch, clock=clock)

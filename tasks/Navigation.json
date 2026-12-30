@@ -14,7 +14,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_MapPlayerLocate": {
+        "ArrowPetit_MapPlayerLocate": {
           "custom_action_param": {
             "target_name": "{target_name}"
           }
@@ -31,7 +31,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_MapPlayerLocate": {
+            "ArrowPetit_MapPlayerLocate": {
               "custom_action_param": {
                 "close_on_finish": true
               }
@@ -42,7 +42,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_MapPlayerLocate": {
+            "ArrowPetit_MapPlayerLocate": {
               "custom_action_param": {
                 "close_on_finish": false
               }
@@ -62,7 +62,7 @@
       ],
       "developer_only": true,
       "default_check": false,
-      "entry": "MaaPetit_MapPlayerLocate",
+      "entry": "ArrowPetit_MapPlayerLocate",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -83,7 +83,7 @@
       ],
       "developer_only": true,
       "default_check": false,
-      "entry": "MaaPetit_MinimapGoto",
+      "entry": "ArrowPetit_MinimapGoto",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -101,7 +101,7 @@
       ],
       "developer_only": true,
       "default_check": false,
-      "entry": "MaaPetit_CoastalRouteTest",
+      "entry": "ArrowPetit_CoastalRouteTest",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",

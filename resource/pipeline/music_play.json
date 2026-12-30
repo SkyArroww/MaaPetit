@@ -1,6 +1,6 @@
 {
-  "MaaPetit_MusicPlay": {
+  "ArrowPetit_MusicPlay": {
     "action": "Custom",
-    "custom_action": "maapetit.music_play"
+    "custom_action": "arrowpetit.music_play"
   }
 }

@@ -1,4 +1,4 @@
-"""Unit and config integration tests for `maapetit.npc_chat` (stdlib unittest only)."""
+"""Unit and config integration tests for `arrowpetit.npc_chat` (stdlib unittest only)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -59,11 +59,11 @@ def _install_optional_runtime_stubs() -> None:
 
 _install_optional_runtime_stubs()
 
-from maapetit.agent import registration  # noqa: E402
-from maapetit.agent.daily.catalog import RESIDENT_NAME_ALIASES, resident_name_candidates  # noqa: E402
-from maapetit.agent.task_control import TaskStopped  # noqa: E402
-from maapetit.agent.action import npc_chat  # noqa: E402
-from maapetit.agent.action.npc_chat import (  # noqa: E402
+from arrowpetit.agent import registration  # noqa: E402
+from arrowpetit.agent.daily.catalog import RESIDENT_NAME_ALIASES, resident_name_candidates  # noqa: E402
+from arrowpetit.agent.task_control import TaskStopped  # noqa: E402
+from arrowpetit.agent.action import npc_chat  # noqa: E402
+from arrowpetit.agent.action.npc_chat import (  # noqa: E402
     CHOICE_ROI,
     ChoiceItem,
     collect_dialogue_choices,
@@ -227,14 +227,14 @@ def _menu_frame(
 
 
 def _load_mcp_server_module():
-    from maapetit import mcp as mcp_module
+    from arrowpetit import mcp as mcp_module
     return mcp_module
 
 
 class TestNpcChatRegistrationAndAliases(unittest.TestCase):
     def test_action_registered(self):
-        self.assertIn("maapetit.npc_chat", registration._ACTION_TYPES)
-        self.assertIs(registration._ACTION_TYPES["maapetit.npc_chat"], npc_chat.NpcChatAction)
+        self.assertIn("arrowpetit.npc_chat", registration._ACTION_TYPES)
+        self.assertIs(registration._ACTION_TYPES["arrowpetit.npc_chat"], npc_chat.NpcChatAction)
 
     def test_bidirectional_aliases_and_param_validation(self):
         # 场景 10：异体字双向解析 + 参数校验
@@ -814,7 +814,7 @@ class TestNpcChatRoundChoices(unittest.TestCase):
         cls.mcp = _load_mcp_server_module()
         cls.options = cls.mcp.load_interface()["options"]
         common = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-        cls.defaults = common["MaaPetit_NpcChat"]["custom_action_param"]
+        cls.defaults = common["ArrowPetit_NpcChat"]["custom_action_param"]
 
     def _typed(self, text: str) -> str:
         """输入框里填的内容，经选项自身的格式检查。"""
@@ -830,7 +830,7 @@ class TestNpcChatRoundChoices(unittest.TestCase):
             overrides.append(json.loads(template.replace('"{rounds}"', self._typed(typed))))
         params = dict(self.defaults)
         for override in filter(None, overrides):
-            params.update(override["MaaPetit_NpcChat"]["custom_action_param"])
+            params.update(override["ArrowPetit_NpcChat"]["custom_action_param"])
         return params
 
     def _chats_held(self, params: dict) -> tuple[int, int]:
@@ -892,8 +892,8 @@ class TestNpcChatConfigIntegration(unittest.TestCase):
             self.assertIsInstance(parsed, dict)
 
         common = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-        node = common["MaaPetit_NpcChat"]
-        self.assertEqual(node["custom_action"], "maapetit.npc_chat")
+        node = common["ArrowPetit_NpcChat"]
+        self.assertEqual(node["custom_action"], "arrowpetit.npc_chat")
         self.assertEqual(node["timeout"], 7200000)
         self.assertEqual(node["custom_action_param"]["target_mode"], "云果")
         self.assertEqual(node["custom_action_param"]["max_rounds"], 5)
